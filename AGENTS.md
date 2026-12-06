@@ -2,17 +2,21 @@
 
 Astro static site, deployed via GitHub → Cloudflare Pages. No React, no client frameworks — plain Astro components and small inline scripts only. The owner (Rob) commits and pushes himself.
 
+**This file is the rulebook. If any other file disagrees with it — notes in `PRIVATE/`, old work orders, anything in `PRIVATE/archive/` — this file wins.** `AGENTS.md` and `CLAUDE.md` are identical copies; whenever one is changed, copy it over the other so they never drift. Finished one-off work orders live in `PRIVATE/archive/` for history only — never follow them.
+
 **Golden rule: never invent a new visual pattern. Every new page is built by copying the exemplar file for its type (listed below) and swapping the content.**
 
 The whole site is one theme. Same layouts, same heading scale, same fonts, same section rhythm, same colour tokens — on every page, every time. If a change would make one page look different from the rest, stop and ask first.
 
-**Never edit these:** `src/styles/tokens.css`, `src/styles/typography.css`, `src/styles/components.css`, or the structure of `src/layouts/BaseLayout.astro`. Never add a new colour, font, heading size or spacing value — use the tokens and the scale below. Full detail in `PRIVATE/implementation.md` §0 (some file references in it are out of date, but the rules stand).
+**Never edit these:** `src/styles/tokens.css`, `src/styles/typography.css`, `src/styles/components.css`, or the structure of `src/layouts/BaseLayout.astro`. Never add a new colour, font, heading size or spacing value — use the tokens and the scale below.
 
 ## Hard rules
 
 - **Git:** never run git commands (no add/commit/push/status). When asked for a commit message, output message text only.
 - **Email:** the business email must never appear in plaintext anywhere (HTML, JS, schema, config). It lives base64-encoded in `src/components/ui/EmailLink.astro` only. Never add `email` back to `siteConfig`.
 - **Contact details:** always read from `src/config/site.ts` (phone, address, WhatsApp, socials). Never hardcode.
+- **A published URL must never break.** Once a page is live, Google knows its URL, and a 404 shows up as an error in Search Console. Never rename, move or delete a live page, or change a blog post's filename. If Rob asks for a change anyway, add a permanent 301 from the old URL to the new page in `public/_redirects` in the same change, update every internal link and `llms.txt`, then confirm after the build that the old URL redirects and nothing on the site links to a missing page.
+  **This is enforced automatically:** `npm run build` ends with `scripts/check-urls.mjs` (the `postbuild` hook). Every URL ever published is listed in `src/data/lastmod.json` — new pages are added on build and entries are never removed — and the check fails the build, naming the URL, if any of them has no page and no redirect, if a redirect points at a missing page, or if any internal link is broken. On Cloudflare a failed build is never deployed, so the live site stays as it was. Never delete an entry from `lastmod.json` to make the check pass — fix the cause. A warning that an internal link "goes through a redirect" means update that link to the new URL. Run it on its own with `npm run check-urls`.
 - **robots/noindex:** the site is fully indexable. `noindex` exists only on the 404 page (via the `noindex` prop). Never add site-wide noindex or edit `public/robots.txt` without being asked.
 - **PRIVATE/ folder:** gitignored, owner's private notes. Never copy anything from it into `src/` or `public/`, never reference it in site code.
 - **Fonts:** self-hosted via @fontsource (Fraunces, Source Serif 4, Inter, Libre Baskerville). Never add Google Fonts CDN links or any third-party CDN.
@@ -65,8 +69,11 @@ The whole site is one theme. Same layouts, same heading scale, same fonts, same 
 1. Source images live outside the repo; copies go in `public/images/<area>/` (`homepage/`, `about/`, `gallery/`, `case-studies/<case-study-name>/`).
 2. Filename: kebab-case, descriptive, SEO-bearing (e.g. `the-counting-house-oak-staircase.webp`). Respect content guardrails in filenames too.
 3. **NEVER resize, convert or re-encode an image Rob gives you. Copy it across as-is and rename it.**
-   Rob processes his own photos before handing them over — they arrive as `.webp` at roughly 100 KB,
-   already sized. Re-encoding an already-compressed webp only throws away quality for nothing.
+   Rob processes his own photos before handing them over: he converts them from JPEG/PNG to `.webp`,
+   keeps the resolution (usually 1080px) and compresses them to roughly 100 KB. They arrive finished.
+   Re-encoding an already-compressed webp only throws away quality for nothing.
+   - **1080px is normal, not too small.** The `1500`/`844` figures in the code examples on this page
+     are placeholders — always use the file's real dimensions. Never flag or "fix" a 1080px photo.
    `cp "$SRC/original.webp" "public/images/<area>/<seo-name>.webp"` — that is the whole job.
    - Check the file size. If it is around 100 KB, do nothing but rename it.
    - If it is **not** around 100 KB (e.g. a raw phone photo at 4032px / several MB), **stop and flag it
@@ -157,7 +164,7 @@ Pattern: `ServiceLayout` (auto-provides breadcrumbs, Service schema, AreaLinks b
   </div>
 </section>
 ```
-Hero image ~1500×850 landscape. `fetchpriority="high"`, never `loading="lazy"` — it is the LCP element. Intro text is `text-ink/80` (not `/70`) so it reads over the photo, and the text column is `max-w-2xl`. Set the page's `ogImage` to the same hero image.
+Hero image: a landscape photo, at its real dimensions (Rob's are usually 1080px). `fetchpriority="high"`, never `loading="lazy"` — it is the LCP element. Intro text is `text-ink/80` (not `/70`) so it reads over the photo, and the text column is `max-w-2xl`. Set the page's `ogImage` to the same hero image.
 
 **Body images** — one to five per page, placed beside the copy they illustrate, not dropped in at random. Put them in the right-hand column of an existing `lg:grid-cols-2` content section. Portrait images use the case-study container:
 ```astro
@@ -286,7 +293,7 @@ have not verified. Being quotable and correct is what gets cited.
 ## Verify before finishing (all must pass)
 
 ```bash
-npm run build                        # must complete with no errors
+npm run build                        # must complete with no errors, ending "URL check passed"
 grep -ri "pine" dist/<new-page>.html # 0 matches
 # every image path referenced by the new page resolves in dist/
 # the new URL appears in public/llms.txt (see AI search section above)

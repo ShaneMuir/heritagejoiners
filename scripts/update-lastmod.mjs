@@ -20,9 +20,12 @@ const MAP = 'src/data/lastmod.json';
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 const mtime = (p) => statSync(p).mtimeMs;
 
+// Draft posts are not published, so they never enter the map. (The map doubles as the
+// list of published URLs that scripts/check-urls.mjs protects.)
+const isDraft = (f) => /^draft:\s*true\s*$/m.test(readFileSync(f, 'utf8'));
 const files = [
   ...globSync('src/pages/**/*.astro'),
-  ...globSync('src/content/blog/*.md'),
+  ...globSync('src/content/blog/*.md').filter((f) => !isDraft(f)),
 ];
 
 const routeFor = (p) => {
