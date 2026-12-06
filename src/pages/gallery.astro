@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PhoneLink from '../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../components/ui/WhatsAppCTA.astro';
-import { siteConfig } from '../config/site';
-
-const { phone } = siteConfig;
+import CaseStudyHero from '../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../components/case-study/CaseStudyCTA.astro';
 
 const categories = [
   'Doors',
@@ -197,6 +194,9 @@ const categoryMeta: Record<(typeof categories)[number], { blurb: string; href: s
 const groups = categories
   .map((category) => ({ category, items: galleryItems.filter((g) => g.category === category), meta: categoryMeta[category] }))
   .filter((group) => group.items.length > 0);
+
+const slug = (c: string) => 'g-' + c.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const photoCount = galleryItems.length;
 ---
 
 <BaseLayout
@@ -205,40 +205,67 @@ const groups = categories
 
   ogImage="/images/gallery/oak-door-counting-house.webp"
 >
-  <section class="py-16 lg:py-24 bg-paper">
+  <CaseStudyHero
+    eyebrow="Recent work"
+    title="Carpentry & Joinery Work Across West Yorkshire"
+    image={{ src: '/images/services/staircases/oak-staircase-fitted-pontefract.webp', alt: 'Bespoke oak staircase made and fitted in Pontefract', width: 1600, height: 898 }}
+    facts={[
+      { label: 'Photos', value: `${photoCount} from real jobs` },
+      { label: 'Kinds of work', value: `${groups.length} sections, doors to flooring` },
+      { label: 'Where', value: 'Pontefract, Wakefield and West Yorkshire' },
+      { label: 'Full size', value: 'Tap any photo to see it larger' },
+    ]}
+  >
+    <p>Doors, windows, staircases, timber repairs, panelling, gates, roofs and bench joinery from jobs across Pontefract, Wakefield and the wider West Yorkshire area.</p>
+  </CaseStudyHero>
+
+  <section class="py-12 lg:py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-12">
-        <p class="text-oak uppercase tracking-wide mb-4">Recent work</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Carpentry &amp; Joinery Work Across West Yorkshire</h1>
-        <p class="text-lg text-ink/70">
-          Doors, windows, staircases, timber repairs, panelling, gates, roofs and bench joinery from jobs across Pontefract, Wakefield and the wider West Yorkshire area. Click any photo to see it full size.
-        </p>
-      </div>
+      <!-- Filter: plain jump links without JS; with JS they filter the grid in place. -->
+      <nav aria-label="Gallery sections" class="mb-10 lg:mb-14">
+        <p id="gal-filter-label" class="text-oak uppercase tracking-[0.2em] text-xs mb-3">Show</p>
+        <ul class="gal-chips flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible" aria-labelledby="gal-filter-label">
+          <li><a href="#gallery-grid" data-filter="all" class="gal-chip" aria-current="true">All <span class="gal-n">{photoCount}</span></a></li>
+          {groups.map((g) => (
+            <li><a href={`#${slug(g.category)}`} data-filter={slug(g.category)} class="gal-chip">{g.category} <span class="gal-n">{g.items.length}</span></a></li>
+          ))}
+        </ul>
+        <p class="sr-only" aria-live="polite" id="gal-status"></p>
+      </nav>
 
       <div id="gallery-grid">
-        {groups.map((group) => (
-          <section class="mb-14 last:mb-0">
-            <h2 class="font-display text-2xl text-ink mb-2 pb-2 border-b border-ink/10">{group.category}</h2>
-            <p class="text-ink/70 mb-6 max-w-3xl">
-              {group.meta.blurb}{' '}
-              <a href={group.meta.href} class="text-oak underline">{group.meta.linkText}&nbsp;&rarr;</a>
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {group.items.map((item) => (
-                <article class="group block bg-bone rounded-lg overflow-hidden border border-ink/10 hover:border-oak transition-colors">
-                  <a
-                    href={item.image}
-                    class="block gallery-open focus:outline-none focus-visible:ring-2 focus-visible:ring-oak"
-                    data-index={galleryItems.indexOf(item)}
-                    aria-label={`Enlarge: ${item.title}`}
-                  >
-                    <div class="aspect-[4/3] overflow-hidden">
-                      <img src={item.image} alt={item.alt} width={item.width} height={item.height} class="w-full h-full object-cover" loading="lazy" />
+        {groups.map((group, gi) => (
+          <section id={slug(group.category)} data-group={slug(group.category)} class="gal-group mb-16 last:mb-0 scroll-mt-28" aria-labelledby={`${slug(group.category)}-h`}>
+            <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-6 pb-4 border-b border-ink/10">
+              <div class="max-w-3xl">
+                <h2 id={`${slug(group.category)}-h`} class="gal-h font-display text-ink mb-2">
+                  {group.category} <span class="text-ink/70 text-base align-middle">{group.items.length} photos</span>
+                </h2>
+                <p class="text-ink/70">{group.meta.blurb}</p>
+              </div>
+              <a href={group.meta.href} class="shrink-0 text-oak font-display hover:underline underline-offset-4">{group.meta.linkText}&nbsp;&rarr;</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4">
+              {group.items.map((item, ii) => (
+                <article class="gal-tile group relative rounded-xl overflow-hidden bg-ink/10 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-oak">
+                  <a href={item.image} class="block gallery-open focus-visible:outline-none" aria-label={`Enlarge: ${item.title}`}>
+                    <div class="aspect-square overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading={gi === 0 && ii < 2 ? 'eager' : 'lazy'}
+                      />
                     </div>
+                    <div class="absolute inset-x-0 bottom-0 p-3 lg:p-4 bg-gradient-to-t from-ink/85 via-ink/40 to-transparent pointer-events-none">
+                      <h3 class="gal-title font-display text-bone">{item.title}</h3>
+                    </div>
+                    <span class="gal-zoom absolute top-3 right-3 w-8 h-8 rounded-full bg-ink/60 text-bone inline-flex items-center justify-center" aria-hidden="true">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    </span>
                   </a>
-                  <div class="p-5">
-                    <h3 class="font-display text-lg text-ink group-hover:text-oak transition-colors">{item.title}</h3>
-                  </div>
                 </article>
               ))}
             </div>
@@ -252,43 +279,48 @@ const groups = categories
         <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Previous image">&#8249;</button>
         <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Next image">&#8250;</button>
         <figure>
-          <img id="lb-img" src="" alt="" />
+          <img id="lb-img" alt="" />
           <figcaption><span id="lb-title"></span> <span id="lb-count"></span></figcaption>
         </figure>
       </dialog>
     </div>
   </section>
 
-  <section class="py-16 bg-ink text-bone">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl mb-4">Have a job you want us to look at?</h2>
-      <p class="text-bone/70 mb-8 mx-auto">Send photos of the work area and Rob will tell you whether it fits the kind of joinery and carpentry Heritage Joiners takes on.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Have a job you want us to look at?"
+    text="Send photos of the work area and Rob will tell you whether it fits the kind of joinery and carpentry Heritage Joiners takes on."
+    related={[
+      { name: 'Case studies', href: '/case-studies' },
+      { name: 'All services', href: '/services' },
+      { name: 'Reviews', href: '/reviews' },
+    ]}
+  />
 
-<script is:inline define:vars={{ items: galleryItems.map((g) => ({ src: g.image, title: g.title, alt: g.alt })) }}>
+<script is:inline>
   const dlg = document.getElementById('lightbox');
   if (dlg && typeof dlg.showModal === 'function') {
     const img = document.getElementById('lb-img');
     const title = document.getElementById('lb-title');
     const count = document.getElementById('lb-count');
+    // Read each photo from its tile, in on-screen order, instead of a duplicate data blob.
+    const all = [...document.querySelectorAll('#gallery-grid .gallery-open')];
+    let tiles = all;
     let i = 0;
     const show = (n) => {
-      i = (n + items.length) % items.length;
-      img.src = items[i].src;
-      img.alt = items[i].alt;
-      title.textContent = items[i].title;
-      count.textContent = `(${i + 1} of ${items.length})`;
+      i = (n + tiles.length) % tiles.length;
+      const t = tiles[i];
+      const h = t.closest('article').querySelector('h3');
+      img.src = t.getAttribute('href');
+      img.alt = t.querySelector('img').alt;
+      title.textContent = h ? h.textContent : '';
+      count.textContent = `(${i + 1} of ${tiles.length})`;
     };
     document.getElementById('gallery-grid').addEventListener('click', (e) => {
       const a = e.target.closest('.gallery-open');
       if (!a) return;
       e.preventDefault();
-      show(Number(a.dataset.index));
+      tiles = all.filter((t) => !t.closest('[hidden]'));
+      show(tiles.indexOf(a));
       dlg.showModal();
     });
     dlg.addEventListener('click', (e) => {
@@ -303,11 +335,43 @@ const groups = categories
       if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
     });
-    dlg.addEventListener('close', () => { img.src = ''; });
+    dlg.addEventListener('close', () => { img.removeAttribute('src'); });
   }
+
+  // Section filter. Without JS the chips are ordinary jump links.
+  const chips = [...document.querySelectorAll('.gal-chip')];
+  const groupsEl = [...document.querySelectorAll('.gal-group')];
+  const status = document.getElementById('gal-status');
+  const applyFilter = (key, scroll) => {
+    groupsEl.forEach((g) => { g.hidden = key !== 'all' && g.dataset.group !== key; });
+    chips.forEach((c) => { if (c.dataset.filter === key) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    const shown = document.querySelectorAll('.gal-group:not([hidden]) .gallery-open').length;
+    if (status) status.textContent = `Showing ${shown} photos`;
+    if (scroll) document.getElementById('gallery-grid').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  chips.forEach((c) => c.addEventListener('click', (e) => {
+    e.preventDefault();
+    applyFilter(c.dataset.filter, true);
+    history.replaceState(null, '', c.dataset.filter === 'all' ? location.pathname : '#' + c.dataset.filter);
+  }));
+  const start = location.hash.slice(1);
+  if (start && groupsEl.some((g) => g.dataset.group === start)) applyFilter(start, false);
 </script>
 
 <style>
+  .gal-chip { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; padding: .5rem .95rem; border-radius: 999px; border: 1px solid rgb(28 26 23 / .15); background: #fff; color: var(--color-ink); font-size: .875rem; transition: background-color .15s, border-color .15s, color .15s; }
+  .gal-chip:hover { border-color: var(--color-oak); }
+  .gal-chip[aria-current] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bone); }
+  .gal-n { font-size: .75rem; opacity: .65; }
+  .gal-chips { scrollbar-width: none; }
+  .gal-chips::-webkit-scrollbar { display: none; }
+  .gal-h { font-size: 1.5rem; line-height: 2rem; }
+  @media (min-width: 1024px) { .gal-h { font-size: 1.875rem; line-height: 2.25rem; } }
+  .gal-title { font-size: .95rem; line-height: 1.3; }
+  @media (min-width: 1024px) { .gal-title { font-size: 1.05rem; } }
+  .gal-zoom { opacity: 0; transition: opacity .2s; }
+  .gal-tile:hover .gal-zoom, .gal-tile:focus-within .gal-zoom { opacity: 1; }
+  @media (hover: none) { .gal-zoom { opacity: 1; } }
   /* Dark ground is on the dialog itself, not ::backdrop — Astro scopes ::backdrop
      out and the page shows through behind the photo. Dialog fills the viewport. */
   .lightbox { border: 0; padding: 0; background: rgb(28 22 17 / 0.975); max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; overflow: hidden; }
@@ -316,7 +380,7 @@ const groups = categories
   .lightbox img { max-width: 100%; max-height: calc(100vh - 8rem); width: auto; height: auto; object-fit: contain; border-radius: .5rem; }
   .lightbox figcaption { color: #f4efe6; font-size: .95rem; text-align: center; }
   .lightbox figcaption span + span { opacity: .6; margin-left: .4rem; }
-  .lb-close, .lb-nav { position: absolute; background: rgb(244 239 230 / 0.1); color: #f4efe6; border: 0; cursor: pointer; line-height: 1; border-radius: .4rem; }
+  .lb-close, .lb-nav { position: absolute; background: rgb(244 239 230 / 0.1); color: #f4efe6; border: 0; padding: 0; cursor: pointer; line-height: 1; border-radius: .4rem; }
   .lb-close:hover, .lb-nav:hover { background: rgb(244 239 230 / 0.22); }
   .lb-close:focus-visible, .lb-nav:focus-visible { outline: 2px solid #b5854b; outline-offset: 2px; }
   .lb-close { top: .75rem; right: .75rem; width: 2.75rem; height: 2.75rem; font-size: 1.9rem; }

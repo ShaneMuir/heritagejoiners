@@ -3,8 +3,7 @@
  * Individual blog post
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
 import BlogPostingSchema from '../../components/schema/BlogPosting.astro';
 import FAQPageSchema from '../../components/schema/FAQPage.astro';
 import { getCollection, render } from 'astro:content';
@@ -17,11 +16,30 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 const canonicalUrl = `${url}/blog/${post.id}`;
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// Reading time from the markdown body, tags and markup stripped.
+const words = (post.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 220));
+
+const areas = post.data.areas ?? [];
+
+// Area pages that exist, so a job post can link to its town.
+const areaPages = import.meta.glob('../areas/*.astro');
+const areaSlug = (a: string) => a.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const areaLinks = areas
+  .filter((a) => `../areas/${areaSlug(a)}.astro` in areaPages)
+  .map((a) => ({ name: `Joiner in ${a}`, href: `/areas/${areaSlug(a)}` }));
+
+// Three more posts: same town first, then the newest of the rest.
+const others = (await getCollection('blog', ({ data, id }) => !data.draft && id !== post.id))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const sameTown = others.filter((o) => o.data.areas?.some((a) => areas.includes(a)));
+const related = [...sameTown, ...others.filter((o) => !sameTown.includes(o))].slice(0, 3);
 ---
 
 <BaseLayout title={post.data.title} description={post.data.description} canonical={canonicalUrl} ogImage={post.data.ogImage}>
@@ -34,16 +52,45 @@ const fmt = (d: Date) =>
   />
   {post.data.faqs && <FAQPageSchema faqs={post.data.faqs} />}
 
-  <article class="py-16 lg:py-24 bg-paper">
+  <header class="bg-ink text-bone py-14 lg:py-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="post-measure">
-        <a href="/blog" class="text-oak font-display text-sm">&larr; All posts</a>
-        <p class="text-xs text-ink/40 mt-6 mb-3">{fmt(post.data.pubDate)}</p>
-        <p class="text-sm text-ink/70 mb-3">By <a href="/about" class="text-oak underline">Rob</a> — bench hand joiner, time served</p>
-        <h1 class="font-display text-3xl lg:text-5xl text-ink mb-8">{post.data.title}</h1>
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 text-sm text-bone/70">
+            <li><a href="/blog" class="hover:text-brass transition-colors">Blog</a></li>
+            <li aria-hidden="true" class="text-bone/40">/</li>
+            <li aria-current="page" class="text-bone/90">{areas.length ? 'Real job' : 'Advice'}</li>
+          </ol>
+        </nav>
+        {areas.length > 0 && (
+          <ul class="flex flex-wrap gap-2 mb-5" aria-label="Where the job was">
+            {areas.map((a) => (
+              <li class="px-3 py-1 rounded-full border border-brass/40 text-brass text-xs uppercase tracking-[0.15em]">{a}</li>
+            ))}
+          </ul>
+        )}
+        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">{post.data.title}</h1>
+        <p class="post-lead text-bone/85 leading-relaxed mb-8">{post.data.description}</p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 border-t border-bone/20 text-sm text-bone/70">
+          <span>By <a href="/about" class="text-bone underline underline-offset-4 hover:text-brass">Rob</a> — bench hand joiner, time served</span>
+          <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+          <span>{minutes} min read</span>
+        </div>
       </div>
+    </div>
+  </header>
+
+  <article class="py-14 lg:py-20 bg-paper">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="prose post-measure max-w-none text-ink/80">
         <Content />
+      </div>
+      <div class="post-measure mt-14 pt-8 border-t border-ink/15 flex items-center gap-4">
+        <span class="w-12 h-12 shrink-0 rounded-full bg-bone text-oak font-display text-lg inline-flex items-center justify-center" aria-hidden="true">R</span>
+        <div class="text-sm text-ink/70">
+          Written by <a href="/about" class="text-oak underline underline-offset-2">Rob</a>, bench hand joiner, time served.
+          <a href="/blog" class="block mt-1 text-oak font-display">&larr; All posts</a>
+        </div>
       </div>
     </div>
   </article>
@@ -69,16 +116,53 @@ const fmt = (d: Date) =>
     </section>
   )}
 
-  <section class="py-16 bg-bone">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Need a joiner in Pontefract or across Yorkshire?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send photos first and Rob can usually give an initial view.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
+  {related.length > 0 && (
+    <section class="py-16 lg:py-20 bg-bone" aria-labelledby="more-posts-h">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">Keep reading</p>
+            <h2 id="more-posts-h" class="font-display text-2xl lg:text-3xl text-ink">More from the blog</h2>
+          </div>
+          <a href="/blog" class="text-oak font-display hover:underline underline-offset-4">All posts &rarr;</a>
+        </div>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {related.map((r) => (
+            <li class="group relative bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
+              {r.data.ogImage && (
+                <div class="relative aspect-[16/10] overflow-hidden bg-paper">
+                  <img src={r.data.ogImage} alt="" loading="lazy" width="800" height="500"
+                       class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                  {r.data.areas?.length ? (
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/80 text-bone text-xs">{r.data.areas.join(' · ')}</span>
+                  ) : null}
+                </div>
+              )}
+              <div class="p-6 flex flex-col flex-1">
+                <time datetime={r.data.pubDate.toISOString()} class="text-sm text-ink/70 mb-3">{fmt(r.data.pubDate)}</time>
+                <h3 class="post-card-h font-display text-ink mb-3 group-hover:text-oak transition-colors">
+                  <a href={`/blog/${r.id}`} class="after:absolute after:inset-0">{r.data.title}</a>
+                </h3>
+                <span class="mt-auto text-oak font-display text-sm" aria-hidden="true">Read more &rarr;</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
+
+  <CaseStudyCTA
+    title="Need a joiner in Pontefract or across Yorkshire?"
+    text="Send photos first and Rob can usually give an initial view."
+    relatedLabel="Related"
+    related={[
+      ...areaLinks,
+      { name: 'All services', href: '/services' },
+      { name: 'Guides', href: '/guides' },
+      { name: 'Case studies', href: '/case-studies' },
+    ]}
+  />
 </BaseLayout>
 
 <style is:global>
@@ -105,6 +189,10 @@ const fmt = (d: Date) =>
     margin-left: auto;
     margin-right: auto;
   }
+
+  .post-lead { font-size: 1.125rem; max-width: none; }
+  .post-card-h { font-size: 1.25rem; line-height: 1.3; }
+  @media (min-width: 1024px) { .post-lead { font-size: 1.25rem; } }
 
   .prose {
     font-size: 1.0625rem;
@@ -192,7 +280,7 @@ const fmt = (d: Date) =>
     margin-top: 0.75em;
     font-size: 0.875rem;
     line-height: 1.5;
-    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
   }
 
   .prose a {

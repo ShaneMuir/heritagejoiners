@@ -6,11 +6,15 @@
  * src/pages/reviews.astro. Line breaks are the reviewer's own. Do not edit or shorten it.
  */
 import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
-import WhatsAppCTA from '../../../components/ui/WhatsAppCTA.astro';
-import PhoneLink from '../../../components/ui/PhoneLink.astro';
+import CaseStudyHero from '../../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../../components/case-study/FeatureRows.astro';
+import ReviewBand from '../../../components/case-study/ReviewBand.astro';
+import AwardBand from '../../../components/case-study/AwardBand.astro';
+import CountingHouseParts from '../../../components/case-study/CountingHouseParts.astro';
+import CaseStudyCTA from '../../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 
 const breadcrumbs = [
   { name: 'The Counting House', url: `${url}/case-studies/counting-house` },
@@ -108,256 +112,108 @@ const features = [
   ogImage="/images/case-studies/counting-house/heritage-award-counting-house.webp"
 >
   <article>
-    <!-- Hero -->
-    <section class="py-16 lg:py-24 bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-oak uppercase tracking-wide mb-4">Historic Building — Pontefract</p>
-        <h1 class="font-display text-4xl lg:text-6xl text-ink mb-6">
-          The Counting House
-        </h1>
-        <p class="text-xl text-ink/70 max-w-2xl mb-10">
-          Specialist joinery and carpentry on one of Pontefract's oldest buildings. Heritage Joiners contributed oak joinery and restoration carpentry to the scheme, and the finished project later received the Heritage Award at Pontefract Civic Society's 2025 Design Awards.
-        </p>
-        <img
-          src={`${base}/the-counting-house-pontefract-historic-building.webp`}
-          alt="The Counting House, Pontefract — a historic timber-framed and stone town-centre building"
-          width="1450"
-          height="816"
-          fetchpriority="high"
-          class="w-full h-auto rounded-2xl shadow-lg"
-        />
+    <CaseStudyHero
+      eyebrow="Historic Building — Pontefract"
+      title="The Counting House"
+      image={{ src: `${base}/the-counting-house-pontefract-historic-building.webp`, alt: 'The Counting House, Pontefract — a historic timber-framed and stone town-centre building', width: 1450, height: 816 }}
+      trail={[{ name: 'Case studies', href: '/case-studies' }]}
+      award
+      facts={[
+        { label: 'Location', value: 'Pontefract, West Yorkshire' },
+        { label: 'Building', value: "One of Pontefract's oldest buildings" },
+        { label: 'Main materials', value: 'Solid oak, reused/original oak, structural timber' },
+        { label: 'Now', value: 'A town-centre bar and restaurant' },
+      ]}
+    >
+      <p>Specialist joinery and carpentry on one of Pontefract's oldest buildings. Heritage Joiners contributed oak joinery and restoration carpentry to the scheme.</p>
+    </CaseStudyHero>
 
-        <!-- Client review, verbatim from Google. Card matches src/pages/reviews.astro -->
-        <article class="mt-10 max-w-3xl bg-bone rounded-lg border border-ink/10 p-6 lg:p-7">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-lg" aria-label="5 out of 5 stars">
-              <span class="text-oak">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </span>
-            <span class="text-xs text-ink/50 font-display uppercase tracking-wide">via Google</span>
-          </div>
-          <blockquote class="mb-4 space-y-3">
-            <p class="text-ink/80 leading-relaxed">Many thanks to Rob at Heritage Joiners.</p>
-            <p class="text-ink/80 leading-relaxed">He dry-lined a room for us, then continued with the construction of external oak staircases and doors.</p>
-            <p class="text-ink/80 leading-relaxed">Great joinery skills.</p>
-            <p class="text-ink/80 leading-relaxed">Would definitely recommend to others and will use again next time &#128076;</p>
-          </blockquote>
-          <div class="pt-3 border-t border-ink/10 flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p class="font-display text-ink">Guy Lister</p>
-              <p class="text-sm text-ink/60">Dry lining, external oak staircases and doors</p>
-            </div>
-            <a href="/reviews" class="text-oak font-display text-sm hover:underline">More reviews &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Project facts -->
-    <section class="py-16 bg-bone" aria-label="Project facts">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Location</dt>
-            <dd class="text-ink">Pontefract, West Yorkshire</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Building</dt>
-            <dd class="text-ink">one of Pontefract's oldest buildings</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Scope</dt>
-            <dd class="text-ink">oak staircases &amp; landings, solid oak front door &amp; frame, beam repairs, oak frames &amp; boxing-ins</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Recognition</dt>
-            <dd class="text-ink">Heritage Award at Pontefract Civic Society's 2025 Design Awards</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- The building -->
-    <section class="py-16 bg-bone">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The building</h2>
-        <p class="text-ink/70 mb-3">
-          The Counting House is one of Pontefract's oldest buildings, set in the town centre with a long commercial history and now brought back into use as a bar and restaurant. The work sat inside an architect-led restoration of a building that had moved, settled and been altered over centuries.
-        </p>
-        <p class="text-ink/70">
-          Nothing was square, level or regular. Every opening, beam and junction had to be treated as its own problem, with new joinery made to sit convincingly inside old fabric rather than looking like a modern addition.
-        </p>
-      </div>
-    </section>
-
-    <!-- The work — alternating rows -->
-    <section class="py-16 lg:py-24 bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-3xl lg:text-4xl text-ink mb-14 text-center">The work</h2>
-        <div class="space-y-16 lg:space-y-24">
-          {features.map((f, i) => (
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
-                <h3 class="font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</h3>
-                {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
-              </div>
-              <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-                {f.images.length === 1 ? (
-                  f.images[0].portrait ? (
-                    <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
-                      <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
-                    </div>
-                  ) : (
-                    <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                  )
-                ) : (
-                  <div class="grid grid-cols-2 gap-4">
-                    {f.images.map((img) => (
-                      <div class="aspect-square overflow-hidden rounded-lg shadow-md">
-                        <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+    <!-- The building + overview -->
+    <section class="py-16 lg:py-24 bg-bone">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The building</h2>
+          <p class="text-ink/70 mb-3 leading-relaxed">
+            The Counting House is one of Pontefract's oldest buildings, set in the town centre with a long commercial history and now brought back into use as a bar and restaurant. The work sat inside an architect-led restoration of a building that had moved, settled and been altered over centuries.
+          </p>
+          <p class="text-ink/70 leading-relaxed">
+            Nothing was square, level or regular. Every opening, beam and junction had to be treated as its own problem, with new joinery made to sit convincingly inside old fabric rather than looking like a modern addition.
+          </p>
         </div>
+        <aside class="lg:col-span-5 p-6 lg:p-8 bg-white rounded-2xl border border-ink/10" aria-labelledby="ch-overview">
+          <h3 id="ch-overview" class="font-display text-lg text-ink mb-4">Project overview</h3>
+          <dl class="divide-y divide-ink/10 text-sm">
+            <div class="py-3 first:pt-0">
+              <dt class="text-xs uppercase tracking-[0.15em] text-oak mb-1">Key work</dt>
+              <dd class="text-ink">Oak staircases &amp; landings, solid oak front door &amp; frame, internal oak frames &amp; boxing-ins, kitchen studwork, beam repairs</dd>
+            </div>
+            <div class="py-3">
+              <dt class="text-xs uppercase tracking-[0.15em] text-oak mb-1">Restoration</dt>
+              <dd class="text-ink">Split beams drilled, bolted &amp; pulled back together; original exterior door frame spliced &amp; repaired; original Victorian cupboard door restored &amp; refitted</dd>
+            </div>
+            <div class="py-3 last:pb-0">
+              <dt class="text-xs uppercase tracking-[0.15em] text-oak mb-1">Recognition</dt>
+              <dd class="text-ink">Heritage Award at Pontefract Civic Society's 2025 Design Awards</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
+
+    <!-- Client review, verbatim from Google. Line breaks are the reviewer's own. Do not edit or shorten it. -->
+    <ReviewBand name="Guy Lister" context="Dry lining, external oak staircases and doors" background="bg-white">
+      <p>Many thanks to Rob at Heritage Joiners.</p>
+      <p>He dry-lined a room for us, then continued with the construction of external oak staircases and doors.</p>
+      <p>Great joinery skills.</p>
+      <p>Would definitely recommend to others and will use again next time &#128076;</p>
+    </ReviewBand>
+
+    <FeatureRows
+      features={features}
+      heading="h3"
+      title="The work"
+      intro="From first-fix studwork to the oak staircases and front door, this is what Heritage Joiners made, repaired and fitted."
+    />
 
     <!-- Matching + Outcome -->
-    <section class="py-16 bg-bone">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 lg:py-24 bg-bone">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
         <div>
           <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Matching old and new oak</h2>
-          <p class="text-ink/70 mb-3">
+          <p class="text-ink/70 mb-3 leading-relaxed">
             Much of the craft was in making new work sit naturally against old work. Old oak carries colour, movement, marks and character that new timber does not have on the bench. New sections had to be machined accurately, then finished with judgement so they did not read as too sharp or too clean once fitted.
           </p>
-          <p class="text-ink/70">
+          <p class="text-ink/70 leading-relaxed">
             New oak, reused oak and existing timber were brought together through proportion, profile, grain and finish. That is where bench-hand joinery experience shows: not just in making a piece correctly, but in knowing whether it looks right when you stand back in the building.
           </p>
         </div>
-        <div>
+        <div class="lg:border-l lg:border-ink/10 lg:pl-16">
           <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Outcome</h2>
-          <p class="text-ink/70 mb-3">
+          <p class="text-ink/70 mb-3 leading-relaxed">
             The Counting House was brought back into use with visible oak joinery and practical restoration carpentry forming a major part of the finished building. The rear oak staircases and landings, the solid oak front door and frame, the internal frames and boxing-ins, kitchen studwork, beam repairs, toilet-area details and restored original timber all work together without stripping the building of its age.
           </p>
-          <p class="text-ink/70">
+          <p class="text-ink/70 leading-relaxed">
             It is now a usable town-centre bar and restaurant that still carries the weight and character of an old Pontefract building. The restoration project went on to receive the Heritage Award at Pontefract Civic Society's 2025 Design Awards.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Heritage Award -->
-    <section id="heritage-award" class="py-16 bg-paper scroll-mt-24">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Heritage Award – The Counting House</h2>
-        <img
-          src="/images/case-studies/counting-house/heritage-award-counting-house.webp"
-          alt="Heritage Joiners receiving the Heritage Award for The Counting House at the Pontefract Civic Society 2025 Design Awards"
-          width="1479"
-          height="602"
-          loading="lazy"
-          class="max-w-full h-auto rounded-lg"
-        />
-        <p class="text-ink/60 text-sm mt-3">
-          The Counting House and the Pontefract Civic Society 2025 Design Awards presentation.
-        </p>
-        <p class="mt-3 text-sm">
-          <a href="https://www.pontefractcivicsociety.org.uk/design-awards-2026/" target="_blank" rel="noopener" class="text-oak underline">
-            View the Pontefract Civic Society Design Awards 2025 &rarr;
-          </a>
-        </p>
-      </div>
-    </section>
+    <AwardBand id="heritage-award" />
 
-    <!-- Overview + related -->
-    <section class="py-16 bg-bone">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 p-6 bg-paper rounded-lg border border-ink/10">
-          <h3 class="font-display text-lg text-ink mb-4">Project overview</h3>
-          <dl class="space-y-3 text-sm">
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Location</dt>
-              <dd class="text-ink sm:text-right">Pontefract, West Yorkshire</dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Building</dt>
-              <dd class="text-ink sm:text-right">One of Pontefract's oldest town-centre buildings</dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Main materials</dt>
-              <dd class="text-ink sm:text-right">Solid oak, reused/original oak, structural timber</dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Key work</dt>
-              <dd class="text-ink sm:text-right sm:max-w-md">Oak staircases &amp; landings, solid oak front door &amp; frame, internal oak frames &amp; boxing-ins, kitchen studwork, beam repairs</dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Restoration</dt>
-              <dd class="text-ink sm:text-right sm:max-w-md">Split beams drilled, bolted &amp; pulled back together; original exterior door frame spliced &amp; repaired; original Victorian cupboard door restored &amp; refitted</dd>
-            </div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-ink/60">Recognition</dt>
-              <dd class="text-ink sm:text-right">Heritage Award at Pontefract Civic Society's 2025 Design Awards</dd>
-            </div>
-          </dl>
-        </div>
+    <CountingHouseParts />
 
-        <div class="p-6 bg-paper rounded-lg border border-ink/10">
-          <h3 class="font-display text-lg text-ink mb-3">Related service pages</h3>
-          <ul class="space-y-2 text-sm">
-            <li><a href="/services/staircases" class="text-oak underline">Staircases</a></li>
-            <li><a href="/services/doors" class="text-oak underline">Doors</a></li>
-            <li><a href="/services/bespoke-joinery" class="text-oak underline">Bespoke Joinery</a></li>
-            <li><a href="/services/timber-repair" class="text-oak underline">Timber Repair &amp; Restoration</a></li>
-            <li><a href="/services/first-fix-carpentry" class="text-oak underline">First Fix Carpentry</a></li>
-            <li><a href="/areas/pontefract" class="text-oak underline">Pontefract area page</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sub-pages -->
-    <section class="py-16 bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="font-display text-2xl text-ink mb-8">This project in detail</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <a href="/case-studies/counting-house/oak-staircases" class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-lg text-ink mb-2">Oak Staircases &amp; Landings</h3>
-            <p class="text-ink/70 text-sm">Two rear solid-oak staircases and landings, with non-slip metal treads and the right weight for a historic interior.</p>
-            <span class="inline-block mt-4 text-oak font-display text-sm">Read more &rarr;</span>
-          </a>
-          <a href="/case-studies/counting-house/oak-front-door" class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-lg text-ink mb-2">Solid Oak Front Door &amp; Frame</h3>
-            <p class="text-ink/70 text-sm">A full oak entrance replacement, ledged and braced, over 60mm thick and made to look as though it always belonged.</p>
-            <span class="inline-block mt-4 text-oak font-display text-sm">Read more &rarr;</span>
-          </a>
-          <a href="/case-studies/counting-house/oak-frames-and-joinery" class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-lg text-ink mb-2">Oak Frames, Boxing-ins &amp; Interior Details</h3>
-            <p class="text-ink/70 text-sm">Oak frames, toilet-area details, boxing-ins, a rustic window feature and shaped decorative oak around the bar stair.</p>
-            <span class="inline-block mt-4 text-oak font-display text-sm">Read more &rarr;</span>
-          </a>
-          <a href="/case-studies/counting-house/beam-repair-and-restoration" class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-lg text-ink mb-2">Beam Repair &amp; Restoration Carpentry</h3>
-            <p class="text-ink/70 text-sm">Split beams pulled back together, kitchen studwork, and original timber pieces repaired and refitted.</p>
-            <span class="inline-block mt-4 text-oak font-display text-sm">Read more &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-16 bg-ink text-bone">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-display text-3xl mb-4">Need joinery for an old building?</h2>
-        <p class="text-bone/70 mb-8 max-w-2xl mx-auto">For oak staircases, doors, interior frames or restoration carpentry, send a few details of the building and the work required. Rob will give you a practical first view before arranging a site visit.</p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <WhatsAppCTA />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </section>
+    <CaseStudyCTA
+      title="Need joinery for an old building?"
+      text="For oak staircases, doors, interior frames or restoration carpentry, send a few details of the building and the work required. Rob will give you a practical first view before arranging a site visit."
+      related={[
+        { name: 'Staircases', href: '/services/staircases' },
+        { name: 'Doors', href: '/services/doors' },
+        { name: 'Bespoke Joinery', href: '/services/bespoke-joinery' },
+        { name: 'Timber Repair & Restoration', href: '/services/timber-repair' },
+        { name: 'First Fix Carpentry', href: '/services/first-fix-carpentry' },
+        { name: 'Joiner in Pontefract', href: '/areas/pontefract' },
+      ]}
+    />
   </article>
 </CaseStudyLayout>

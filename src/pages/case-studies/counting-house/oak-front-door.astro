@@ -1,10 +1,12 @@
 ---
 import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
-import PhoneLink from '../../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../../components/ui/WhatsAppCTA.astro';
+import CaseStudyHero from '../../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../../components/case-study/FeatureRows.astro';
+import CountingHouseParts from '../../../components/case-study/CountingHouseParts.astro';
+import CaseStudyCTA from '../../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 
 const breadcrumbs = [
   { name: 'The Counting House', url: `${url}/case-studies/counting-house` },
@@ -62,77 +64,29 @@ const features = [
   articleProps={articleProps}
   ogImage="/images/case-studies/counting-house/the-counting-house-oak-front-door-in-situ.webp"
 >
-  <!-- Hero -->
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-oak uppercase tracking-wide mb-4">The Counting House — Pontefract</p>
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-6">Solid Oak Front Door &amp; Frame</h1>
-      <p class="text-xl text-ink/70 max-w-2xl mb-10">
-        A complete front entrance replacement in solid oak, made as a heavy ledged and braced door and fitted to look as though it had always belonged to the building.
-      </p>
-      <img
-        src={`${base}/the-counting-house-oak-front-door-in-situ.webp`}
-        alt="Finished solid oak front door in place at the entrance of The Counting House, Pontefract"
-        width="1500"
-        height="844"
-        fetchpriority="high"
-        class="w-full h-auto rounded-2xl shadow-lg"
-      />
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="The Counting House — Pontefract"
+    title="Solid Oak Front Door & Frame"
+    image={{ src: `${base}/the-counting-house-oak-front-door-in-situ.webp`, alt: "Finished solid oak front door in place at the entrance of The Counting House, Pontefract", width: 1500, height: 844 }}
+    layout="cover"
+    trail={[{ name: 'Case studies', href: '/case-studies' }, { name: 'The Counting House', href: '/case-studies/counting-house' }]}
+    award
+  >
+    <p>A complete front entrance replacement in solid oak, made as a heavy ledged and braced door and fitted to look as though it had always belonged to the building.</p>
+  </CaseStudyHero>
 
-  <!-- Alternating rows -->
-  <section class="py-16 lg:py-24 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="space-y-16 lg:space-y-24">
-        {features.map((f, i) => (
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
-              <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</h2>
-              {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
-            </div>
-            <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-              {f.images.length === 1 ? (
-                f.images[0].portrait ? (
-                  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
-                    <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
-                  </div>
-                ) : (
-                  <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                )
-              ) : (
-                <div class="grid grid-cols-2 gap-4">
-                  {f.images.map((img) => (
-                    <div class="aspect-square overflow-hidden rounded-lg shadow-md">
-                      <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+  <FeatureRows features={features} background="bg-bone" />
 
-      <div class="flex flex-wrap gap-6 pt-16 mt-16 border-t border-ink/10">
-        <a href="/case-studies/counting-house" class="text-oak font-display">← Back to Counting House</a>
-        <a href="/services/doors" class="text-oak font-display">Doors service →</a>
-        <a href="/services/external-door-fitting" class="text-oak font-display">External Door Fitting →</a>
-        <a href="/services/bespoke-joinery" class="text-oak font-display">Bespoke Joinery →</a>
-        <a href="/services/timber-hardwoods" class="text-oak font-display">Timber &amp; Hardwoods →</a>
-      </div>
-    </div>
-  </section>
+  <CountingHouseParts current="/case-studies/counting-house/oak-front-door" title="More from this project" />
 
-  <!-- CTA -->
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need a solid oak door made?</h2>
-      <p class="text-ink/70 mb-8 max-w-2xl mx-auto">For a new oak door, frame or period entrance, send the opening details and photos of the building. Rob will advise on construction, proportion and fitting.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Need a solid oak door made?"
+    text="For a new oak door, frame or period entrance, send the opening details and photos of the building. Rob will advise on construction, proportion and fitting."
+    related={[
+    { name: 'Doors service', href: '/services/doors' },
+    { name: 'External Door Fitting', href: '/services/external-door-fitting' },
+    { name: 'Bespoke Joinery', href: '/services/bespoke-joinery' },
+    { name: 'Timber & Hardwoods', href: '/services/timber-hardwoods' },
+    ]}
+  />
 </CaseStudyLayout>

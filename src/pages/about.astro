@@ -1,133 +1,322 @@
 ---
 /**
  * About page
+ *
+ * Sections: dark intro with Rob's opening and key facts · bench-to-building
+ * timeline · general joinery first · approach (three steps) · proof (where the
+ * work has been + two case studies) · reviews · where we work · CTA.
+ * All wording is Rob's existing copy, re-arranged; no new claims.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhoneLink from '../components/ui/PhoneLink.astro';
 import WhatsAppCTA from '../components/ui/WhatsAppCTA.astro';
+import ReviewsStrip from '../components/sections/ReviewsStrip.astro';
 import { siteConfig } from '../config/site';
 
-const { name, phone } = siteConfig;
+const { phone } = siteConfig;
+
+const facts = [
+  { value: '35+ years', label: 'at the trade, workshop and site' },
+  { value: 'NVQ Level 2', label: 'Carpentry and Joinery, time served' },
+  { value: 'Pergo', label: 'Certified Installer for laminate and wood flooring', href: '/services/flooring' },
+  { value: 'Heritage Award', label: "Pontefract Civic Society's 2025 Design Awards", href: '/case-studies/counting-house' },
+];
+
+const timeline = [
+  {
+    step: 'Where it started',
+    title: 'Furniture at 16',
+    text: 'Polishing furniture, delivering it, seeing how it was put together, and then making pieces myself. Timber, tools, finish, and learning how something should be made before anyone sees the final coat.',
+  },
+  {
+    step: 'The bench',
+    title: 'Workshop trained',
+    text: 'Making doors, windows, stairs, vanity units, furniture, and general joinery in hardwoods and softwoods. A fully qualified apprentice trained bench hand joiner, time served.',
+  },
+  {
+    step: 'The building',
+    title: 'Decades on site',
+    text: 'Refurbishments, commercial work, old buildings, listed properties, insurance restoration, estate buildings, museums, and full strip-out-to-finish jobs.',
+  },
+  {
+    step: 'Today',
+    title: 'Heritage Joiners, Pontefract',
+    text: 'General joinery and carpentry for homes across Yorkshire, with the heritage side kept for the old buildings that need that judgement.',
+  },
+];
+
+const approach = [
+  {
+    title: 'Set it out correctly',
+    text: 'Whether it is a kitchen, staircase, roof structure, or fitted storage, the setting out has to be right before the first cut. Bad preparation shows up later.',
+  },
+  {
+    title: 'Repair honestly',
+    text: 'When a period building or older timber element can be repaired soundly, I will say so. When it cannot, I will explain why replacement is the more honest route.',
+    links: [
+      { href: '/repair-or-replace', label: 'Repair or replace?' },
+      { href: '/services/timber-repair', label: 'Timber repair' },
+    ],
+  },
+  {
+    title: 'Finish with care',
+    text: 'The last stage matters. Trim, fitting, timber choice, careful preparation, and finish matching all decide whether a job sits properly in the building.',
+  },
+];
+
+const places = ['Ironbridge Museum', 'Birmingham Airport', 'Jewellery Quarter art gallery, Birmingham', 'Norfolk estate buildings', 'Old and listed buildings', 'Commercial sites', 'Full refurbishments'];
+
+const areas = [
+  { href: '/areas/pontefract', label: 'Pontefract' },
+  { href: '/areas/wakefield', label: 'Wakefield' },
+  { href: '/areas/castleford', label: 'Castleford' },
+  { href: '/areas/featherstone', label: 'Featherstone' },
+  { href: '/areas/knottingley', label: 'Knottingley' },
+  { href: '/areas/normanton', label: 'Normanton' },
+  { href: '/areas/leeds', label: 'Leeds' },
+  { href: '/areas/yorkshire', label: 'Wider Yorkshire' },
+];
 ---
 
 <BaseLayout title="About Heritage Joiners" ogImage="/images/about/heritage-joiners-hand-cut-dovetails-furniture.webp" description="Meet Rob at Heritage Joiners, a fully qualified, time-served bench hand joiner with over 35 years' experience in carpentry, joinery and old buildings.">
+  <!-- Intro -->
+  <section class="bg-ink text-bone py-16 lg:py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div class="lg:col-span-7">
+        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">About Rob</p>
+        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-6">About Heritage Joiners</h1>
+        <p class="text-xl lg:text-2xl text-bone/90 leading-relaxed font-display">
+          I'm Rob. I started at 16 with furniture, and I've been at the bench and on site ever since.
+        </p>
+        <p class="text-lg text-bone/75 leading-relaxed mt-5">
+          I'm a fully qualified apprentice trained bench hand joiner, time served, with over 35 years' experience. Heritage Joiners is general joinery and carpentry, not a repair-only business: doors, kitchens, stairs, skirting, first fix, second fix, roofing carpentry, flooring, fitted work, and small repairs all sit here.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <WhatsAppCTA />
+          <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="relative">
+          <div class="hidden lg:block absolute -inset-4 border border-brass/30 rounded-2xl translate-x-5 translate-y-5" aria-hidden="true"></div>
+          <img
+            src="/images/about/heritage-joiners-hand-cut-dovetails-furniture.webp"
+            alt="Hand-cut dovetail joints on antique drawers — furniture and joinery construction"
+            width="748"
+            height="1000"
+            fetchpriority="high"
+            class="relative w-full h-auto rounded-2xl shadow-2xl"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Key facts -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 lg:mt-20">
+      <ul class="grid grid-cols-2 lg:grid-cols-4 border-t border-bone/15">
+        {facts.map((f, i) => (
+          <li class:list={['pt-6 pb-2 pr-4', i > 0 && 'lg:pl-6 lg:border-l lg:border-bone/15', i % 2 === 1 && 'pl-4 border-l border-bone/15 lg:pl-6']}>
+            {f.href ? (
+              <a href={f.href} class="group block">
+                <p class="font-display text-2xl lg:text-3xl text-bone group-hover:text-brass transition-colors">{f.value}</p>
+                <p class="text-sm text-bone/70 mt-1">{f.label}</p>
+              </a>
+            ) : (
+              <>
+                <p class="font-display text-2xl lg:text-3xl text-bone">{f.value}</p>
+                <p class="text-sm text-bone/70 mt-1">{f.label}</p>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Timeline -->
   <section class="py-16 lg:py-24 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start">
-      <div class="lg:col-span-3">
-        <p class="text-oak uppercase tracking-wide mb-4">{name}</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-8">
-          About Heritage Joiners
-        </h1>
-        <div class="prose prose-lg text-ink">
-          <p>
-            I'm Rob. I started at 16 with furniture — polishing furniture, delivering it, seeing how it was put together, and then making pieces myself. That was the start of it: timber, tools, finish, and learning how something should be made before anyone sees the final coat.
-          </p>
-          <p>
-            I hold an NVQ Level 2 in Carpentry and Joinery and am a fully qualified apprentice trained bench hand joiner, time served, with over 35 years' experience. I trained in the workshop making doors, windows, stairs, vanity units, furniture, and general joinery in hardwoods and softwoods, then spent decades on site across refurbishments, commercial work, old buildings, listed properties, insurance restoration, estate buildings, museums, and full strip-out-to-finish jobs. I am also a Pergo Certified Installer, registered to fit Pergo <a href="/services/flooring" class="text-oak underline">laminate and wood flooring</a>.
-          </p>
-          <p>
-          Heritage Joiners is general joinery and carpentry, not a repair-only business. Doors, kitchens, stairs, skirting, first fix, second fix, roofing carpentry, flooring, fitted work, and small repairs all sit here. The heritage side is still important because old buildings need judgement, but practical <a href="/services" class="text-oak underline">carpentry and joinery services</a> for homes across Yorkshire comes first.
-        </p>
-        </div>
+      <div class="max-w-2xl mb-12">
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">From the bench to the building</p>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Workshop trained, site proven</h2>
+        <p class="text-ink/70">Learning how something should be made before anyone sees the final coat, then decades of putting that into real buildings.</p>
       </div>
-        <img
-          src="/images/about/heritage-joiners-hand-cut-dovetails-furniture.webp"
-          alt="Hand-cut dovetail joints on antique drawers — furniture and joinery construction"
-          width="748"
-          height="1000"
-          class="w-full h-auto rounded-2xl shadow-lg lg:col-span-2 lg:sticky lg:top-24"
-        />
-      </div>
+      <ol class="timeline grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+        {timeline.map((t, i) => (
+          <li class="relative pl-8 lg:pl-0 lg:pt-10">
+            <span class="tl-dot" aria-hidden="true"></span>
+            <p class="text-oak text-xs uppercase tracking-[0.18em] mb-2">{String(i + 1).padStart(2, '0')} · {t.step}</p>
+            <h3 class="font-display text-xl text-ink mb-2">{t.title}</h3>
+            <p class="text-ink/70 text-[15px] leading-relaxed">{t.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="py-16 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+  <!-- Problem-solving -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <figure>
+        <img
+          src="/images/about/heritage-joiners-oak-specialists.webp"
+          alt="Oak boards and sections stacked in the Heritage Joiners workshop"
+          loading="lazy"
+          width="1315"
+          height="681"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <figcaption class="text-ink/70 text-sm mt-3">Oak in the workshop, boards and sections ready for the bench.</figcaption>
+      </figure>
       <div>
         <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Good joinery is problem-solving</h2>
-        <p class="text-ink/70 mb-3">
-          Every building throws something at you: an out-of-square opening, a weak frame, bad angles, old repairs, uneven floors, difficult roof geometry, or timber that is not behaving the way the drawing says it should. Good joinery is problem-solving.
+        <p class="text-ink/70 mb-4">
+          Every building throws something at you: an out-of-square opening, a weak frame, bad angles, old repairs, uneven floors, difficult roof geometry, or timber that is not behaving the way the drawing says it should.
+        </p>
+        <p class="text-ink/70 mb-4">
+          The skill is finding the right solution: structurally sound, practical to build, and finished so it looks right. If one method will not work, there is usually another way to set it out, frame it, cut it, or repair it.
         </p>
         <p class="text-ink/70">
-          The skill is finding the right solution - structurally sound, practical to build, and finished so it looks right. If one method will not work, there is usually another way to set it out, frame it, cut it, or repair it.
+          The heritage side is still important because old buildings need judgement, but practical <a href="/services" class="text-oak underline underline-offset-4">carpentry and joinery services</a> for homes across Yorkshire come first.
         </p>
       </div>
-      <div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="py-16 lg:py-24 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-10">How we approach timber work</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/10 rounded-xl overflow-hidden border border-ink/10">
+        {approach.map((a, i) => (
+          <li class="bg-paper p-7 lg:p-9 flex flex-col">
+            <span class="font-display text-5xl text-oak/80 leading-none mb-6" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="font-display text-xl text-ink mb-3">{a.title}</h3>
+            <p class="text-ink/70 flex-1">{a.text}</p>
+            {a.links && (
+              <p class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+                {a.links.map((l) => <a href={l.href} class="font-display text-oak hover:underline underline-offset-4">{l.label} →</a>)}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section class="py-16 lg:py-24 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 mb-12">
+        <div class="lg:col-span-5">
+          <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">Notable work and proof</p>
+          <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Where the work has been</h2>
+          <p class="text-ink/70">
+            Old and listed buildings, commercial sites, museums and full refurbishments. Other jobs are written up on the <a href="/blog" class="text-oak underline underline-offset-4">blog</a> and finished work is in the <a href="/gallery" class="text-oak underline underline-offset-4">gallery</a>.
+          </p>
+        </div>
+        <ul class="lg:col-span-7 flex flex-wrap content-start gap-2.5">
+          {places.map((p) => (
+            <li class="px-4 py-2 rounded-full border border-ink/15 bg-white text-ink/80 text-[15px]">{p}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="/case-studies/counting-house" class="group block rounded-xl overflow-hidden bg-white border border-ink/10 hover:border-oak transition-colors">
+          <div class="aspect-[16/9] overflow-hidden">
+            <img src="/images/case-studies/counting-house/counting-house-hero.webp" alt="The Counting House, Pontefract — timber-framed historic building" width="900" height="640" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          </div>
+          <div class="p-6 lg:p-7">
+            <p class="text-oak uppercase tracking-[0.18em] text-xs mb-2">Pontefract · Award-winning project</p>
+            <h3 class="font-display text-xl text-ink mb-2">The Counting House</h3>
+            <p class="text-ink/70 mb-4">Specialist oak joinery and restoration carpentry, a project later recognised with the Heritage Award at Pontefract Civic Society's 2025 Design Awards.</p>
+            <span class="font-display text-oak group-hover:underline underline-offset-4">View the case study →</span>
+          </div>
+        </a>
+        <a href="/case-studies/dunster-windows" class="group block rounded-xl overflow-hidden bg-white border border-ink/10 hover:border-oak transition-colors">
+          <div class="aspect-[16/9] overflow-hidden">
+            <img src="/images/case-studies/dunster-windows/sash-window-refurbishment-pontefract.webp" alt="Refurbished timber sash windows on a period building in Pontefract" width="1920" height="1080" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          </div>
+          <div class="p-6 lg:p-7">
+            <p class="text-oak uppercase tracking-[0.18em] text-xs mb-2">Pontefract Castle Conservation Area</p>
+            <h3 class="font-display text-xl text-ink mb-2">Dunster Windows</h3>
+            <p class="text-ink/70 mb-4">Eleven timber sash windows and the main entrance door, repaired rather than replaced.</p>
+            <span class="font-display text-oak group-hover:underline underline-offset-4">View the case study →</span>
+          </div>
+        </a>
+      </div>
+
+      <figure class="mt-12 max-w-4xl mx-auto">
+        <img
+          src="/images/about/heritage-joiners-hipped-roof-extension.webp"
+          alt="Two-storey extension under construction with a hipped roof timber structure by Heritage Joiners"
+          width="1200"
+          height="678"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
+        <figcaption class="text-ink/70 text-sm mt-3">A hipped-roof extension in progress: structural carpentry and cut-roof work on site.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <ReviewsStrip background="bg-white" />
+
+  <!-- Where we work -->
+  <section class="py-16 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <div class="lg:col-span-5">
         <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Where we work</h2>
         <p class="text-ink/70">
-          Based in <a href="/areas/pontefract" class="text-oak underline">Pontefract</a> and working across West Yorkshire, including <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a>. I also travel wider across <a href="/areas/yorkshire" class="text-oak underline">Yorkshire</a> for the right timber-led projects, especially where old-building experience, hardwood and softwood knowledge, or workshop-trained and site-proven joinery is useful.
+          Based in Pontefract and working across West Yorkshire. I also travel wider across Yorkshire for the right timber-led projects, especially where old-building experience, hardwood and softwood knowledge, or workshop-trained and site-proven joinery is useful.
         </p>
+        <a href="/areas" class="inline-block mt-5 font-display text-oak hover:underline underline-offset-4">See the coverage map →</a>
       </div>
+      <ul class="lg:col-span-7 flex flex-wrap content-start gap-2.5">
+        {areas.map((a) => (
+          <li><a href={a.href} class="inline-block px-4 py-2 rounded-full border border-ink/15 bg-paper text-ink/80 hover:border-oak hover:text-oak transition-colors">{a.label}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="py-12 bg-bone">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <img
-        src="/images/about/heritage-joiners-oak-specialists.webp"
-        alt="Oak boards and sections stacked in the Heritage Joiners workshop"
-        loading="lazy"
-        width="1315"
-        height="681"
-        class="w-full h-auto rounded-lg"
-      />
-      <p class="text-ink/60 text-sm mt-3 text-center">Oak in the workshop — boards and sections ready for the bench.</p>
-    </div>
-  </section>
-
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">How we approach timber work</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 bg-paper rounded-lg border border-ink/10">
-          <h3 class="font-display text-xl text-ink mb-3">Set it out correctly</h3>
-          <p class="text-ink/70">Whether it is a kitchen, staircase, roof structure, or fitted storage, the setting out has to be right before the first cut. Bad preparation shows up later.</p>
-        </div>
-        <div class="p-6 bg-paper rounded-lg border border-ink/10">
-          <h3 class="font-display text-xl text-ink mb-3">Repair honestly</h3>
-          <p class="text-ink/70">When a period building or older timber element can be repaired soundly, I will say so. When it cannot, I will explain why replacement is the more honest route. That judgement is set out in full in the <a href="/repair-or-replace" class="text-oak underline">repair-or-replace assessment</a>, and shown in practice in <a href="/services/timber-repair" class="text-oak underline">timber repair and restoration</a>.</p>
-        </div>
-        <div class="p-6 bg-paper rounded-lg border border-ink/10">
-          <h3 class="font-display text-xl text-ink mb-3">Finish with care</h3>
-          <p class="text-ink/70">The last stage matters. Trim, fitting, timber choice, careful preparation, and finish matching all decide whether a job sits properly in the building.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-16 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Notable work and proof</h2>
-      <p class="text-ink/70 mb-6">
-        My working history includes Ironbridge Museum, Birmingham Airport, the Jewellery Quarter art gallery in Birmingham, Norfolk estate buildings, old and listed buildings, commercial sites, and full refurbishments. The Pontefract proof is The Counting House: Heritage Joiners contributed specialist oak joinery and restoration carpentry to The Counting House in Pontefract - a project later recognised with the Heritage Award at Pontefract Civic Society's 2025 Design Awards.
-      </p>
-      <p class="text-ink/70 mb-6">
-        More recently, eleven timber sash windows and the main entrance door were repaired rather than replaced on a building in the Pontefract Castle Conservation Area &mdash; written up as the <a href="/case-studies/dunster-windows" class="text-oak underline">Dunster Windows case study</a>. Other jobs are documented on the <a href="/blog" class="text-oak underline">blog</a>, finished work is in the <a href="/gallery" class="text-oak underline">gallery</a>, and what customers have said is on the <a href="/reviews" class="text-oak underline">reviews page</a>.
-      </p>
-      <a href="/case-studies/counting-house" class="text-oak font-display">View Counting House &rarr;</a>
-      <img
-        src="/images/about/heritage-joiners-hipped-roof-extension.webp"
-        alt="Two-storey extension under construction with a hipped roof timber structure by Heritage Joiners"
-        width="1200"
-        height="678"
-        loading="lazy"
-        class="w-full h-auto rounded-2xl shadow-lg mt-10"
-      />
-      <p class="text-ink/60 text-sm mt-3">A hipped-roof extension in progress — structural carpentry and cut-roof work on site.</p>
-    </div>
-  </section>
-
+  <!-- CTA -->
   <section class="py-16 bg-ink text-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="font-display text-3xl mb-4">Get in touch</h2>
-      <p class="text-bone/70 mb-8 mx-auto">
+      <p class="text-bone/80 mb-8 mx-auto max-w-xl">
         Send photos first and I can usually give a faster, clearer answer on whether the job fits and what the next step should be.
       </p>
       <div class="flex flex-wrap justify-center gap-4">
         <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
+        <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* Timeline rail: vertical on phones/tablets, horizontal from lg. */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0.4rem; top: 0.5rem; bottom: 0.5rem; width: 1px;
+    background: linear-gradient(to bottom, var(--color-oak), rgb(126 97 64 / 0.15));
+  }
+  .tl-dot {
+    position: absolute; left: 0; top: 0.2rem; width: 0.85rem; height: 0.85rem; border-radius: 9999px;
+    background: var(--color-paper); border: 2px solid var(--color-oak);
+  }
+  .timeline li:last-child .tl-dot { background: var(--color-oak); }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .timeline::before { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .timeline::before {
+      left: 0; right: 0; top: 0.4rem; bottom: auto; width: auto; height: 1px;
+      background: linear-gradient(to right, var(--color-oak), rgb(126 97 64 / 0.15));
+    }
+    .tl-dot { top: 0; }
+  }
+</style>

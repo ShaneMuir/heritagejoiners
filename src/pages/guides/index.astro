@@ -4,6 +4,8 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../config/site';
 
 const { url } = siteConfig;
@@ -90,63 +92,61 @@ const itemListSchema = {
   <BreadcrumbSchema items={breadcrumbs} />
   <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
 
-  <!-- Hero: same pattern as the services and doors pages. -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src="/images/guides/carpentry-and-joinery-guides-workshop-bench.webp"
-      alt="Chisels, a tape measure, speed square, spirit level, hammer and hand saw laid out on a workshop bench"
-      width="1408"
-      height="768"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Guides</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Carpentry &amp; Joinery Guides</h1>
-        <p class="text-lg text-ink/80">
-          Practical carpentry and joinery advice based on more than 35 years of hands-on experience. These guides explain things clearly, helping you understand the work involved, make informed decisions and get the details right.
+  <CaseStudyHero
+    eyebrow="Guides"
+    title="Carpentry & Joinery Guides"
+    image={{ src: '/images/guides/carpentry-and-joinery-guides-workshop-bench.webp', alt: 'Chisels, a tape measure, speed square, spirit level, hammer and hand saw laid out on a workshop bench', width: 1408, height: 768 }}
+  >
+    <p>Practical carpentry and joinery advice based on more than 35 years of hands-on experience. These guides explain things clearly, helping you understand the work involved, make informed decisions and get the details right.</p>
+  </CaseStudyHero>
+
+  <section class="py-16 lg:py-24 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 lg:mb-16">
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">{orderedGuides.length} reference guides</p>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Proper names, real measurements</h2>
+        <p class="text-ink/70 leading-relaxed">
+          Door sizes, moulding profiles, timber types, finishes, and the problems that come with old timber. Proper names, real measurements, and how to tell one thing from another.
         </p>
       </div>
+
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {orderedGuides.map((guide) => (
+          <li class="group relative bg-white rounded-2xl border border-ink/10 overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
+            {guide.image && (
+              <div class="aspect-[16/9] overflow-hidden bg-bone">
+                <img src={guide.image} alt={guide.alt ?? ''} loading="lazy" width="800" height="450"
+                     class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+              </div>
+            )}
+            <div class="p-6 lg:p-8 flex flex-col flex-1">
+              <p class="text-oak uppercase tracking-[0.15em] text-xs mb-3">{guide.category}</p>
+              <h3 class="gi-title font-display text-ink mb-3 group-hover:text-oak transition-colors">
+                <a href={guide.href} class="after:absolute after:inset-0">{guide.title}</a>
+              </h3>
+              <p class="text-ink/70 leading-relaxed mb-6">{guide.description}</p>
+              <span class="mt-auto text-oak font-display" aria-hidden="true">Read the guide &rarr;</span>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-ink/70 mb-12 max-w-3xl">
-        Door sizes, moulding profiles, timber types, finishes, and the problems that come with old timber. Proper names, real measurements, and how to tell one thing from another.
-      </p>
-
-      {guideGroups.map((group) => (
-        <>
-          <h2 class="font-display text-2xl text-ink mb-4 mt-8 pb-2 border-b border-ink/10">{group.category}</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-            {group.guides.map((guide) => {
-              const image = guide.image;
-              return (
-                <a href={guide.href} class="service-card group relative">
-                  {image && (
-                    <img
-                      src={image}
-                      alt={guide.alt ?? guide.title}
-                      loading="lazy"
-                      width="600"
-                      height="192"
-                      class="service-card-image w-full object-cover"
-                    />
-                  )}
-                  <div class="service-card-content">
-                    <h3 class="font-display text-xl text-ink mb-3 group-hover:text-oak transition-colors">{guide.title}</h3>
-                    <p class="text-ink/70 text-sm mb-4 leading-relaxed">{guide.description}</p>
-                    <span class="mt-auto text-oak font-display text-xs">Read the guide &rarr;</span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </>
-      ))}
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Got a question these don't answer?"
+    text="Send a few photos of the job and Rob will give you an honest first view."
+    relatedLabel="Also worth reading"
+    related={[
+      { name: 'Real jobs and advice', href: '/blog' },
+      { name: 'Case studies', href: '/case-studies' },
+      { name: 'All services', href: '/services' },
+    ]}
+  />
 </BaseLayout>
+
+<style>
+  /* typography.css sizes h3/h4 globally; keep these on the site scale */
+  .gi-title { font-size: 1.5rem; line-height: 1.25; }
+  @media (min-width: 1024px) { .gi-title { font-size: 1.75rem; } }
+</style>

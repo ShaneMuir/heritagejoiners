@@ -1,0 +1,90 @@
+---
+/**
+ * Case-study feature rows: numbered, alternating text/image.
+ * Image rules (unchanged in spirit from the original pages):
+ *  - one portrait image  → 4/5 framed crop
+ *  - one landscape image → shown whole
+ *  - several, all landscape → stacked, shown whole
+ *  - two or four mixed/portrait → 2-col 4/5 tiles
+ *  - three → first tile across the full width, two below
+ */
+interface Img { src: string; alt: string; width: number; height: number; portrait?: boolean }
+interface Feature { title: string; body: string[]; images: Img[] }
+interface Props {
+  features: Feature[];
+  heading?: 'h2' | 'h3';
+  background?: string;
+  title?: string;
+  intro?: string;
+}
+
+const { features, heading = 'h2', background = 'bg-paper', title, intro } = Astro.props;
+const H = heading;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class:list={['py-16 lg:py-24', background]}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {title && (
+      <div class="max-w-2xl mb-14 lg:mb-20">
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">{features.length} parts of the job</p>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">{title}</h2>
+        {intro && <p class="text-ink/70 leading-relaxed">{intro}</p>}
+      </div>
+    )}
+
+    <ol class="space-y-16 lg:space-y-28">
+      {features.map((f, i) => {
+        const n = f.images.length;
+        const flip = n > 0 && i % 2 === 1;
+        const allLandscape = n > 1 && f.images.every((im) => !im.portrait);
+        return (
+          <li class:list={['grid grid-cols-1 gap-8 lg:gap-16 items-center', n > 0 && 'lg:grid-cols-2']}>
+            <div class:list={['fr-text', flip && 'lg:order-2']}>
+              <div class="fr-num font-display text-oak leading-none mb-4" aria-hidden="true">{pad(i + 1)}</div>
+              <H class="fr-h font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</H>
+              {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
+            </div>
+
+            {n > 0 && (
+              <div class:list={[flip && 'lg:order-1']}>
+                {n === 1 ? (
+                  f.images[0].portrait ? (
+                    <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+                      <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
+                    </div>
+                  ) : (
+                    <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+                  )
+                ) : allLandscape ? (
+                  <div class="space-y-4">
+                    {f.images.map((img) => (
+                      <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
+                    ))}
+                  </div>
+                ) : (
+                  <div class="grid grid-cols-2 gap-3 lg:gap-4">
+                    {f.images.map((img, j) => (
+                      <div class:list={['overflow-hidden rounded-xl shadow-md', n === 3 && j === 0 ? 'col-span-2 aspect-[16/10]' : 'aspect-[4/5]']}>
+                        <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* typography.css sets an unlayered h2 clamp; keep feature headings on the section scale */
+  .fr-h { font-size: 1.5rem; line-height: 2rem; }
+  @media (min-width: 1024px) { .fr-h { font-size: 1.875rem; line-height: 2.25rem; } }
+  .fr-text { max-width: 36rem; }
+  .fr-num { font-size: 2.5rem; }
+  @media (min-width: 1024px) { .fr-num { font-size: 3.25rem; } }
+</style>

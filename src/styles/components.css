@@ -140,23 +140,27 @@
   }
 }
 
-/* Button styling with premium feel */
-button, a[role="button"], .btn {
-  font-family: var(--font-ui);
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-size: 0.875rem;
-  padding: 1rem 2rem;
-  border-radius: 0.375rem;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  border: none;
-}
+/* Button styling with premium feel. In the components layer so Tailwind
+   utilities and component-scoped styles can override it. The hover lift is
+   for .btn only, not every <button> (icon and menu buttons shouldn't jump). */
+@layer components {
+  button, a[role="button"], .btn {
+    font-family: var(--font-ui);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    padding: 1rem 2rem;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+  }
 
-button:hover, a[role="button"]:hover, .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  a[role="button"]:hover, .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
 }
 
 /* Primary CTA */

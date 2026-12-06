@@ -8,7 +8,7 @@ areas: ["Doncaster"]
 ---
 
 <figure>
-  <img src="/images/blog/stud-partition/finished-stud-partition-wall-with-internal-door-doncaster.webp" alt="Finished timber stud partition wall with a new internal door at a Doncaster property" width="1500" height="844" />
+  <img src="/images/blog/stud-partition/finished-stud-partition-wall-with-internal-door-doncaster.webp" alt="Finished timber stud partition wall with a new internal door at a Doncaster property" width="1500" height="844" fetchpriority="high" />
   <figcaption>The finished stud partition wall and new internal door at the Doncaster property.</figcaption>
 </figure>
 

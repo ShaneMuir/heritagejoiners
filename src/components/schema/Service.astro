@@ -20,9 +20,8 @@ interface Props {
 }
 
 const props = Astro.props;
-const { url, name: siteName } = siteConfig;
+const { url } = siteConfig;
 
-const providerName = props.provider?.name || siteName;
 const providerUrl = props.provider?.url || url;
 const areaServed = props.areaServed || siteConfig.serviceArea;
 
@@ -32,15 +31,12 @@ const schema = {
   name: props.name,
   description: props.description,
   url: props.url,
-  image: props.image || `${url}/images/heritage-joiners-social-card-v2.jpg`,
+  image: props.image ? new URL(props.image, url).href : `${url}/images/heritage-joiners-social-card-v2.jpg`,
   serviceType: props.serviceType || props.name,
   ...(props.category ? { category: props.category } : {}),
-  provider: {
-    '@id': `${providerUrl}/#localbusiness`,
-    '@type': 'LocalBusiness',
-    name: providerName,
-    url: providerUrl,
-  },
+  // Reference the site-wide #localbusiness node by @id only; re-typing it
+  // here as plain LocalBusiness conflicts with its real type.
+  provider: { '@id': `${providerUrl}/#localbusiness` },
   areaServed: areaServed.map((area) => (
     typeof area === 'string'
       ? {
@@ -49,7 +45,8 @@ const schema = {
         }
       : area
   )),
-  priceRange: props.priceRange || '££',
+  // priceRange is a LocalBusiness property (emitted site-wide on that node), not
+  // a Service one, so it is deliberately not output here even if passed.
 };
 ---
 

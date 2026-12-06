@@ -1,18 +1,56 @@
 ---
 /**
  * Contact page
+ *
+ * Dark photo hero · three ways to get in touch (WhatsApp first) beside the
+ * form · what to send · what happens next. The form posts to
+ * functions/api/contact.ts; its enhanced-submit script is unchanged apart from
+ * living further down the page.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhoneLink from '../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../components/ui/WhatsAppCTA.astro';
+import EmailLink from '../components/ui/EmailLink.astro';
 import { siteConfig } from '../config/site';
 
-const { name, phone, whatsapp, address, hours } = siteConfig;
+const { phone, whatsapp, address, hours } = siteConfig;
+const waLink = `${whatsapp.link}?text=${encodeURIComponent("Hi Heritage Joiners, I'd like to discuss a joinery job")}`;
+
+const jobTypes = [
+  'Doors',
+  'Staircase or banisters',
+  'Kitchen',
+  'Fitted wardrobes or joinery',
+  'Loft conversion',
+  'Windows',
+  'Flooring',
+  'Skirting and architrave',
+  'Roof carpentry',
+  'Timber repair or restoration',
+  'Something else',
+];
+
+const toSend = [
+  { title: 'Postcode and town', text: 'So Rob knows where the job is.' },
+  { title: 'A few words on the job', text: 'A new door, kitchen, staircase, flooring, fitted work, a repair, or anything else timber.' },
+  { title: 'One wide photo', text: 'Of the room or area the work is in.' },
+  { title: 'Rough sizes', text: 'Nothing exact. A tape-measure guess is fine.' },
+  { title: 'For repairs, a close-up', text: 'Of the damage, plus any leaks, damp, or movement you have noticed.' },
+  { title: 'Property age and listed status', text: 'Only if it applies.' },
+];
+
+const steps = [
+  { title: 'Photo check', text: 'Rob looks at the photos and gives an initial view on likely scope.' },
+  { title: 'Site visit', text: 'Arranged if the job needs measuring up, structural inspection, or closer assessment.' },
+  { title: 'Recommendation', text: 'A clear next step and price, whether that is new joinery, fitting, repair, or a wider carpentry package.' },
+];
+
+const inputClass = 'w-full px-4 py-3 rounded-md border border-ink/20 bg-paper text-ink placeholder:text-ink/50 focus:border-oak focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak';
+const labelClass = 'block font-display text-sm text-ink mb-1.5';
 ---
 
 <BaseLayout title="Contact a Joiner in Pontefract & Wakefield" description="Contact a joiner or carpenter in Pontefract, Wakefield and West Yorkshire for joinery, repairs, kitchens, doors, windows, stairs and heritage timber work.">
-  <!-- Hero: Yorkshire countryside background with fade for text legibility -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-ink min-h-[360px] lg:min-h-[440px] flex items-center">
     <img
       src="/images/heritage-joiners-pontefract-carpentry-and-timber-restoration.webp"
       alt="Yorkshire countryside with stone barns and dry stone walls"
@@ -21,99 +59,156 @@ const { name, phone, whatsapp, address, hours } = siteConfig;
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 w-full">
       <div class="max-w-2xl">
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">
+        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Contact</p>
+        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">
           Contact a Joiner in Pontefract, Wakefield &amp; West Yorkshire
         </h1>
-        <p class="text-lg text-ink/80">
+        <p class="text-lg text-bone/85 leading-relaxed">
           Send photos first. If you are looking for a joiner or carpenter, it is the fastest way for Rob to tell whether your enquiry looks like general joinery, a larger carpentry project, or heritage timber repair.
         </p>
       </div>
     </div>
   </section>
 
+  <!-- Ways to get in touch + form -->
   <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <div class="mb-12">
-          <h2 class="font-display text-2xl text-ink mb-4">What to send</h2>
-          <ul class="space-y-2 text-ink/70 list-disc list-inside">
-            <li>Postcode and town</li>
-            <li>A few words on the job - a new door, kitchen, staircase, flooring, fitted work, a repair, or anything else timber</li>
-            <li>One wide photo of the room or area the work is in</li>
-            <li>Rough sizes if you have them - nothing exact, a tape-measure guess is fine</li>
-            <li>For repairs: a close-up of the damage, plus any leaks, damp, or movement you have noticed</li>
-            <li>Property age and listed status, only if it applies</li>
-          </ul>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- Contact methods -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-32 space-y-4" aria-labelledby="ways-heading">
+        <h2 id="ways-heading" class="font-display text-2xl lg:text-3xl text-ink mb-2">Three ways to reach Rob</h2>
+        <p class="text-ink/70 mb-6">WhatsApp is quickest, because you can send photos straight from your phone.</p>
+
+        <a href={waLink} target="_blank" rel="noopener noreferrer" class="method group flex items-start gap-4 p-5 rounded-xl bg-ink text-bone hover:bg-oak transition-colors">
+          <span class="method-icon bg-[#1f7a46] text-white">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+          </span>
+          <span class="flex-1 min-w-0">
+            <span class="flex items-center gap-2 flex-wrap">
+              <span class="font-display text-xl">WhatsApp your photos</span>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-brass group-hover:text-bone">Quickest</span>
+            </span>
+            <span class="block text-sm text-bone/75 mt-1">{whatsapp.display} · send a few photos and your postcode</span>
+          </span>
+          <span class="text-bone/60 group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
+        </a>
+
+        <div class="method flex items-start gap-4 p-5 rounded-xl bg-white border border-ink/10">
+          <span class="method-icon bg-bone text-oak">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h1.6a1 1 0 0 1 1 .8l.8 3.6a1 1 0 0 1-.4 1l-1.7 1.2a12 12 0 0 0 5.6 5.6l1.2-1.7a1 1 0 0 1 1-.4l3.6.8a1 1 0 0 1 .8 1v1.6A2.5 2.5 0 0 1 18.5 21h-.5C9.7 21 3 14.3 3 6v-.5Z"/></svg>
+          </span>
+          <span class="flex-1 min-w-0">
+            <span class="flex items-center gap-2 flex-wrap">
+              <span class="font-display text-xl text-ink">Call Rob</span>
+              <span class="open-badge" data-open-badge hidden></span>
+            </span>
+            <span class="block mt-1"><PhoneLink phone={phone.tel} display={phone.display} class="text-oak hover:text-ink font-display text-lg">{phone.display}</PhoneLink></span>
+          </span>
         </div>
 
-        <div class="mb-12">
-          <h2 class="font-display text-2xl text-ink mb-4">What happens next</h2>
-          <ol class="space-y-3 text-ink/70 list-decimal list-inside">
-            <li><strong class="text-ink">Photo check</strong> - Rob looks at the photos and gives an initial view on likely scope.</li>
-            <li><strong class="text-ink">Site visit</strong> - arranged if the job needs measuring up, structural inspection, or closer assessment.</li>
-            <li><strong class="text-ink">Recommendation</strong> - a clear next step and price, whether that is new joinery, fitting, repair, or a wider carpentry package.</li>
-          </ol>
+        <div class="method flex items-start gap-4 p-5 rounded-xl bg-white border border-ink/10">
+          <span class="method-icon bg-bone text-oak">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+          </span>
+          <span class="flex-1 min-w-0">
+            <span class="font-display text-xl text-ink">Email or use the form</span>
+            <span class="block mt-1"><EmailLink label="Email Rob" class="text-oak hover:text-ink font-display text-lg transition-colors [&>svg]:hidden" /></span>
+          </span>
         </div>
 
-        <!-- Contact form -->
-        <div id="contact-form" class="mb-12 p-6 lg:p-8 bg-bone rounded-lg scroll-mt-24">
-          <h2 class="font-display text-2xl text-ink mb-2">Send a message</h2>
-          <p class="text-ink/70 text-sm mb-6">Fill this in and it comes straight through to Rob. For photos, WhatsApp below is easiest.</p>
-
-          <div data-form-banner="sent" role="status" hidden class="mb-6 p-4 rounded-md bg-patina/20 border border-patina text-ink">
-            Thanks — your message has been sent. Rob will get back to you as soon as he can.
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="p-5 rounded-xl bg-bone">
+            <h3 class="font-display text-lg text-ink mb-3">Office hours</h3>
+            <dl class="space-y-1.5 text-sm">
+              <div class="flex justify-between gap-3"><dt class="text-ink/70">Mon – Fri</dt><dd class="text-ink">{hours.monday}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-ink/70">Saturday</dt><dd class="text-ink">{hours.saturday}</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-ink/70">Sunday</dt><dd class="text-ink">{hours.sunday}</dd></div>
+            </dl>
           </div>
-          <div data-form-banner="error" role="alert" hidden class="mb-6 p-4 rounded-md bg-rust/10 border border-rust text-ink">
-            Sorry — something went wrong sending that. Please try again, or use phone or WhatsApp below.
+          <div class="p-5 rounded-xl bg-bone">
+            <h3 class="font-display text-lg text-ink mb-3">Our workshop</h3>
+            <p class="text-sm text-ink/70">{address.full}</p>
+            <a href="/areas" class="inline-block mt-3 text-sm font-display text-oak hover:underline underline-offset-4">Areas we cover →</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Form -->
+      <div id="contact-form" class="lg:col-span-7 p-6 sm:p-8 lg:p-10 bg-white rounded-2xl border border-ink/10 shadow-sm scroll-mt-32">
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-2">Send a message</h2>
+        <p class="text-ink/70 mb-8">Fill this in and it comes straight through to Rob. For photos, WhatsApp is easiest.</p>
+
+        <div data-form-banner="sent" role="status" tabindex="-1" hidden class="focus:outline-none mb-6 p-4 rounded-md bg-patina/20 border border-patina text-ink">
+          Thanks — your message has been sent. Rob will get back to you as soon as he can.
+        </div>
+        <div data-form-banner="error" role="alert" tabindex="-1" hidden class="focus:outline-none mb-6 p-4 rounded-md bg-rust/10 border border-rust text-ink">
+          Sorry — something went wrong sending that. Please try again, or use phone or WhatsApp.
+        </div>
+
+        <form method="POST" action="/api/contact" class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5">
+          <div>
+            <label for="name" class={labelClass}>Name</label>
+            <input type="text" id="name" name="name" required maxlength="200" autocomplete="name" class={inputClass} />
+          </div>
+          <div>
+            <label for="email" class={labelClass}>Email</label>
+            <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" class={inputClass} />
+          </div>
+          <div>
+            <label for="phone" class={labelClass}>Phone <span class="text-ink/60">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" class={inputClass} />
+          </div>
+          <div>
+            <label for="postcode" class={labelClass}>Postcode <span class="text-ink/60">(optional)</span></label>
+            <input type="text" id="postcode" name="postcode" maxlength="12" autocomplete="postal-code" autocapitalize="characters" class:list={[inputClass, 'uppercase']} />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="job" class={labelClass}>What's the job? <span class="text-ink/60">(optional)</span></label>
+            <select id="job" name="job" class:list={[inputClass, 'appearance-none bg-no-repeat pr-10 select-chev']}>
+              <option value="">Choose one</option>
+              {jobTypes.map((j) => <option value={j}>{j}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="message" class={labelClass}>Message</label>
+            <textarea id="message" name="message" required rows="6" maxlength="5000" placeholder="A few words on the job, rough sizes, and anything you've noticed." class={inputClass}></textarea>
           </div>
 
-          <form method="POST" action="/api/contact" class="space-y-5">
-            <div>
-              <label for="name" class="block font-display text-sm text-ink mb-1">Name</label>
-              <input type="text" id="name" name="name" required maxlength="200" autocomplete="name"
-                class="w-full px-4 py-3 rounded-md border border-ink/20 bg-paper text-ink focus:border-oak focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak" />
-            </div>
-            <div>
-              <label for="email" class="block font-display text-sm text-ink mb-1">Email</label>
-              <input type="email" id="email" name="email" required maxlength="200" autocomplete="email"
-                class="w-full px-4 py-3 rounded-md border border-ink/20 bg-paper text-ink focus:border-oak focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak" />
-            </div>
-            <div>
-              <label for="message" class="block font-display text-sm text-ink mb-1">Message</label>
-              <textarea id="message" name="message" required rows="6" maxlength="5000"
-                class="w-full px-4 py-3 rounded-md border border-ink/20 bg-paper text-ink focus:border-oak focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oak"></textarea>
-            </div>
+          <!-- Honeypot: hidden from humans, bots fill it in -->
+          <div class="hidden" aria-hidden="true">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+          </div>
 
-            <!-- Honeypot: hidden from humans, bots fill it in -->
-            <div class="hidden" aria-hidden="true">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
-            </div>
-
+          <div class="sm:col-span-2">
             <!-- Cloudflare Turnstile bot check -->
             <div class="cf-turnstile" data-sitekey="0x4AAAAAAD2hMGTTgLAaOgHC"></div>
-            <p data-turnstile-hint role="alert" hidden class="text-rust text-sm">
+            <p data-turnstile-hint role="alert" tabindex="-1" hidden class="focus:outline-none text-rust text-sm mt-2">
               Please complete the security check above before sending.
             </p>
+          </div>
 
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4">
             <button type="submit"
-              class="inline-flex items-center justify-center bg-ink text-bone font-display px-8 py-4 text-base rounded-md hover:bg-oak transition-colors disabled:opacity-60">
+              class="inline-flex items-center justify-center bg-ink text-bone font-display normal-case tracking-normal px-8 py-4 text-base rounded-md hover:bg-oak transition-colors disabled:opacity-60">
               Send message
             </button>
-          </form>
-        </div>
+            <p class="text-sm text-ink/70">How your details are handled: <a href="/privacy-policy" class="underline underline-offset-2 hover:text-oak">privacy policy</a>.</p>
+          </div>
+        </form>
+      </div>
 
-        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         <script is:inline>
           // Show success/error banner after redirect back (no-JS fallback path)
           var params = new URLSearchParams(window.location.search);
           var key = params.has('sent') ? 'sent' : params.has('error') ? 'error' : null;
           if (key) {
             var el = document.querySelector('[data-form-banner="' + key + '"]');
-            if (el) el.hidden = false;
+            if (el) { el.hidden = false; el.focus(); }
           }
 
           // Enhanced submit: never lose what the visitor has typed.
@@ -127,10 +222,29 @@ const { name, phone, whatsapp, address, hours } = siteConfig;
             var errorBanner = document.querySelector('[data-form-banner="error"]');
             var button = form.querySelector('button[type="submit"]');
 
+            // Load Turnstile only when the form is actually used (saves ~2 MB for
+            // visitors who only want the phone number).
+            var tsBox = form.querySelector('.cf-turnstile');
+            var tsLoading = false;
+            window.hjTurnstileReady = function () {
+              try { if (tsBox && window.turnstile) window.turnstile.render(tsBox, { sitekey: tsBox.getAttribute('data-sitekey') }); } catch (e) {}
+            };
+            function loadTurnstile() {
+              if (tsLoading) return;
+              tsLoading = true;
+              var s = document.createElement('script');
+              s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hjTurnstileReady';
+              s.async = true;
+              s.onerror = function () { tsLoading = false; s.remove(); };
+              document.head.appendChild(s);
+            }
+            form.addEventListener('focusin', loadTurnstile);
+            if (key || window.location.hash === '#contact-form') loadTurnstile();
+
             function show(banner) {
               if (sentBanner) sentBanner.hidden = banner !== sentBanner;
               if (errorBanner) errorBanner.hidden = banner !== errorBanner;
-              if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              if (banner) banner.focus();
             }
             function resetTurnstile() {
               try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
@@ -141,9 +255,10 @@ const { name, phone, whatsapp, address, hours } = siteConfig;
 
               var tokenField = form.querySelector('[name="cf-turnstile-response"]');
               if (!tokenField || !tokenField.value) {
+                loadTurnstile();
                 if (hint) {
                   hint.hidden = false;
-                  hint.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  hint.focus();
                 }
                 return; // nothing submitted, nothing lost
               }
@@ -175,53 +290,81 @@ const { name, phone, whatsapp, address, hours } = siteConfig;
             });
           })();
         </script>
+    </div>
+  </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <!-- Phone -->
-          <div class="p-6 bg-bone rounded-lg">
-            <h2 class="font-display text-lg text-ink mb-2">Phone</h2>
-            <PhoneLink
-              phone={phone.tel}
-              display={phone.display}
-              variant="primary"
-              class="w-full justify-center"
-            />
-          </div>
-
-          <!-- WhatsApp -->
-          <div class="p-6 bg-bone rounded-lg">
-            <h2 class="font-display text-lg text-ink mb-2">WhatsApp</h2>
-            <WhatsAppCTA />
-          </div>
-        </div>
-
-        <!-- Office hours -->
-        <div class="p-6 bg-bone rounded-lg mb-12">
-          <h2 class="font-display text-lg text-ink mb-4">Office hours</h2>
-          <dl class="space-y-2">
-            <div class="flex justify-between">
-              <dt class="text-ink/70">Monday - Friday</dt>
-              <dd class="text-ink">{hours.monday}</dd>
-            </div>
-            <div class="flex justify-between">
-              <dt class="text-ink/70">Saturday</dt>
-              <dd class="text-ink">{hours.saturday}</dd>
-            </div>
-            <div class="flex justify-between">
-              <dt class="text-ink/70">Sunday</dt>
-              <dd class="text-ink">{hours.sunday}</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- Address -->
-        <div class="p-6 bg-bone rounded-lg">
-          <h2 class="font-display text-lg text-ink mb-2">Our workshop</h2>
-          <p class="text-ink/70">
-            {address.full || 'Address pending'}
-          </p>
-        </div>
+  <!-- What to send -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">Before you send</p>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-3">What to send</h2>
+        <p class="text-ink/70">The more Rob can see, the clearer the first answer. None of this needs to be perfect.</p>
       </div>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {toSend.map((t) => (
+          <li class="flex gap-4 p-5 rounded-xl bg-paper border border-ink/10">
+            <svg class="w-6 h-6 shrink-0 text-oak mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><path stroke-linecap="round" stroke-linejoin="round" d="m8 12.5 2.6 2.6L16 9.5"/></svg>
+            <span>
+              <span class="block font-display text-lg text-ink">{t.title}</span>
+              <span class="block text-sm text-ink/70 mt-1">{t.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What happens next -->
+  <section class="py-16 lg:py-24 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-10">What happens next</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-px bg-ink/10 rounded-xl overflow-hidden border border-ink/10">
+        {steps.map((s, i) => (
+          <li class="bg-paper p-7 lg:p-9">
+            <span class="font-display text-5xl text-oak/80 leading-none block mb-6" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="font-display text-xl text-ink mb-3">{s.title}</h3>
+            <p class="text-ink/70">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .method-icon {
+    width: 3rem; height: 3rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .open-badge {
+    font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.04em; border-radius: 9999px; padding: 0.15rem 0.6rem;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+  .open-badge::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: currentColor; }
+  .open-badge[data-state='open'] { color: #1f6b3d; background: rgb(31 107 61 / 0.1); }
+  .open-badge[data-state='closed'] { color: var(--color-ink); background: rgb(28 26 23 / 0.07); }
+  .select-chev {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%237E6140'%3E%3Cpath d='M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.74a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.26a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center; background-size: 1.1rem;
+  }
+</style>
+
+<script define:vars={{ hours }}>
+  // "Open now" badge on the Call card, worked out in UK time from siteConfig.hours.
+  (function () {
+    var badge = document.querySelector('[data-open-badge]');
+    if (!badge || !window.Intl) return;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var get = function (t) { var p = parts.find(function (x) { return x.type === t; }); return p ? p.value : ''; };
+      var day = get('weekday').toLowerCase();
+      var mins = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+      var span = hours[day] || '';
+      var m = span.match(/(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})/);
+      var open = !!m && mins >= (+m[1] * 60 + +m[2]) && mins < (+m[3] * 60 + +m[4]);
+      badge.dataset.state = open ? 'open' : 'closed';
+      badge.textContent = open ? 'Open now' : 'Closed now';
+      badge.hidden = false;
+    } catch (e) {}
+  })();
+</script>

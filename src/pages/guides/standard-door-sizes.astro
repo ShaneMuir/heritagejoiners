@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
 import ArticleSchema from '../../components/schema/Article.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
 import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
 import { siteConfig } from '../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 const title = 'Standard Door Sizes UK';
 const description = 'Standard door sizes UK guide with internal, external, fire-door and metric dimensions, plus clear advice on measuring openings, linings and safe trimming.';
 const canonicalUrl = `${url}/guides/standard-door-sizes`;
@@ -51,6 +52,24 @@ const faqItems = [
       'A bespoke door is sensible when a sound opening cannot take a stocked size without poor proportions or excessive alteration, or where an existing period door, moulding, pair, frame or timber specification has to be matched. Measure the whole assembly before deciding.',
   },
 ];
+
+const contents = [
+    { id: 'standard-door-sizes-uk-quick-answer', text: 'Standard door sizes UK: quick answer' },
+    { id: 'common-internal-door-sizes-in-millimetres-inches-and-feet', text: 'Common internal door sizes in millimetres, inches and feet' },
+    { id: 'metric-door-sizes', text: 'Metric door sizes' },
+    { id: 'common-door-thicknesses', text: 'Common door thicknesses' },
+    { id: 'standard-fire-door-sizes-and-specifications', text: 'Standard fire-door sizes and specifications' },
+    { id: 'standard-external-door-sizes', text: 'Standard external door sizes' },
+    { id: 'door-pairs-and-french-doors', text: 'Door pairs and French doors' },
+    { id: 'door-leaf-lining-and-structural-opening', text: 'Door leaf, lining and structural opening' },
+    { id: 'how-to-measure-a-door-opening', text: 'How to measure a door opening' },
+    { id: 'accessible-door-opening-widths', text: 'Accessible door-opening widths' },
+    { id: 'can-a-standard-door-be-trimmed', text: 'Can a standard door be trimmed?' },
+    { id: 'when-a-bespoke-door-is-the-right-answer', text: 'When a bespoke door is the right answer' },
+    { id: 'sources-checked-for-the-dimensions', text: 'Sources checked for the dimensions' },
+    { id: 'common-questions', text: 'Common questions' },
+    { id: 'door-fitting-across-west-yorkshire', text: 'Door fitting across West Yorkshire' },
+];
 ---
 
 <BaseLayout
@@ -69,38 +88,25 @@ const faqItems = [
     datePublished="2026-08-07"
   />
 
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src={heroImage}
-      alt="Finished solid oak front door in place at the entrance of The Counting House, Pontefract"
-      width="1500"
-      height="844"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Doors &amp; Windows guide</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Standard Door Sizes UK</h1>
-        <p class="text-lg text-ink/80 mb-8">
-          Standard door sizes in the UK are a set of commonly stocked leaf dimensions, not one universal size. The useful question is not only which door will fit between the stops. It is whether the leaf, lining, clear opening, floor clearance, ironmongery and any fire or access requirement work together.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a door job" />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="Doors & Windows guide"
+    title="Standard Door Sizes UK"
+    image={{ src: heroImage, alt: 'Finished solid oak front door in place at the entrance of The Counting House, Pontefract', width: 1500, height: 844 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a door job"
+  >
+    <p>Standard door sizes in the UK are a set of commonly stocked leaf dimensions, not one universal size. The useful question is not only which door will fit between the stops. It is whether the leaf, lining, clear opening, floor clearance, ironmongery and any fire or access requirement work together.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Standard door sizes UK: quick answer</h2>
+      <h2 id="standard-door-sizes-uk-quick-answer" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Standard door sizes UK: quick answer</h2>
       <p class="text-ink/70 mb-6">
         Dimensions below are shown as height × width, with thickness added where it matters. They are door-leaf sizes unless the text says otherwise.
       </p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Standard door sizes UK: quick answer">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -147,11 +153,11 @@ const faqItems = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common internal door sizes in millimetres, inches and feet</h2>
+        <h2 id="common-internal-door-sizes-in-millimetres-inches-and-feet" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common internal door sizes in millimetres, inches and feet</h2>
         <p class="text-ink/70 mb-6">
           Older UK houses usually have openings set around imperial door leaves. The dimensions are now marked in millimetres, but the width still lands on a whole number of inches. A 1981mm-high door is the familiar 78-inch, or 6-foot-6-inch, leaf.
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common internal door sizes in millimetres, inches and feet">
           <table class="w-full min-w-[38rem] text-left border-collapse">
             <thead>
               <tr>
@@ -177,11 +183,11 @@ const faqItems = [
         <p class="text-ink/70 mt-6">
           The four widths seen most often in ordinary internal ranges are 610, 686, 762 and 838mm. Narrower and wider leaves, including 711, 813, 864 and 914mm, are available in some ranges but may be limited to particular designs or made to order. That is why the door should be chosen before the opening is altered.
         </p>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Metric door sizes</h2>
+        <h2 id="metric-door-sizes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Metric door sizes</h2>
         <p class="text-ink/70 mb-6">
           Metric doors are a separate family rather than rounded imperial sizes. A common metric range uses a 2040mm height, widths increasing in 100mm steps and a 40mm non-fire thickness.
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Metric door sizes">
           <table class="w-full min-w-[38rem] text-left border-collapse">
             <thead>
               <tr>
@@ -220,11 +226,11 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common door thicknesses</h2>
+        <h2 id="common-door-thicknesses" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common door thicknesses</h2>
         <p class="text-ink/70 mb-6">
           Thickness affects the lining rebate, hinge position, latch, stops and clear opening. It is part of the size, not a detail to sort out later.
         </p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Common door thicknesses">
           <table class="w-full min-w-[38rem] text-left border-collapse">
             <thead>
               <tr>
@@ -245,7 +251,7 @@ const faqItems = [
         <p class="text-ink/70 mt-6">
           A thick door is not automatically a fire door. Fire performance belongs to a tested or assessed assembly: leaf, frame, hinges, closer where required, latch, seals, glazing and the way it is fitted.
         </p>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Standard fire-door sizes and specifications</h2>
+        <h2 id="standard-fire-door-sizes-and-specifications" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Standard fire-door sizes and specifications</h2>
         <p class="text-ink/70 mb-3">
           FD30 and FD60 leaves are made in many of the same imperial and metric face sizes shown above. The familiar convention is a 44mm FD30 leaf and a 54mm FD60 leaf, but certified products do exist outside that convention. Never identify a rating from thickness alone.
         </p>
@@ -274,9 +280,9 @@ const faqItems = [
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Standard external door sizes</h2>
+        <h2 id="standard-external-door-sizes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Standard external door sizes</h2>
         <p class="text-ink/70 mb-6">Stock timber exterior ranges commonly include these leaf sizes:</p>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Standard external door sizes">
           <table class="w-full min-w-[38rem] text-left border-collapse">
             <thead>
               <tr>
@@ -296,7 +302,7 @@ const faqItems = [
         <p class="text-ink/70 mt-6">
           A complete external doorset also has a frame, sill, weather seals and sometimes a mobility threshold, fanlight or sidelight. Order it by the maker's overall frame and structural-opening dimensions, not the leaf size alone. Security, weather performance and accessibility can all affect the specification.
         </p>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Door pairs and French doors</h2>
+        <h2 id="door-pairs-and-french-doors" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Door pairs and French doors</h2>
         <p class="text-ink/70 mb-3">
           There is no single standard width for a pair. Two nominal leaf widths do not tell you the complete frame size because the jambs, meeting stiles, rebate, gaps and threshold still have to be allowed for.
         </p>
@@ -322,9 +328,9 @@ const faqItems = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Door leaf, lining and structural opening</h2>
+      <h2 id="door-leaf-lining-and-structural-opening" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Door leaf, lining and structural opening</h2>
       <p class="text-ink/70 mb-6">These three measurements are often confused.</p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Door leaf, lining and structural opening">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -366,7 +372,7 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">How to measure a door opening</h2>
+        <h2 id="how-to-measure-a-door-opening" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to measure a door opening</h2>
         <p class="text-ink/70 mb-4">
           First decide what is staying. Measuring between the stops is useful if only the leaf is being replaced. It is not enough if the lining is coming out or a complete doorset is being ordered.
         </p>
@@ -393,7 +399,7 @@ const faqItems = [
         <p class="text-ink/70 mt-3">
           How much can safely come off a leaf to make it fit, and what to do with a lining that is out of true, is covered under <a href="/services/internal-door-fitting" class="text-oak underline">internal door fitting</a>. The condition of that lining is also the thing that moves <a href="/services/door-fitting-costs" class="text-oak underline">what it costs to have a door fitted</a> more than anything else.
         </p>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Accessible door-opening widths</h2>
+        <h2 id="accessible-door-opening-widths" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Accessible door-opening widths</h2>
         <p class="text-ink/70 mb-3">
           An accessible clear opening is not the same as the leaf width. The open door, frame stop and hinge-side projection reduce the usable width, while the approach angle and corridor width affect how much clear opening is needed.
         </p>
@@ -422,7 +428,7 @@ const faqItems = [
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Can a standard door be trimmed?</h2>
+        <h2 id="can-a-standard-door-be-trimmed" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Can a standard door be trimmed?</h2>
         <p class="text-ink/70 mb-4">
           Often, but only within the allowance for that exact door. A hollow or engineered leaf may have narrow lippings around the core. Take too much off and there may be too little sound material left for hinges or a lock, or the face can separate from the core.
         </p>
@@ -440,7 +446,7 @@ const faqItems = [
         </p>
       </div>
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">When a bespoke door is the right answer</h2>
+        <h2 id="when-a-bespoke-door-is-the-right-answer" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">When a bespoke door is the right answer</h2>
         <p class="text-ink/70 mb-4">
           An off-the-shelf leaf can save a considerable amount against a bespoke door when the opening, lining, clearance, fire rating and permitted trim all work. It is false economy when making it fit would leave poor margins, weakened edges or an opening that no longer works properly.
         </p>
@@ -462,7 +468,7 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Sources checked for the dimensions</h2>
+      <h2 id="sources-checked-for-the-dimensions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Sources checked for the dimensions</h2>
       <p class="text-ink/70">
         The size tables above were checked against UK manufacturer product data and technical doorset schedules available when this guide was prepared, including <a href="https://lpddoors.co.uk/products/white-mexicano/" class="text-oak underline">internal leaf sizes and thicknesses</a>, <a href="https://www.jeld-wen.co.uk/getmedia/e4bc4d4e-3f46-43ef-8d8d-ed8a65633e82/JWD4207-JELD-WEN-Internal-Doorsets-Technical-Brochure-%282%29.pdf.aspx?ext=.pdf" class="text-oak underline">internal doorset and clear-opening data</a> and <a href="https://jeld-wen.co.uk/getmedia/33e7c81c-1190-4290-9f2c-0c84c636a68e/External-Joinery-Technical-Specification-Guide.pdf.aspx" class="text-oak underline">exterior frame sizes</a>. Accessibility figures were checked against the government publication linked above. Always use the latest data for the particular door being fitted.
       </p>
@@ -471,7 +477,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -483,21 +489,24 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Door fitting across West Yorkshire</h2>
+      <h2 id="door-fitting-across-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Door fitting across West Yorkshire</h2>
       <p class="text-ink/70">
-        Based in Ackworth, covering <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a> for door fitting, repairs, and second-fix joinery.
+        Based in {siteConfig.address.locality}, covering <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a>, and <a href="/areas/leeds" class="text-oak underline">Leeds</a> for door fitting, repairs, and second-fix joinery.
       </p>
     </div>
   </section>
 
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need a door fitted or repaired?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send a photo of the opening, the door, and any frame issue and Rob will point you in the right direction.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a door job" />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Need a door fitted or repaired?"
+    text="Send a photo of the opening, the door, and any frame issue and Rob will point you in the right direction."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a door job"
+    related={[
+      { name: 'Door hanging', href: '/services/doors' },
+      { name: 'Internal door fitting', href: '/services/internal-door-fitting' },
+      { name: 'Door fitting costs', href: '/services/door-fitting-costs' },
+      { name: 'Skirting & architrave profiles', href: '/guides/skirting-architrave-timber-moulding-profiles' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
 </BaseLayout>

@@ -5,6 +5,8 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import PageHeader from '../components/sections/PageHeader.astro';
+import CaseStudyCTA from '../components/case-study/CaseStudyCTA.astro';
 
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -21,8 +23,32 @@ const routes = pageFiles
   // the footer; they are noindex and excluded from the XML sitemap too.
   .filter((r) => !r.includes('[') && !['/404', '/sitemap', '/privacy-policy', '/facebook-data-deletion'].includes(r));
 
+// Labels where the title-cased slug reads wrongly. Each one reuses wording the
+// site already shows for that page (footer links, services/guides/case-study cards).
+const labelOverrides: Record<string, string> = {
+  '/repair-or-replace': 'Repair or Replace?',
+  '/services/extensions-conversions': 'Loft Conversions',
+  '/services/staircases': 'Staircase Renovation',
+  '/services/skirting-architrave': 'Skirting & Architrave',
+  '/services/roofing-carpentry': 'Roofing & Roof Carpentry',
+  '/services/cladding-panelling': 'Cladding & Panelling',
+  '/services/timber-repair': 'Timber Repair & Restoration',
+  '/services/timber-hardwoods': 'Timber & Hardwoods',
+  '/services/maintenance-repairs': 'Maintenance & Repairs',
+  '/services/velux-loft-conversions': 'Velux & Rooflight Loft Conversions',
+  '/guides/standard-door-sizes': 'Standard Door Sizes UK',
+  '/guides/skirting-architrave-timber-moulding-profiles': 'Skirting, Architrave & Moulding Profiles',
+  '/case-studies/counting-house': 'The Counting House',
+  '/case-studies/dunster-windows': 'Dunster Windows, Pontefract',
+  '/case-studies/counting-house/oak-staircases': 'Oak Staircases & Landings',
+  '/case-studies/counting-house/oak-front-door': 'Solid Oak Front Door & Frame',
+  '/case-studies/counting-house/oak-frames-and-joinery': 'Oak Frames, Boxing-ins & Interior Details',
+  '/case-studies/counting-house/beam-repair-and-restoration': 'Beam Repair & Restoration Carpentry',
+};
+
 function label(route: string): string {
   if (route === '/') return 'Home';
+  if (labelOverrides[route]) return labelOverrides[route];
   const last = route.split('/').filter(Boolean).pop() || '';
   return last
     .split('-')
@@ -47,57 +73,58 @@ const guideLinks = routes
   .filter((route) => route.startsWith('/guides'))
   .sort((a, b) => a.localeCompare(b))
   .map((route) => ({ href: route, text: route === '/guides' ? 'Guides' : label(route) }));
+
+const sections = [
+  ...groups.map((g) => ({
+    title: g.title,
+    links: routes.filter(g.match).sort((a, b) => a.localeCompare(b)).map((r) => ({ href: r, text: label(r) })),
+  })),
+  { title: 'Blog', links: blogLinks },
+  { title: 'Guides', links: guideLinks },
+].filter((sec) => sec.links.length > 0);
+const totalLinks = sections.reduce((n, sec) => n + sec.links.length, 0);
 ---
 
 <BaseLayout
   title="Site Map"
   description="Browse every Heritage Joiners page, including carpentry and joinery services, areas covered across West Yorkshire, case studies, the gallery and practical guides."
 >
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-12">
-        <p class="text-oak uppercase tracking-wide mb-4">Directory</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Site map</h1>
-        <p class="text-lg text-ink/70">Every page on the site, in one place.</p>
-      </div>
+  <PageHeader eyebrow="Directory" title="Site map" width="wide" meta={`${totalLinks} pages`}>
+    <p>Every page on the site, in one place.</p>
+  </PageHeader>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {groups.map((g) => {
-          const items = routes.filter(g.match).sort((a, b) => a.localeCompare(b));
-          return (
-            <div>
-              <h2 class="font-display text-xl text-ink mb-4 pb-2 border-b border-ink/10">{g.title}</h2>
-              <ul class="space-y-2">
-                {items.map((r) => (
-                  <li>
-                    <a href={r} class="text-oak underline hover:text-ink transition-colors">{label(r)}</a>
-                  </li>
-                ))}
-              </ul>
+  <section class="py-16 lg:py-24 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="sm-cols">
+        {sections.map((sec) => (
+          <div class="sm-card bg-white rounded-2xl border border-ink/10 p-6 lg:p-8">
+            <div class="flex items-baseline justify-between gap-4 mb-4 pb-3 border-b border-ink/10">
+              <h2 class="sm-h font-display text-ink">{sec.title}</h2>
+              <span class="text-sm text-ink/70">{sec.links.length}</span>
             </div>
-          );
-        })}
-        <div>
-          <h2 class="font-display text-xl text-ink mb-4 pb-2 border-b border-ink/10">Blog</h2>
-          <ul class="space-y-2">
-            {blogLinks.map((l) => (
-              <li>
-                <a href={l.href} class="text-oak underline hover:text-ink transition-colors">{l.text}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 class="font-display text-xl text-ink mb-4 pb-2 border-b border-ink/10">Guides</h2>
-          <ul class="space-y-2">
-            {guideLinks.map((link) => (
-              <li>
-                <a href={link.href} class="text-oak underline hover:text-ink transition-colors">{link.text}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <ul class="space-y-2">
+              {sec.links.map((l) => (
+                <li>
+                  <a href={l.href} class="text-oak hover:text-ink hover:underline underline-offset-4 transition-colors">{l.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <CaseStudyCTA
+    title="Can't find what you need?"
+    text="Send a few photos of the job and Rob will give you an honest first view."
+  />
 </BaseLayout>
+
+<style>
+  .sm-cols { columns: 1; column-gap: 1.5rem; }
+  @media (min-width: 768px) { .sm-cols { columns: 2; } }
+  @media (min-width: 1024px) { .sm-cols { columns: 3; } }
+  .sm-card { break-inside: avoid; margin-bottom: 1.5rem; }
+  .sm-h { font-size: 1.375rem; line-height: 1.3; margin: 0; }
+</style>

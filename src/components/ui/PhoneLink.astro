@@ -7,7 +7,7 @@ import { siteConfig } from '../../config/site';
 interface Props {
   phone: string;
   display?: string;
-  variant?: 'default' | 'primary' | 'secondary';
+  variant?: 'default' | 'primary' | 'secondary' | 'outline-light';
   size?: 'sm' | 'md' | 'lg';
   class?: string;
 }
@@ -19,6 +19,8 @@ const variantStyles = {
   default: 'inline-flex items-center text-ink hover:text-oak transition-colors',
   primary: 'inline-flex items-center justify-center bg-ink text-bone font-display hover:bg-oak transition-colors',
   secondary: 'inline-flex items-center justify-center bg-bone text-ink font-display border border-ink hover:bg-paper transition-colors',
+  // For dark photo heroes: bone outline that fills on hover.
+  'outline-light': 'inline-flex items-center justify-center bg-transparent text-bone font-display border border-bone/40 hover:bg-bone hover:text-ink transition-colors',
 };
 
 const sizeStyles = {
@@ -34,6 +36,9 @@ const sizeStyles = {
 const hasCustomColor = className ? /(^|\s)!?(text|hover:text)-/.test(className) : false;
 const defaultVariantStyles = hasCustomColor ? 'inline-flex items-center transition-colors' : variantStyles.default;
 const combinedStyles = variant === 'default' ? defaultVariantStyles : `${variantStyles[variant]} ${sizeStyles[size]}`;
+// Merge with the caller's classes, dropping duplicate tokens (e.g. a caller
+// passing `justify-center` that the variant already sets).
+const classes = [...new Set(`${combinedStyles} whitespace-nowrap ${className ?? ''}`.split(/\s+/).filter(Boolean))].join(' ');
 
 // Format display phone
 const displayPhone = display || (phone ? phone.replace('+44', '0').replace(/^44/, '0') : 'Phone pending');
@@ -42,7 +47,7 @@ const href = phone ? `tel:${phone}` : '/contact';
 
 <a
   href={href}
-  class:list={[combinedStyles, 'whitespace-nowrap', className]}
+  class={classes}
   data-plausible-event="phone-click"
 >
   <slot>

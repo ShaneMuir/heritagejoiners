@@ -21,7 +21,7 @@ faqs:
 ---
 
 <figure>
-  <img src="/images/blog/bathroom-wall-panels/completed-bathroom-wall-cladding-doncaster.webp" alt="Completed marble-effect bathroom wall cladding in a Doncaster ensuite, with panelled window reveal and bath" width="1920" height="1080" />
+  <img src="/images/blog/bathroom-wall-panels/completed-bathroom-wall-cladding-doncaster.webp" alt="Completed marble-effect bathroom wall cladding in a Doncaster ensuite, with panelled window reveal and bath" width="1920" height="1080" fetchpriority="high" />
   <figcaption>The finished ensuite — a continuous marble-effect surface with the window reveal panelled and trimmed.</figcaption>
 </figure>
 

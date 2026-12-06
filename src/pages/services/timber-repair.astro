@@ -73,7 +73,7 @@ const repairServices = [
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page. -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
+  <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
       src="/images/services/timber-repair/timber-splice-repair-yorkshire.webp"
       alt="Decayed column base cut back and spliced with new timber, then finished with a matching moulded plinth"
@@ -82,17 +82,18 @@ const repairServices = [
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-oak uppercase tracking-wide mb-4">Repair and restoration specialism</p>
-          <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Timber Repair in Pontefract, Wakefield &amp; West Yorkshire</h1>
-          <p class="text-lg text-ink/80 mb-8">
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Repair and restoration specialism</p>
+          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Timber Repair in Pontefract, Wakefield &amp; West Yorkshire</h1>
+          <p class="text-lg text-bone/85 leading-relaxed mb-8">
             Timber repair is still one of Rob's strongest specialisms. Heritage Joiners carries out wood rot repair, wet rot repair, dry rot repair, splice repair, and wider timber restoration across West Yorkshire, always starting with what can be soundly kept rather than what can be quickly replaced.
           </p>
           <div class="flex flex-wrap gap-4">
             <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a timber repair" />
-            <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
+            <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
     </div>
@@ -130,7 +131,7 @@ const repairServices = [
           loading="lazy"
           class="w-full h-auto rounded-xl shadow-lg"
         />
-        <p class="text-ink/60 text-sm mt-3">
+        <p class="text-ink/70 text-sm mt-3">
           A casement from a Grade II listed cottage in Greengates &mdash; decay cut back, new timber let into the rail, and the window back on its hinges before decoration. See the <a href="/services/windows" class="text-oak underline">window repair page</a>.
         </p>
       </div>
@@ -170,7 +171,7 @@ const repairServices = [
           loading="lazy"
           class="w-full h-auto rounded-xl shadow-lg"
         />
-        <p class="text-ink/60 text-sm mt-3">
+        <p class="text-ink/70 text-sm mt-3">
           Cutting back to where the timber is firm. The quantity that comes out is the answer to whether it was really rotten &mdash; the full job is in <a href="/blog/listed-casement-window-repair-bradford" class="text-oak underline">listed casement window repair in Bradford</a>.
         </p>
       </div>
@@ -220,7 +221,7 @@ const repairServices = [
             loading="lazy"
             class="w-full h-auto rounded-xl shadow-lg mb-3"
           />
-          <p class="text-ink/60 text-sm">
+          <p class="text-ink/70 text-sm">
             Sapele let into a decayed sill &mdash; see <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">rotten window sill repair in Pontefract</a>.
           </p>
         </div>

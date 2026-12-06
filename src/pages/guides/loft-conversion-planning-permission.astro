@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
 import ArticleSchema from '../../components/schema/Article.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
 import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
 import { siteConfig } from '../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 const title = 'Loft Conversion Planning Permission';
 const description = 'When a loft conversion needs planning permission and when it is permitted development — volume allowances, dormers, rooflights, conservation areas and Article 4.';
 const canonicalUrl = `${url}/guides/loft-conversion-planning-permission`;
@@ -51,6 +52,17 @@ const faqItems = [
       'Sometimes — and it is separate from both planning and Building Regulations. It depends on whether the work actually affects a party wall or the line of junction, not on which type of conversion you are having. The usual trigger is cutting into a party wall or bearing a new steel into it, which is common on terraced and semi-detached houses. A hip to gable is not automatically caught: the hip sits at the free end of the house, away from the neighbour, and a detached house has no party wall at all. Where the Act does apply, you have to notify the adjoining owner in advance. It is a legal requirement rather than a courtesy, and the notice periods mean it is worth starting early rather than the week before the scaffold goes up.',
   },
 ];
+
+const contents = [
+    { id: 'the-short-answer', text: 'The short answer' },
+    { id: 'the-volume-allowance', text: 'The volume allowance' },
+    { id: 'the-other-conditions', text: 'The other conditions' },
+    { id: 'when-the-rights-do-not-apply-at-all', text: 'When the rights do not apply at all' },
+    { id: 'by-conversion-type', text: 'By conversion type' },
+    { id: 'two-things-worth-doing-even-when-you-do-not-need-permission', text: 'Two things worth doing even when you do not need permission' },
+    { id: 'common-questions', text: 'Common questions' },
+    { id: 'check-the-position-for-your-own-property', text: 'Check the position for your own property' },
+];
 ---
 
 <BaseLayout
@@ -69,34 +81,21 @@ const faqItems = [
     datePublished="2026-11-01"
   />
 
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src={heroImage}
-      alt="Large rear dormer loft conversion seen from outside, tiled and finished into the existing roof"
-      width="1672"
-      height="941"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Carpentry Explained guide</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Loft Conversion Planning Permission</h1>
-        <p class="text-lg text-ink/80 mb-8">
-          Most loft conversions do not need planning permission, because they fall under permitted development. The useful thing is knowing where the lines are &mdash; the volume allowance, the rule that catches front dormers, and the designations that remove the rights altogether.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a loft conversion" />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title="Loft Conversion Planning Permission"
+    image={{ src: heroImage, alt: 'Large rear dormer loft conversion seen from outside, tiled and finished into the existing roof', width: 1672, height: 941 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a loft conversion"
+  >
+    <p>Most loft conversions do not need planning permission, because they fall under permitted development. The useful thing is knowing where the lines are &mdash; the volume allowance, the rule that catches front dormers, and the designations that remove the rights altogether.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The short answer</h2>
+      <h2 id="the-short-answer" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The short answer</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           A rear dormer, a hip to gable or a rooflight conversion on an ordinary house, inside the volume allowance and not on designated land, is usually <strong class="text-ink">permitted development</strong> and needs no planning application.
@@ -113,11 +112,11 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The volume allowance</h2>
+      <h2 id="the-volume-allowance" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">The volume allowance</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-6">This is the main condition, and the one people most often get wrong.</p>
       </div>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="The volume allowance">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-ink/20">
@@ -147,7 +146,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">The other conditions</h2>
+      <h2 id="the-other-conditions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-8">The other conditions</h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
         <div>
           <h3 class="font-display text-xl text-ink mb-2">No higher than the existing ridge</h3>
@@ -179,7 +178,7 @@ const faqItems = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">When the rights do not apply at all</h2>
+        <h2 id="when-the-rights-do-not-apply-at-all" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">When the rights do not apply at all</h2>
         <p class="text-ink/70 mb-3">
           <strong class="text-ink">Designated land.</strong> Permitted development for roof extensions and dormers does not apply in conservation areas, national parks, the Broads, Areas of Outstanding Natural Beauty or World Heritage Sites. Rooflights are the exception: they fall under a different class of permitted development and can still be installed without an application on designated land, subject to the usual limits and to any Article 4 Direction. Plenty of older streets around Pontefract and Wakefield sit inside conservation areas without the owners realising.
         </p>
@@ -208,8 +207,8 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">By conversion type</h2>
-      <div class="overflow-x-auto">
+      <h2 id="by-conversion-type" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">By conversion type</h2>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="By conversion type">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-ink/20">
@@ -227,13 +226,13 @@ const faqItems = [
           </tbody>
         </table>
       </div>
-      <p class="text-ink/60 text-sm mt-4">General positions only. Whether your conversion is permitted development depends on your property and your council.</p>
+      <p class="text-ink/70 text-sm mt-4">General positions only. Whether your conversion is permitted development depends on your property and your council.</p>
     </div>
   </section>
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Two things worth doing even when you do not need permission</h2>
+      <h2 id="two-things-worth-doing-even-when-you-do-not-need-permission" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Two things worth doing even when you do not need permission</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           <strong class="text-ink">A lawful development certificate.</strong> Not compulsory, and genuinely useful. It is the council confirming formally that your work was permitted development. When you sell, a buyer’s solicitor will ask how you know the conversion did not need permission, and a certificate answers that with a document rather than an opinion. On anything close to the volume limits, or on an older street where an Article 4 might apply, it is cheap insurance against a future argument.
@@ -247,7 +246,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -259,7 +258,7 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Check the position for your own property</h2>
+      <h2 id="check-the-position-for-your-own-property" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Check the position for your own property</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           Permitted development rules are revised from time to time, and whether they apply depends on your property, its planning history and any local direction. Treat this guide as an orientation and confirm the position for your own house with the local planning authority or your designer before relying on it.
@@ -274,14 +273,17 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Not sure where your house stands?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send photos of the loft and the outside of the house and Rob will give you an honest first view on whether it is likely to be permitted development or whether it needs an application.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a loft conversion" />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Not sure where your house stands?"
+    text="Send photos of the loft and the outside of the house and Rob will give you an honest first view on whether it is likely to be permitted development or whether it needs an application."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a loft conversion"
+    related={[
+      { name: 'Loft conversions', href: '/services/extensions-conversions' },
+      { name: 'Dormer loft conversions', href: '/services/dormer-loft-conversions' },
+      { name: 'Building Regulations guide', href: '/guides/loft-conversion-building-regulations' },
+      { name: 'Loft conversion costs', href: '/services/loft-conversion-costs' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
 </BaseLayout>

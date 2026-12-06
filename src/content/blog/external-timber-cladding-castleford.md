@@ -15,7 +15,7 @@ faqs:
 ---
 
 <figure>
-  <img src="/images/blog/timber-cladding/finished-garage-wall-cladding.webp" alt="Completed pressure-treated vertical timber garage cladding" width="1080" height="1440" />
+  <img src="/images/blog/timber-cladding/finished-garage-wall-cladding.webp" alt="Completed pressure-treated vertical timber garage cladding" width="1080" height="1440" fetchpriority="high" />
   <figcaption>The finished wall — vertical treated boards over a batten framework.</figcaption>
 </figure>
 

@@ -1,10 +1,12 @@
 ---
 import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
-import PhoneLink from '../../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../../components/ui/WhatsAppCTA.astro';
+import CaseStudyHero from '../../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../../components/case-study/FeatureRows.astro';
+import CountingHouseParts from '../../../components/case-study/CountingHouseParts.astro';
+import CaseStudyCTA from '../../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 
 const breadcrumbs = [
   { name: 'The Counting House', url: `${url}/case-studies/counting-house` },
@@ -74,77 +76,29 @@ const features = [
   articleProps={articleProps}
   ogImage="/images/case-studies/counting-house/the-counting-house-rear-oak-staircase-finished.webp"
 >
-  <!-- Hero -->
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-oak uppercase tracking-wide mb-4">The Counting House — Pontefract</p>
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-6">Oak Staircases &amp; Landings</h1>
-      <p class="text-xl text-ink/70 max-w-2xl mb-10">
-        Two large rear staircases and landings in solid oak, set out and fitted to become a major feature at the back of one of Pontefract's oldest buildings.
-      </p>
-      <img
-        src={`${base}/the-counting-house-rear-oak-staircase-finished.webp`}
-        alt="Finished solid oak rear staircase and landing at The Counting House, Pontefract"
-        width="1500"
-        height="844"
-        fetchpriority="high"
-        class="w-full h-auto rounded-2xl shadow-lg"
-      />
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="The Counting House — Pontefract"
+    title="Oak Staircases & Landings"
+    image={{ src: `${base}/the-counting-house-rear-oak-staircase-finished.webp`, alt: "Finished solid oak rear staircase and landing at The Counting House, Pontefract", width: 1500, height: 844 }}
+    layout="cover"
+    trail={[{ name: 'Case studies', href: '/case-studies' }, { name: 'The Counting House', href: '/case-studies/counting-house' }]}
+    award
+  >
+    <p>Two large rear staircases and landings in solid oak, set out and fitted to become a major feature at the back of one of Pontefract's oldest buildings.</p>
+  </CaseStudyHero>
 
-  <!-- Alternating rows -->
-  <section class="py-16 lg:py-24 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="space-y-16 lg:space-y-24">
-        {features.map((f, i) => (
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
-              <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</h2>
-              {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
-            </div>
-            <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-              {f.images.length === 1 ? (
-                f.images[0].portrait ? (
-                  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
-                    <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
-                  </div>
-                ) : (
-                  <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                )
-              ) : (
-                <div class="grid grid-cols-2 gap-4">
-                  {f.images.map((img) => (
-                    <div class="aspect-square overflow-hidden rounded-lg shadow-md">
-                      <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+  <FeatureRows features={features} background="bg-bone" />
 
-      <div class="flex flex-wrap gap-6 pt-16 mt-16 border-t border-ink/10">
-        <a href="/case-studies/counting-house" class="text-oak font-display">← Back to Counting House</a>
-        <a href="/services/staircases" class="text-oak font-display">Staircase Renovation →</a>
-        <a href="/services/banister-replacement" class="text-oak font-display">Banister Replacement →</a>
-        <a href="/services/timber-hardwoods" class="text-oak font-display">Timber &amp; Hardwoods →</a>
-        <a href="/services/second-fix-carpentry" class="text-oak font-display">Second Fix Carpentry →</a>
-      </div>
-    </div>
-  </section>
+  <CountingHouseParts current="/case-studies/counting-house/oak-staircases" title="More from this project" />
 
-  <!-- CTA -->
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Planning an oak staircase?</h2>
-      <p class="text-ink/70 mb-8 max-w-2xl mx-auto">For oak stairs, landings or fitted joinery in an older property, send the key dimensions and a few site photos. Rob will advise on the next practical step.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Planning an oak staircase?"
+    text="For oak stairs, landings or fitted joinery in an older property, send the key dimensions and a few site photos. Rob will advise on the next practical step."
+    related={[
+    { name: 'Staircase Renovation', href: '/services/staircases' },
+    { name: 'Banister Replacement', href: '/services/banister-replacement' },
+    { name: 'Timber & Hardwoods', href: '/services/timber-hardwoods' },
+    { name: 'Second Fix Carpentry', href: '/services/second-fix-carpentry' },
+    ]}
+  />
 </CaseStudyLayout>
