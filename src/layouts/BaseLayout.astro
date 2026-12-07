@@ -100,6 +100,16 @@ const twitterCard = 'summary_large_image';
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
       gtag('config', 'G-G5BC6EPE36');
+      // Enquiry tracking: one listener catches every phone and WhatsApp link
+      // on the page (header, mobile bar, buttons, footer). Mark phone_click and
+      // whatsapp_click as key events in GA4 admin.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href');
+        var ev = h.indexOf('tel:') === 0 ? 'phone_click' : /wa\.me|whatsapp/i.test(h) ? 'whatsapp_click' : '';
+        if (ev) gtag('event', ev, { link_location: location.pathname, transport_type: 'beacon' });
+      }, true);
     </script>
 
     {noindex && <meta name="robots" content={robots ?? "noindex, nofollow"} />}
