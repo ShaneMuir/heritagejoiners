@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import FAQPageSchema from '../../components/schema/FAQPage.astro';
 import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
 import PhoneLink from '../../components/ui/PhoneLink.astro';
 import AreaLinks from '../../components/sections/AreaLinks.astro';
@@ -13,11 +14,34 @@ const breadcrumbs = [
   { name: 'Areas', url: `${url}/areas` },
   { name: 'Pontefract', url: `${url}/areas/pontefract` },
 ];
+
+const faqItems = [
+  {
+    question: 'Do you take on small joinery jobs in Pontefract?',
+    answer:
+      'Yes. Hanging a door, easing one that sticks, fitting a lock, putting up shelving or replacing a run of skirting are all part of the work, alongside kitchens, staircases and larger fitted jobs.',
+  },
+  {
+    question: 'How do I get a price for joinery work in Pontefract?',
+    answer:
+      'Send a few clear photos on WhatsApp with a short note on what you need and your postcode. Rob will give you an honest first view from the photos, and arrange to see the job in person if it needs a proper look before he can quote.',
+  },
+  {
+    question: 'Do you work on older and listed buildings in Pontefract?',
+    answer:
+      "Yes. Work in the town includes oak staircases, an oak door and frame and beam repairs at The Counting House, and the repair of eleven timber sash windows and an entrance door on Micklegate, in the Pontefract Castle Conservation Area. Original timber is repaired and kept wherever it is sound. If your building is listed, check with Wakefield Council whether the work needs listed building consent before it starts.",
+  },
+  {
+    question: 'Which parts of Pontefract do you cover?',
+    answer: `All of Pontefract and the WF7, WF8 and WF9 postcodes, including Darrington, East Hardwick, Carleton, Tanshelf, Monkhill and Baghill. Heritage Joiners is based in ${siteConfig.address.locality}, a few miles from the town centre.`,
+  },
+];
 ---
 
-<BaseLayout title="Carpenter & Joiner in Pontefract" description="Carpenter and joiner in Pontefract for kitchens, doors, windows, staircases, flooring, roofing carpentry, repairs, and heritage timber work."
+<BaseLayout title="Carpenter & Joiner in Pontefract" description="Joiner and carpenter in Pontefract for doors, kitchens, stairs, floors, windows and older timber, from a time-served bench joiner with over 35 years at the trade."
   ogImage="/images/case-studies/counting-house/the-counting-house-pontefract-historic-building.webp">
   <BreadcrumbSchema items={breadcrumbs} />
+  <FAQPageSchema faqs={faqItems} />
 
   <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
@@ -35,7 +59,7 @@ const breadcrumbs = [
         <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Pontefract WF7, WF8 &amp; WF9</p>
         <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Carpenter &amp; Joiner in Pontefract</h1>
         <p class="text-lg text-bone/85 leading-relaxed mb-8">
-          Heritage Joiners is based locally, so Pontefract is the heart of the patch for general carpentry and joinery. Rob covers kitchens, doors, windows, staircases, flooring, roof carpentry, maintenance repairs, and heritage timber work where older buildings need a more careful approach.
+          A local joiner and carpenter for Pontefract, based a few miles away in {siteConfig.address.locality}. Rob is a fully qualified apprentice trained bench hand joiner, time served, with over 35 years at the trade &mdash; doors, kitchens, stairs, floors, windows and repairs to older timber. Send a few photos on WhatsApp for an honest first view.
         </p>
         <div class="flex flex-wrap gap-4">
           <WhatsAppCTA />
@@ -46,33 +70,34 @@ const breadcrumbs = [
   </section>
 
   <section class="py-16 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Local building stock</h2>
+        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Joinery for Pontefract homes, old and new</h2>
+        <p class="text-ink/70 mb-4">
+          Pontefract has Victorian terraces, inter-war semis, newer estates and, around the town centre, some of the oldest buildings in the town. The work follows that mix: doors hung and frames squared up, kitchens fitted, stairs and balustrades, floors laid, and timber windows repaired rather than ripped out.
+        </p>
         <p class="text-ink/70">
-          Pontefract has a mix of Victorian terraces, inter-war homes, newer estates, and older town-centre buildings. That means the local work ranges from straightforward kitchens and second-fix joinery through to timber windows, structural roof details, and repair-led work on period properties. The common thread is practical joinery and carpentry problem-solving.
+          Older houses rarely come square. Openings are out of plumb, floors run off level and earlier repairs have to be undone before anything new goes in. Good joinery is problem-solving &mdash; finding the right fix for the building in front of you, then setting it out and fitting it properly.
         </p>
       </div>
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Nearby areas we cover</h2>
-        <ul class="space-y-1 text-ink/70 list-disc list-inside">
-          <li>Ackworth</li>
-          <li>Darrington</li>
-          <li>East Hardwick</li>
-          <li>Carleton</li>
-          <li>Tanshelf</li>
-          <li>Monkhill</li>
-          <li>Baghill</li>
-        </ul>
+        <img
+          src="/images/case-studies/dunster-windows/refurbished-timber-sash-windows-micklegate-pontefract.webp"
+          alt="Refurbished timber sash windows along the Micklegate elevation of the former Perfect&rsquo;s Hospital, Pontefract"
+          width="1920"
+          height="1080"
+          loading="lazy"
+          class="w-full h-auto rounded-xl shadow-lg"
+        />
       </div>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
         <h2 class="font-display text-2xl lg:text-3xl text-ink mb-6">Common work we take on in Pontefract</h2>
-        <ul class="space-y-3 text-ink/70 list-disc list-inside">
+        <ul class="space-y-3 text-ink/70 list-disc list-inside mb-6">
           <li>Kitchen fitting and timber worktops</li>
           <li>Door hanging, locks, hinges, and frame adjustments</li>
           <li>Sash and timber window repairs</li>
@@ -80,6 +105,21 @@ const breadcrumbs = [
           <li>Floorboard repairs, sanding, and refinishing</li>
           <li>Roof carpentry and timber repair on older buildings</li>
         </ul>
+        <p class="text-ink/70">
+          A recent one: a <a href="/blog/herringbone-laminate-flooring-hallway" class="text-oak underline">grey oak herringbone floor in a Pontefract hallway</a>, with the subfloor levelled, the door linings undercut and the skirtings refitted so no beading was needed.
+        </p>
+      </div>
+      <div class="w-full max-w-md mx-auto lg:mx-0">
+        <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
+          <img
+            src="/images/blog/herringbone-laminate-flooring-hallway/grey-oak-herringbone-laminate-floor-finished-hallway.webp"
+            alt="Finished grey oak herringbone laminate floor running the length of a Pontefract hallway"
+            width="1080"
+            height="1920"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -114,12 +154,25 @@ const breadcrumbs = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Pontefract proof</h2>
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Joinery on Pontefract's older buildings</h2>
       <p class="text-ink/70 mb-6">Heritage Joiners contributed specialist oak joinery and restoration carpentry to The Counting House in Pontefract - a project later recognised with the Heritage Award at Pontefract Civic Society's 2025 Design Awards.</p>
       <a href="/case-studies/counting-house" class="text-oak font-display">View Counting House &rarr;</a>
 
       <p class="text-ink/70 mt-10 mb-6">On Micklegate, eleven timber sash windows and the main entrance door at the former Perfect&rsquo;s Hospital were repaired, sealed and refinished rather than replaced &mdash; a building Wakefield Council identifies as contributing to the Pontefract Castle Conservation Area.</p>
       <a href="/case-studies/dunster-windows" class="text-oak font-display">View Dunster Windows &rarr;</a>
+      <p class="text-ink/70 mt-6">The sill repairs on that job are written up step by step in <a href="/blog/rotten-timber-window-sill-repair-pontefract" class="text-oak underline">rotten window sill repair in Pontefract</a>.</p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Hiring a joiner in Pontefract: common questions</h2>
+      {faqItems.map((faq) => (
+        <div class="mb-6 last:mb-0">
+          <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
+          <p class="text-ink/70">{faq.answer}</p>
+        </div>
+      ))}
     </div>
   </section>
 
