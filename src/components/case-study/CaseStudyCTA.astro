@@ -1,0 +1,51 @@
+---
+/**
+ * Closing band for case studies: related service links as chips, then the
+ * standard WhatsApp + phone CTA on ink.
+ */
+import WhatsAppCTA from '../ui/WhatsAppCTA.astro';
+import PhoneLink from '../ui/PhoneLink.astro';
+import { siteConfig } from '../../config/site';
+
+interface Props {
+  title: string;
+  text: string;
+  related?: Array<{ name: string; href: string }>;
+  whatsappMessage?: string;
+  relatedLabel?: string;
+}
+const { title, text, related = [], whatsappMessage, relatedLabel = 'Related services' } = Astro.props;
+const { phone } = siteConfig;
+---
+
+<section class="py-16 lg:py-20 bg-ink text-bone">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {related.length > 0 && (
+      <nav aria-label={relatedLabel} class="pb-12 mb-12 border-b border-bone/15">
+        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-4">{relatedLabel}</p>
+        <ul class="flex flex-wrap gap-2.5">
+          {related.map((r) => (
+            <li>
+              <a href={r.href} class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-bone/20 text-sm text-bone/85 hover:border-brass hover:text-brass transition-colors">
+                {r.name} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <div class="text-center">
+      <h2 class="font-display text-3xl text-bone mb-4">{title}</h2>
+      <p class="text-bone/70 mb-8 max-w-2xl mx-auto">{text}</p>
+      <div class="grid sm:flex sm:flex-wrap sm:justify-center gap-4 max-w-sm sm:max-w-none mx-auto">
+        <WhatsAppCTA message={whatsappMessage} />
+        <PhoneLink phone={siteConfig.phone.tel} display={phone.display} variant="outline-light" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the global h2 clamp is unlayered; pin the CTA heading to text-3xl */
+  h2 { font-size: 1.875rem; line-height: 2.25rem; }
+</style>

@@ -2,16 +2,16 @@
 /**
  * EmailLink — spam-safe email link.
  *
- * The address is base64-encoded at build time, so the plaintext email never
+ * The address is stored base64-encoded, so the plaintext email never
  * appears anywhere in the rendered HTML source. Client-side JS decodes it and
  * sets the `mailto:` href after load. Scrapers (which don't run JS and match a
  * plain `x@y` regex) get nothing; real visitors click and their mail app opens.
  */
 // The address lives ONLY here (a server-only .astro component), never in
-// siteConfig — so it can't be bundled into client JS. It is base64-encoded at
-// build time, so the plaintext never appears in the rendered HTML either.
-const email = 'rob@heritagejoiners.co.uk';
-const encoded = Buffer.from(email).toString('base64');
+// siteConfig — so it can't be bundled into client JS. It is stored already
+// base64-encoded, so the plaintext appears neither in the source repo nor in
+// the rendered HTML.
+const encoded = 'cm9iQGhlcml0YWdlam9pbmVycy5jby51aw==';
 
 interface Props {
   label?: string;
@@ -26,7 +26,6 @@ const { label = 'Email Rob', class: className = '' } = Astro.props;
   class:list={['inline-flex items-center', className]}
   data-email-link
   data-e={encoded}
-  aria-label="Send Heritage Joiners an email"
   rel="nofollow"
 >
   <svg
@@ -35,6 +34,7 @@ const { label = 'Email Rob', class: className = '' } = Astro.props;
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
+    aria-hidden="true"
   >
     <path
       stroke-linecap="round"

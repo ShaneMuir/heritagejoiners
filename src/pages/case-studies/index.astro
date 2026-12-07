@@ -4,6 +4,9 @@
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import AwardBand from '../../components/case-study/AwardBand.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../config/site';
 
 const { url } = siteConfig;
@@ -19,6 +22,8 @@ const caseStudies = [
     description: 'Specialist oak joinery and restoration carpentry at The Counting House — rear oak staircases and landings, a solid oak front door and frame, beam repairs and interior oak details in one of Pontefract\'s oldest buildings.',
     category: 'Historic Building',
     location: 'Pontefract, WF8',
+    award: true,
+    scope: ['Oak staircases & landings', 'Solid oak front door', 'Beam repairs', 'Oak frames & boxing-ins'],
     image: '/images/case-studies/counting-house/counting-house-hero.webp',
     imageAlt: 'The Counting House, Pontefract — timber-framed historic building',
     imageWidth: 900,
@@ -30,59 +35,105 @@ const caseStudies = [
     description: 'Sash and timber window refurbishment on a commercial office building on Micklegate — eleven weathered windows and the main entrance door repaired, prepared, sealed and refinished, including shaped sapele splice repairs to two decayed sills.',
     category: 'Commercial Building',
     location: 'Pontefract, WF8',
+    award: false,
+    scope: ['11 timber windows', 'Entrance door', 'Sapele splice repairs', 'Two-coat woodstain'],
     image: '/images/case-studies/dunster-windows/sash-window-refurbishment-pontefract.webp',
     imageAlt: 'Refurbished timber sash windows on the front elevation of the former Perfect’s Hospital, Micklegate, Pontefract',
-    imageWidth: 1500,
-    imageHeight: 844,
+    imageWidth: 1920,
+    imageHeight: 1080,
   },
+];
+
+const more = [
+  { href: '/gallery', title: 'Gallery', text: 'Photos of finished work across doors, stairs, panelling, roofs and repairs.' },
+  { href: '/blog', title: 'Real jobs and advice', text: 'Write-ups of individual jobs around the district, and plain answers to common questions.' },
+  { href: '/reviews', title: 'Reviews', text: 'What customers have said on Google, word for word.' },
 ];
 ---
 
 <BaseLayout
   title="Joinery Case Studies"
   description="Case studies from carpentry, joinery, and heritage timber repair work across Yorkshire, led by The Counting House flagship project."
-
   ogImage="/images/case-studies/counting-house/counting-house-hero.webp"
 >
   <BreadcrumbSchema items={breadcrumbs} />
 
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Case studies</h1>
-      <p class="text-lg text-ink/70 mb-12 max-w-2xl">
-        These case studies show real joinery and timber decisions, not just finished photos. The Counting House covers oak joinery and restoration carpentry in one of Pontefract’s oldest buildings; the Dunster job covers timber window repair and refurbishment on a working commercial office.
-      </p>
+  <CaseStudyHero
+    eyebrow="Real jobs, written up"
+    title="Case studies"
+    image={{ src: '/images/case-studies/counting-house/the-counting-house-pontefract-historic-building.webp', alt: 'The Counting House, Pontefract — a historic timber-framed and stone town-centre building', width: 1450, height: 816 }}
+  >
+    <p>These case studies show real joinery and timber decisions, not just finished photos. The Counting House covers oak joinery and restoration carpentry in one of Pontefract’s oldest buildings; the Dunster job covers timber window repair and refurbishment on a working commercial office.</p>
+  </CaseStudyHero>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {caseStudies.map((study) => (
-          <a
-            href={study.href}
-            class="group block bg-bone rounded-lg overflow-hidden border border-ink/10 hover:border-oak transition-colors"
-          >
-            <div class="aspect-video bg-ink/10 overflow-hidden">
-              <img
-                src={study.image}
-                alt={study.imageAlt}
-                width={study.imageWidth}
-                height={study.imageHeight}
-                loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+  <section class="py-16 lg:py-24 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 lg:space-y-14">
+      {caseStudies.map((study, i) => (
+        <article class="group relative grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl overflow-hidden border border-ink/10 hover:border-oak/60 hover:shadow-xl transition">
+          <div class:list={['lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-ink/10', i % 2 === 1 && 'lg:order-2']}>
+            <img
+              src={study.image}
+              alt={study.imageAlt}
+              width={study.imageWidth}
+              height={study.imageHeight}
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 text-xs uppercase tracking-[0.15em]">
+              <span class="text-oak">{study.category}</span>
+              <span class="text-ink/40" aria-hidden="true">·</span>
+              <span class="text-ink/70">{study.location}</span>
             </div>
-            <div class="p-6">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="text-xs text-oak uppercase tracking-wide">{study.category}</span>
-                <span class="text-xs text-ink/40">{study.location}</span>
+            <h2 class="cs-card-h font-display text-ink mb-3">
+              <a href={study.href} class="after:absolute after:inset-0 group-hover:text-oak transition-colors">{study.title}</a>
+            </h2>
+            {study.award && (
+              <div class="cs-award inline-flex self-start items-center gap-2 mb-4 px-3 py-1.5 rounded-xl bg-brass/15 text-ink">
+                <svg class="w-3.5 h-3.5 text-oak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+                Heritage Award at Pontefract Civic Society's 2025 Design Awards
               </div>
-              <h2 class="font-display text-xl text-ink mb-2 group-hover:text-oak transition-colors">
-                {study.title}
-              </h2>
-              <p class="text-ink/70 text-sm">{study.description}</p>
-              <span class="inline-block mt-4 text-oak font-display text-sm">View case study &rarr;</span>
-            </div>
-          </a>
-        ))}
-      </div>
+            )}
+            <p class="text-ink/70 leading-relaxed mb-5">{study.description}</p>
+            <ul class="flex flex-wrap gap-2 mb-6">
+              {study.scope.map((s) => <li class="px-3 py-1 rounded-full bg-paper border border-ink/10 text-xs text-ink/80">{s}</li>)}
+            </ul>
+            <span class="text-oak font-display">View case study &rarr;</span>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
+
+  <AwardBand showLink />
+
+  <section class="py-16 lg:py-24 bg-bone">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">More of the work</h2>
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {more.map((m) => (
+          <li>
+            <a href={m.href} class="group block h-full p-6 bg-white rounded-xl border border-ink/10 hover:border-oak transition-colors">
+              <h3 class="font-display text-lg text-ink mb-2 group-hover:text-oak transition-colors">{m.title}</h3>
+              <p class="text-ink/70 text-sm mb-4">{m.text}</p>
+              <span class="text-oak font-display text-sm">Have a look &rarr;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CaseStudyCTA
+    title="Got a job like these?"
+    text="Send a few photos of the building and the work required. Rob will give you an honest first view before arranging a site visit."
+  />
 </BaseLayout>
+
+<style>
+  .cs-award { font-size: 0.8125rem; line-height: 1.35; }
+  .cs-card-h { font-size: 1.5rem; line-height: 2rem; }
+  @media (min-width: 1024px) { .cs-award { font-size: 0.8125rem; line-height: 1.35; }
+  .cs-card-h { font-size: 1.875rem; line-height: 2.25rem; } }
+</style>

@@ -15,11 +15,13 @@
  * detail. Do not call the building listed — the appraisal confirms it is not.
  */
 import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../components/case-study/FeatureRows.astro';
+import ReviewBand from '../../components/case-study/ReviewBand.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 
 const breadcrumbs = [
   { name: 'Dunster Windows', url: `${url}/case-studies/dunster-windows` },
@@ -132,73 +134,22 @@ const features = [
   ogImage={`${base}/sash-window-refurbishment-pontefract.webp`}
 >
   <article>
-    <!-- Hero -->
-    <section class="py-16 lg:py-24 bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="text-oak uppercase tracking-wide mb-4">Timber window refurbishment — Pontefract</p>
-        <h1 class="font-display text-4xl lg:text-6xl text-ink mb-6">
-          Sash &amp; Timber Window Refurbishment in Pontefract
-        </h1>
-        <p class="text-xl text-ink/70 max-w-2xl mb-4">
-          Dunster Consulting, Micklegate — 11 timber windows and the main entrance door repaired, prepared, sealed and refinished.
-        </p>
-        <p class="text-ink/70 max-w-2xl mb-10">
-          The external finish had broken down, the frame sealant had failed and several opening sashes were seized. The windows were kept in service rather than replaced.
-        </p>
-        <img
-          src={`${base}/sash-window-refurbishment-pontefract.webp`}
-          alt="The finished front elevation of the former Perfect&rsquo;s Hospital at 18-22 Micklegate, Pontefract, with six refurbished timber sash windows and the main entrance door"
-          width="1920"
-          height="1080"
-          fetchpriority="high"
-          class="w-full h-auto rounded-2xl shadow-lg"
-        />
-
-        <!-- Client review, verbatim from Google. Card matches src/pages/reviews.astro -->
-        <article class="mt-10 max-w-3xl bg-bone rounded-lg border border-ink/10 p-6 lg:p-7">
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-lg" aria-label="5 out of 5 stars">
-              <span class="text-oak">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </span>
-            <span class="text-xs text-ink/50 font-display uppercase tracking-wide">via Google</span>
-          </div>
-          <blockquote class="text-ink/80 leading-relaxed mb-4">
-            I would highly recommend this business. Since the very first contact to the end of the job, Rob impressed by his communication, skill, care and eye for detail. He produces high quality work, uses high quality products and allows no shortcuts to guarantee durability. If you are looking for a skilled joiner, who is proud of his work and cares for the quality of the finish, give Rob a call.
-          </blockquote>
-          <div class="pt-3 border-t border-ink/10 flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <p class="font-display text-ink">Zuzana Dunster</p>
-              <p class="text-sm text-ink/60">Dunster Consulting, Pontefract</p>
-            </div>
-            <a href="/reviews" class="text-oak font-display text-sm hover:underline">More reviews &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Project facts -->
-    <section class="py-16 bg-bone" aria-label="Project facts">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Location</dt>
-            <dd class="text-ink">Micklegate, Pontefract, West Yorkshire</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Building</dt>
-            <dd class="text-ink">The former Perfect&rsquo;s Hospital, now commercial offices</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Joinery</dt>
-            <dd class="text-ink">11 external timber windows and the main entrance door</dd>
-          </div>
-          <div class="p-6 bg-paper rounded-lg border border-ink/10">
-            <dt class="text-ink/60 text-sm mb-2">Finish</dt>
-            <dd class="text-ink">Two-coat exterior woodstain, mahogany/red-brown</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+    <CaseStudyHero
+      eyebrow="Timber window refurbishment — Pontefract"
+      title="Sash & Timber Window Refurbishment in Pontefract"
+      image={{ src: `${base}/sash-window-refurbishment-pontefract.webp`, alt: 'The finished front elevation of the former Perfect’s Hospital at 18-22 Micklegate, Pontefract, with six refurbished timber sash windows and the main entrance door', width: 1920, height: 1080 }}
+      trail={[{ name: 'Case studies', href: '/case-studies' }]}
+      whatsappMessage="Hi Heritage Joiners, I'd like to discuss timber window repair"
+      facts={[
+        { label: 'Location', value: 'Micklegate, Pontefract, West Yorkshire' },
+        { label: 'Building', value: 'The former Perfect’s Hospital, now commercial offices' },
+        { label: 'Joinery', value: '11 external timber windows and the main entrance door' },
+        { label: 'Finish', value: 'Two-coat exterior woodstain, mahogany/red-brown' },
+      ]}
+    >
+      <p>Dunster Consulting, Micklegate — 11 timber windows and the main entrance door repaired, prepared, sealed and refinished.</p>
+      <p class="text-base text-bone/75">The external finish had broken down, the frame sealant had failed and several opening sashes were seized. The windows were kept in service rather than replaced.</p>
+    </CaseStudyHero>
 
     <!-- Establish subject + location -->
     <section class="py-16 bg-bone">
@@ -212,6 +163,11 @@ const features = [
         </p>
       </div>
     </section>
+
+    <!-- Client review, verbatim from Google. Do not edit or shorten it. -->
+    <ReviewBand name="Zuzana Dunster" context="Dunster Consulting, Pontefract" background="bg-paper">
+      <p>I would highly recommend this business. Since the very first contact to the end of the job, Rob impressed by his communication, skill, care and eye for detail. He produces high quality work, uses high quality products and allows no shortcuts to guarantee durability. If you are looking for a skilled joiner, who is proud of his work and cares for the quality of the finish, give Rob a call.</p>
+    </ReviewBand>
 
     <!-- Heritage / conservation area — facts from the adopted Wakefield appraisal + the plaque -->
     <section class="py-16 lg:py-24 bg-white">
@@ -241,7 +197,7 @@ const features = [
               loading="lazy"
               class="w-full h-auto rounded-xl shadow-lg"
             />
-            <p class="text-ink/60 text-sm mt-3">
+            <p class="text-ink/70 text-sm mt-3">
               The Pontefract Civic Society blue plaque above the door, unveiled in 2025.
             </p>
           </div>
@@ -249,55 +205,14 @@ const features = [
       </div>
     </section>
 
-    <!-- The work — alternating rows -->
-    <section class="py-16 lg:py-24 bg-paper">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="space-y-16 lg:space-y-24">
-          {features.map((f, i) => (
-            <div class={`grid grid-cols-1 gap-8 lg:gap-14 items-center ${f.images.length ? 'lg:grid-cols-2' : ''}`}>
-              <div class={f.images.length && i % 2 === 1 ? 'lg:order-2' : ''}>
-                <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</h2>
-                {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
-              </div>
-              {f.images.length > 0 && (
-                <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-                  {f.images.length === 1 ? (
-                    f.images[0].portrait ? (
-                      <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
-                        <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                    )
-                  ) : f.images.every((im) => !im.portrait) ? (
-                    <div class="space-y-4">
-                      {f.images.map((img) => (
-                        <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                      ))}
-                    </div>
-                  ) : (
-                    <div class="grid grid-cols-2 gap-4">
-                      {f.images.map((img) => (
-                        <div class="aspect-square overflow-hidden rounded-lg shadow-md">
-                          <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <FeatureRows features={features} background="bg-bone" />
 
     <!--
       Outcome. Job confirmed complete 25 Aug 2026.
       NOTE: the sash spring balance work is a separate later job — that wording is correct, leave it.
       The client review is reproduced verbatim from Google. Do not edit or shorten it.
     -->
-    <section class="py-16 lg:py-24 bg-bone">
+    <section class="py-16 lg:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
           <div>
@@ -321,7 +236,7 @@ const features = [
               loading="lazy"
               class="w-full h-auto rounded-xl shadow-lg"
             />
-            <p class="text-ink/60 text-sm mt-3">
+            <p class="text-ink/70 text-sm mt-3">
               The finished windows along the Micklegate frontage.
             </p>
           </div>
@@ -357,7 +272,7 @@ const features = [
               loading="lazy"
               class="w-full h-auto rounded-xl shadow-lg"
             />
-            <p class="text-ink/60 text-sm mt-3">
+            <p class="text-ink/70 text-sm mt-3">
               How far the rot had gone on one window &mdash; cut back to sound timber before deciding between filler and a splice.
             </p>
           </div>
@@ -368,47 +283,47 @@ const features = [
     <!-- Overview + related -->
     <section class="py-16 bg-bone">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div class="lg:col-span-2 p-6 bg-paper rounded-lg border border-ink/10">
+        <div class="lg:col-span-2 p-6 lg:p-8 bg-white rounded-2xl border border-ink/10">
           <h3 class="font-display text-lg text-ink mb-4">Project overview</h3>
           <dl class="space-y-3 text-sm">
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Client</dt>
+              <dt class="text-ink/70">Client</dt>
               <dd class="text-ink sm:text-right">
                 <a href="https://www.dunsterconsulting.com/" target="_blank" rel="noopener" class="text-oak underline">Dunster Consulting Ltd</a>, civil &amp; structural engineers
               </dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Location</dt>
+              <dt class="text-ink/70">Location</dt>
               <dd class="text-ink sm:text-right">Micklegate, Pontefract, West Yorkshire</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Building</dt>
+              <dt class="text-ink/70">Building</dt>
               <dd class="text-ink sm:text-right sm:max-w-md">The former Perfect&rsquo;s Hospital, 18&ndash;22 Micklegate &mdash; a key unlisted building in the Pontefract Castle Conservation Area</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Work</dt>
+              <dt class="text-ink/70">Work</dt>
               <dd class="text-ink sm:text-right">Timber window maintenance, repair and refinishing</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Main defects</dt>
+              <dt class="text-ink/70">Main defects</dt>
               <dd class="text-ink sm:text-right sm:max-w-md">Failed coatings, failed frame sealant, local timber decay and seized upper sliding sashes</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Repairs</dt>
+              <dt class="text-ink/70">Repairs</dt>
               <dd class="text-ink sm:text-right sm:max-w-md">Local two-part filler repairs throughout; shaped sapele splice repairs to sills and stile bottoms on two front windows</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1 border-b border-ink/10 pb-2">
-              <dt class="text-ink/60">Finish</dt>
+              <dt class="text-ink/70">Finish</dt>
               <dd class="text-ink sm:text-right">Two-coat Sadolin exterior woodstain, mahogany/red-brown</dd>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <dt class="text-ink/60">Approach</dt>
+              <dt class="text-ink/70">Approach</dt>
               <dd class="text-ink sm:text-right sm:max-w-md">Retain sound timber, repair local defects, avoid unnecessary replacement</dd>
             </div>
           </dl>
         </div>
 
-        <div class="p-6 bg-paper rounded-lg border border-ink/10">
+        <div class="p-6 lg:p-8 bg-white rounded-2xl border border-ink/10">
           <h3 class="font-display text-lg text-ink mb-3">Related service pages</h3>
           <ul class="space-y-2 text-sm">
             <li><a href="/services/windows" class="text-oak underline">Sash &amp; Timber Window Repair</a></li>
@@ -423,16 +338,10 @@ const features = [
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="py-16 bg-ink text-bone">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="font-display text-3xl mb-4">Need sash window repair or refurbishment in Pontefract?</h2>
-        <p class="text-bone/70 mb-8 max-w-2xl mx-auto">Send a few photographs of the window and the damaged areas. Rob will give you a practical first view on whether it can be repaired before arranging a site visit.</p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <WhatsAppCTA />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </section>
+    <CaseStudyCTA
+      title="Need sash window repair or refurbishment in Pontefract?"
+      text="Send a few photographs of the window and the damaged areas. Rob will give you a practical first view on whether it can be repaired before arranging a site visit."
+      whatsappMessage="Hi Heritage Joiners, I'd like to discuss timber window repair"
+    />
   </article>
 </CaseStudyLayout>

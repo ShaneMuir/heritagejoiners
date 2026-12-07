@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
 import ArticleSchema from '../../components/schema/Article.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
 import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
 import { siteConfig } from '../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 const title = 'Skirting, Architrave & Moulding Profiles';
 const description = 'Identify standard skirting board, architrave and timber moulding profiles — torus, ogee, ovolo, bullnose, lamb’s tongue, scotia and quadrant explained.';
 const canonicalUrl = `${url}/guides/skirting-architrave-timber-moulding-profiles`;
@@ -62,6 +63,25 @@ const faqItems = [
       'Look at what is already there rather than picking from a catalogue. Victorian skirtings tend to be tall with a bold moulded top — torus and ogee both sit comfortably. Lamb’s tongue and ovolo turn up in older and finer work. The height matters as much as the profile: a short modern board under a period ceiling looks wrong whatever shape is machined on it.',
   },
 ];
+
+const contents = [
+    { id: 'profile-identification-quick-answer', text: 'Profile identification: quick answer' },
+    { id: 'understanding-skirting-board-profiles', text: 'Understanding skirting board profiles' },
+    { id: 'modern-and-traditional-profiles', text: 'Modern and traditional profiles' },
+    { id: 'skirting-board-profiles-one-by-one', text: 'Skirting board profiles, one by one' },
+    { id: 'choosing-between-skirting-profiles', text: 'Choosing between skirting profiles' },
+    { id: 'understanding-architrave-profiles', text: 'Understanding architrave profiles' },
+    { id: 'mitres-and-detailed-profiles', text: 'Mitres and detailed profiles' },
+    { id: 'matching-skirting-and-architrave', text: 'Matching skirting and architrave' },
+    { id: 'smaller-timber-mouldings-and-beads', text: 'Smaller timber mouldings and beads' },
+    { id: 'scotia-or-quadrant', text: 'Scotia or quadrant?' },
+    { id: 'materials', text: 'Materials' },
+    { id: 'commonly-stocked-sizes', text: 'Commonly stocked sizes' },
+    { id: 'how-to-identify-an-unknown-moulding', text: 'How to identify an unknown moulding' },
+    { id: 'standard-or-bespoke', text: 'Standard or bespoke?' },
+    { id: 'common-questions', text: 'Common questions' },
+    { id: 'skirting-and-architrave-across-west-yorkshire', text: 'Skirting and architrave across West Yorkshire' },
+];
 ---
 
 <BaseLayout
@@ -84,38 +104,25 @@ const faqItems = [
        When the photo arrives: set heroImage, pass ogImage={heroImage} to
        BaseLayout and image={`${url}${heroImage}`} to ArticleSchema, then
        restore the <img>/gradient exactly as on standard-door-sizes.astro. */}
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src={heroImage}
-      alt="White moulded skirting board running into a plinth block at a door architrave"
-      width="1080"
-      height="784"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Skirting, Architrave &amp; Mouldings guide</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Standard Skirting, Architrave and Timber Moulding Profiles</h1>
-        <p class="text-lg text-ink/80 mb-8">
-          A moulding is a length of timber or MDF with a shape machined along its edge. Skirting covers the joint where the wall meets the floor, architrave covers the joint where a door lining meets the wall, and the smaller beads and trims cover everything else. This is how to tell one profile from another, what each is used for, and whether you can buy it off the shelf.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <WhatsAppCTA message="Hi Heritage Joiners, I'd like help matching a moulding profile" />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="Skirting, Architrave & Mouldings guide"
+    title="Standard Skirting, Architrave and Timber Moulding Profiles"
+    image={{ src: heroImage, alt: 'White moulded skirting board running into a plinth block at a door architrave', width: 1080, height: 784 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I'd like help matching a moulding profile"
+  >
+    <p>A moulding is a length of timber or MDF with a shape machined along its edge. Skirting covers the joint where the wall meets the floor, architrave covers the joint where a door lining meets the wall, and the smaller beads and trims cover everything else. This is how to tell one profile from another, what each is used for, and whether you can buy it off the shelf.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Profile identification: quick answer</h2>
+      <h2 id="profile-identification-quick-answer" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Profile identification: quick answer</h2>
       <p class="text-ink/70 mb-6">
         Look at the moulding end-on. That is the only reliable way to identify it — from the front, several profiles look much the same once they have four coats of paint on them.
       </p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Profile identification: quick answer">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -149,7 +156,7 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Understanding skirting board profiles</h2>
+        <h2 id="understanding-skirting-board-profiles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Understanding skirting board profiles</h2>
         <p class="text-ink/70 mb-3">
           Skirting does two jobs. It covers the junction where the plaster stops and the floor starts, which is never as neat as it looks, and it takes the knocks that the bottom of a wall gets from feet, furniture and vacuum cleaners.
         </p>
@@ -163,7 +170,7 @@ const faqItems = [
           Many MDF boards are machined <strong class="text-ink">reversible</strong> — one profile on each face, commonly torus on one side and ogee on the other. That is worth knowing before you order twice as much as you need.
         </p>
 
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Modern and traditional profiles</h2>
+        <h2 id="modern-and-traditional-profiles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Modern and traditional profiles</h2>
         <p class="text-ink/70 mb-3">
           The split is straightforward. Square edge, pencil round and chamfered read as modern. Torus, ogee, ovolo and lamb&rsquo;s tongue read as traditional. Bullnose sits in the middle and goes with most things.
         </p>
@@ -181,7 +188,7 @@ const faqItems = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-8">Skirting board profiles, one by one</h2>
+      <h2 id="skirting-board-profiles-one-by-one" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-8">Skirting board profiles, one by one</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div>
           <div class="w-full aspect-square overflow-hidden rounded-xl shadow-lg mb-4">
@@ -245,8 +252,8 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Choosing between skirting profiles</h2>
-      <div class="overflow-x-auto">
+      <h2 id="choosing-between-skirting-profiles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Choosing between skirting profiles</h2>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Choosing between skirting profiles">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -278,7 +285,7 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Understanding architrave profiles</h2>
+        <h2 id="understanding-architrave-profiles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Understanding architrave profiles</h2>
         <p class="text-ink/70 mb-3">
           Architrave covers the joint between a door lining and the wall. That joint is never clean — the lining is packed and fixed, the plaster runs up to it, and something has to hide the gap and the movement.
         </p>
@@ -292,7 +299,7 @@ const faqItems = [
           Sets are sold as two legs and a head. A double set covers both faces of a lining, which is what you need on any opening you can see from both sides — which is most of them.
         </p>
 
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Mitres and detailed profiles</h2>
+        <h2 id="mitres-and-detailed-profiles" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4 mt-10">Mitres and detailed profiles</h2>
         <p class="text-ink/70 mb-3">
           The more detail there is on an architrave, the more an inaccurate mitre shows. On a square edge you can get away with a hair&rsquo;s breadth. On an ogee the curves have to meet exactly or the eye goes straight to it.
         </p>
@@ -308,7 +315,7 @@ const faqItems = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Matching skirting and architrave</h2>
+      <h2 id="matching-skirting-and-architrave" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Matching skirting and architrave</h2>
       <p class="text-ink/70 mb-3">
         This is where most jobs come unstuck, and it is rarely the profile that causes it.
       </p>
@@ -332,11 +339,11 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Smaller timber mouldings and beads</h2>
+      <h2 id="smaller-timber-mouldings-and-beads" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Smaller timber mouldings and beads</h2>
       <p class="text-ink/70 mb-6">
         Beyond skirting and architrave there is a whole family of small sections, most of them stocked in short and long lengths and most of them doing the same basic job: covering a joint, a gap or an edge.
       </p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Smaller timber mouldings and beads">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -368,7 +375,7 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Scotia or quadrant?</h2>
+        <h2 id="scotia-or-quadrant" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Scotia or quadrant?</h2>
         <p class="text-ink/70 mb-3">
           These two get confused more than any other pair, because they do the same job in the same place and only differ in which way the curve goes.
         </p>
@@ -395,8 +402,8 @@ const faqItems = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Materials</h2>
-      <div class="overflow-x-auto">
+      <h2 id="materials" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Materials</h2>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Materials">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -423,11 +430,11 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Commonly stocked sizes</h2>
+      <h2 id="commonly-stocked-sizes" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Commonly stocked sizes</h2>
       <p class="text-ink/70 mb-6">
         These are sizes you will frequently find on a shelf. They are <strong class="text-ink">not standards</strong>. Ranges differ between manufacturers and merchants, and they change. Measure what you have and check what is actually available before ordering or altering anything.
       </p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Commonly stocked sizes">
         <table class="w-full min-w-[38rem] text-left border-collapse">
           <thead>
             <tr>
@@ -457,7 +464,7 @@ const faqItems = [
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">How to identify an unknown moulding</h2>
+        <h2 id="how-to-identify-an-unknown-moulding" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to identify an unknown moulding</h2>
         <p class="text-ink/70 mb-3">Work through it in order:</p>
         <ol class="text-ink/70 mb-3 list-decimal list-inside space-y-2">
           <li>Find a cut end, or make one somewhere it will not show. You cannot identify a profile from the front.</li>
@@ -482,7 +489,7 @@ const faqItems = [
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Standard or bespoke?</h2>
+      <h2 id="standard-or-bespoke" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Standard or bespoke?</h2>
       <p class="text-ink/70 mb-3">
         An off-the-shelf profile is cheaper, quicker and easier to add to later. If a stock moulding suits the room and matches what is already there closely enough, use it. That is the sensible answer far more often than people expect.
       </p>
@@ -500,7 +507,7 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -512,7 +519,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Skirting and architrave across West Yorkshire</h2>
+      <h2 id="skirting-and-architrave-across-west-yorkshire" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Skirting and architrave across West Yorkshire</h2>
       <p class="text-ink/70 mb-3">
         Heritage Joiners fits <a href="/services/skirting-architrave" class="text-oak underline">skirting board and architrave</a> across Pontefract, Wakefield and the wider West Yorkshire area, as part of <a href="/services/second-fix-carpentry" class="text-oak underline">second fix carpentry</a> or on its own.
       </p>
@@ -525,16 +532,17 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="py-16 bg-bone">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Trying to match an existing moulding?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">
-        Send a photograph of the cut end, square-on with a rule alongside it, and the overall height and thickness. That is usually enough for an honest first view on whether it can be matched off the shelf or wants running bespoke.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA message="Hi Heritage Joiners, I'd like help matching a moulding profile" />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Trying to match an existing moulding?"
+    text="Send a photograph of the cut end, square-on with a rule alongside it, and the overall height and thickness. That is usually enough for an honest first view on whether it can be matched off the shelf or wants running bespoke."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I'd like help matching a moulding profile"
+    related={[
+      { name: 'Skirting & architrave', href: '/services/skirting-architrave' },
+      { name: 'Second fix carpentry', href: '/services/second-fix-carpentry' },
+      { name: 'Standard door sizes', href: '/guides/standard-door-sizes' },
+      { name: 'Timber repair', href: '/services/timber-repair' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
 </BaseLayout>

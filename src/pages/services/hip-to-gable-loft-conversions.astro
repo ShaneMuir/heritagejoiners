@@ -72,7 +72,7 @@ const hipToGableServices = [
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page. -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
+  <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
       src="/images/services/extensions-conversions/hip-to-gable-loft-conversion-squared-gable-exterior.webp"
       alt="Hip to gable loft conversion on a semi-detached house, the hipped end squared off into a clad gable with rooflights in the front slope"
@@ -81,17 +81,18 @@ const hipToGableServices = [
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-          <p class="text-oak uppercase tracking-wide mb-4">Loft conversions</p>
-          <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Hip to Gable Loft Conversions in Pontefract, Wakefield &amp; West Yorkshire</h1>
-          <p class="text-lg text-ink/80 mb-8">
+          <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Loft conversions</p>
+          <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Hip to Gable Loft Conversions in Pontefract, Wakefield &amp; West Yorkshire</h1>
+          <p class="text-lg text-bone/85 leading-relaxed mb-8">
             If your roof slopes inwards at the end, the loft narrows to nothing before it gets there. A hip to gable conversion builds that end up square, so the triangular loft becomes a rectangular room. Heritage Joiners builds the whole thing &mdash; gable wall, roof structure, steels, staircase, plastering, electrics and finish.
           </p>
           <div class="flex flex-wrap gap-4">
             <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a hip to gable loft conversion" />
-            <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
+            <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
           </div>
       </div>
     </div>
@@ -158,7 +159,7 @@ const hipToGableServices = [
             loading="lazy"
             class="w-full h-auto rounded-xl shadow-lg mb-3"
           />
-          <p class="text-ink/60 text-sm">
+          <p class="text-ink/70 text-sm">
             A finished loft conversion. Squaring off a hip gives you a full-height wall at the end of the room, rather than the slope running down to nothing.
           </p>
         </div>
@@ -212,7 +213,7 @@ const hipToGableServices = [
           loading="lazy"
           class="w-full h-auto rounded-xl shadow-lg"
         />
-        <p class="text-ink/60 text-sm mt-3">
+        <p class="text-ink/70 text-sm mt-3">
           Squaring off the hip often creates the space to land a staircase properly, which on a cramped loft is frequently the thing that makes the conversion possible.
         </p>
       </div>

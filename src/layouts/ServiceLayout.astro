@@ -35,10 +35,23 @@ const breadcrumbItems = [
   { name: 'Services', url: `${url}/services` },
   ...breadcrumbs,
 ];
+
+// Schema name: the page's primary keyword, i.e. the title minus its location
+// suffix ("Door Hanging in Pontefract & Wakefield" -> "Door Hanging"). The
+// internal category label (serviceName) is kept as serviceType.
+const schemaName = title.replace(/\s*\|.*$/, '').replace(/\s+in\s+(Pontefract|Wakefield|West Yorkshire|Yorkshire)\b.*$/, '').trim() || serviceName;
+const schemaImage = schemaProps?.image || ogImage;
 ---
 
 <BaseLayout title={title} description={description} canonical={canonical || schemaProps?.url} ogImage={ogImage || schemaProps?.image}>
-  {schemaProps && <ServiceSchema name={serviceName} {...schemaProps} />}
+  {schemaProps && (
+    <ServiceSchema
+      {...schemaProps}
+      name={schemaName}
+      serviceType={schemaProps.serviceType || serviceName}
+      image={schemaImage}
+    />
+  )}
   <slot name="schema" />
   <BreadcrumbSchema items={breadcrumbItems} />
   <slot />

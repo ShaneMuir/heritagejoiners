@@ -1,88 +1,287 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
+import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
+import PhoneLink from '../../components/ui/PhoneLink.astro';
 import { siteConfig } from '../../config/site';
 
-const { url } = siteConfig;
+const { url, phone, whatsapp } = siteConfig;
 const breadcrumbs = [
   { name: 'Home', url: `${url}/` },
   { name: 'Areas', url: `${url}/areas` },
 ];
+const waLink = `${whatsapp.link}?text=${encodeURIComponent("Hi Heritage Joiners, I'd like to discuss a joinery job")}`;
 
+// x/y are percentages of the map illustration, placed over each town's printed dot.
 const localAreas = [
-  { href: '/areas/pontefract', title: 'Pontefract', desc: 'Home base. WF7, WF8, WF9 and surrounding villages for general joinery and timber repair.' },
-  { href: '/areas/wakefield', title: 'Wakefield', desc: 'WF1-WF4. Everyday carpentry, period housing, and timber-led repair work.' },
-  { href: '/areas/castleford', title: 'Castleford', desc: 'WF10. Kitchens, doors, trim, flooring, and practical joinery in mixed housing stock.' },
-  { href: '/areas/featherstone', title: 'Featherstone', desc: 'WF7. Local carpentry, joinery, maintenance, and repair-led timber work.' },
-  { href: '/areas/knottingley', title: 'Knottingley', desc: 'WF11. General joinery, doors, kitchens, windows, and older timber details.' },
-  { href: '/areas/normanton', title: 'Normanton', desc: 'WF6. Practical joinery for Victorian, Edwardian, and everyday family homes.' },
+  { key: 'pontefract', href: '/areas/pontefract', title: 'Pontefract', tag: 'Home base', desc: 'WF7, WF8, WF9 and surrounding villages for general joinery and timber repair.', x: 54, y: 44.1 },
+  { key: 'wakefield', href: '/areas/wakefield', title: 'Wakefield', tag: 'WF1–WF4', desc: 'Everyday carpentry, period housing, and timber-led repair work.', x: 32.4, y: 54.3 },
+  { key: 'castleford', href: '/areas/castleford', title: 'Castleford', tag: 'WF10', desc: 'Kitchens, doors, trim, flooring, and practical joinery in mixed housing stock.', x: 50.8, y: 16.4 },
+  { key: 'featherstone', href: '/areas/featherstone', title: 'Featherstone', tag: 'WF7', desc: 'Local carpentry, joinery, maintenance, and repair-led timber work.', x: 38, y: 37.4 },
+  { key: 'knottingley', href: '/areas/knottingley', title: 'Knottingley', tag: 'WF11', desc: 'General joinery, doors, kitchens, windows, and older timber details.', x: 64.5, y: 33.8 },
+  { key: 'normanton', href: '/areas/normanton', title: 'Normanton', tag: 'WF6', desc: 'Practical joinery for Victorian, Edwardian, and everyday family homes.', x: 46.6, y: 26.7 },
 ];
 
 const travelAreas = [
-  { href: '/areas/leeds', title: 'Leeds', desc: 'Selected timber-led joinery, built-ins, roof carpentry, and older-building repair work.' },
-  { href: '/areas/yorkshire', title: 'Yorkshire (wider)', desc: 'Significant structural, timber-led, and heritage projects where the scope justifies travel.' },
+  { key: 'leeds', href: '/areas/leeds', title: 'Leeds', tag: 'Selected work', desc: 'Selected timber-led joinery, built-ins, roof carpentry, and older-building repair work.' },
+  { key: 'yorkshire', href: '/areas/yorkshire', title: 'Wider Yorkshire', tag: 'Heritage projects', desc: 'Significant structural, timber-led, and heritage projects where the scope justifies travel.' },
 ];
+
+// Postcode districts named on this page and the area pages. Anything not listed
+// gets "send Rob a message" rather than a yes or no.
+const districts: Record<string, { town: string; href: string }> = {
+  WF1: { town: 'Wakefield', href: '/areas/wakefield' },
+  WF2: { town: 'Wakefield', href: '/areas/wakefield' },
+  WF3: { town: 'Wakefield', href: '/areas/wakefield' },
+  WF4: { town: 'Wakefield', href: '/areas/wakefield' },
+  WF6: { town: 'Normanton', href: '/areas/normanton' },
+  WF7: { town: 'Featherstone and Pontefract', href: '/areas/featherstone' },
+  WF8: { town: 'Pontefract', href: '/areas/pontefract' },
+  WF9: { town: 'Pontefract', href: '/areas/pontefract' },
+  WF10: { town: 'Castleford', href: '/areas/castleford' },
+  WF11: { town: 'Knottingley', href: '/areas/knottingley' },
+};
 ---
 
 <BaseLayout
   title="Areas We Cover from Pontefract"
   description="Heritage Joiners covers Pontefract, Wakefield, Castleford, Featherstone, Knottingley, Normanton, Leeds, and selected timber-led projects across Yorkshire."
+  ogImage="/images/heritage-joiners-areas-covered.webp"
 >
   <BreadcrumbSchema items={breadcrumbs} />
 
-  <!-- Hero: area coverage map with fade for text legibility -->
-  <section class="relative overflow-hidden bg-bone min-h-[480px] lg:min-h-[600px] flex items-center">
-    <img
-      src="/images/heritage-joiners-areas-covered.webp"
-      alt="Map of the Heritage Joiners service area around Pontefract, covering Castleford, Wakefield, Knottingley, Normanton, Featherstone, Ackworth, Hemsworth, South Elmsall, Kinsley and Darrington"
-      width="1536"
-      height="1024"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
+  <!-- Map + town list -->
+  <section class="bg-bone py-12 lg:py-20" data-areas>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-4">Based in Ackworth, Pontefract</p>
         <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Areas we cover</h1>
-        <p class="text-lg text-ink/80">
+        <p class="text-lg text-ink/80 leading-relaxed">
           Heritage Joiners is Pontefract-based, with WF postcodes as the core patch for carpentry and joinery across West Yorkshire. Rob is a fully qualified apprentice trained bench hand joiner, time served, and travels wider for selected timber-led and heritage projects where that experience is the right fit.
         </p>
       </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Map -->
+        <div class="lg:col-span-7">
+          <div class="area-map relative rounded-xl overflow-hidden shadow-lg border border-ink/10">
+            <img
+              src="/images/heritage-joiners-areas-covered.webp"
+              alt="Map of the Heritage Joiners service area around Pontefract, covering Castleford, Wakefield, Knottingley, Normanton, Featherstone, Ackworth, Hemsworth, South Elmsall, Kinsley and Darrington"
+              width="1536"
+              height="1024"
+              fetchpriority="high"
+              class="block w-full h-auto"
+            />
+            {localAreas.map((a) => (
+              <a
+                href={a.href}
+                class="area-pin"
+                style={`left:${a.x}%;top:${a.y}%`}
+                data-area={a.key}
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <span class="area-pin-dot"></span>
+                <span class="area-pin-label">{a.title} →</span>
+              </a>
+            ))}
+          </div>
+          <p class="text-sm text-ink/70 mt-3">Tap a gold pin, or pick a town from the list, to see local work and services.</p>
+        </div>
+
+        <!-- Town list -->
+        <div class="lg:col-span-5">
+          <h2 class="area-list-h">Local, WF postcodes</h2>
+          <ul class="border-t border-ink/10">
+            {localAreas.map((a) => (
+              <li>
+                <a href={a.href} class="area-row group" data-area={a.key}>
+                  <span class="min-w-0">
+                    <span class="flex items-center gap-3">
+                      <span class="font-display text-xl text-ink group-hover:text-oak transition-colors">{a.title}</span>
+                      <span class="area-tag">{a.tag}</span>
+                    </span>
+                    <span class="block text-sm text-ink/70 mt-1">{a.desc}</span>
+                  </span>
+                  <span class="area-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="area-list-h mt-8">Further afield</h2>
+          <ul class="border-t border-ink/10">
+            {travelAreas.map((a) => (
+              <li>
+                <a href={a.href} class="area-row group" data-area={a.key}>
+                  <span class="min-w-0">
+                    <span class="flex items-center gap-3">
+                      <span class="font-display text-xl text-ink group-hover:text-oak transition-colors">{a.title}</span>
+                      <span class="area-tag">{a.tag}</span>
+                    </span>
+                    <span class="block text-sm text-ink/70 mt-1">{a.desc}</span>
+                  </span>
+                  <span class="area-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl text-ink mb-4 pb-2 border-b border-ink/10">Local — WF postcodes</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-        {localAreas.map((area) => (
-          <a href={area.href} class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-xl text-ink mb-2">{area.title}</h3>
-            <p class="text-ink/70">{area.desc}</p>
-          </a>
-        ))}
-      </div>
-
-      <h2 class="font-display text-2xl text-ink mb-4 pb-2 border-b border-ink/10">Travel — larger timber-led work</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {travelAreas.map((area) => (
-          <a href={area.href} class="block p-6 bg-bone rounded-lg border border-ink/10 hover:border-oak transition-colors">
-            <h3 class="font-display text-xl text-ink mb-2">{area.title}</h3>
-            <p class="text-ink/70">{area.desc}</p>
-          </a>
-        ))}
-      </div>
-
-      <a href="/case-studies/counting-house" class="group block mt-10 rounded-lg overflow-hidden shadow-md border border-ink/10 hover:border-oak transition-colors">
-        <img
-          src="/images/case-studies/counting-house/heritage-joiners-the-counting-house-pontefract.webp"
-          alt="The timber-framed exterior of The Counting House in Pontefract — weathered oak framing, lime plaster and old brickwork"
-          width="1400"
-          height="630"
-          loading="lazy"
-          class="w-full h-auto"
+  <!-- Postcode checker (shown only once its script has run) -->
+  <section class="bg-white py-16" id="postcode-check" hidden>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Is my town covered?</h2>
+      <p class="text-ink/70 mb-6">Type your postcode to see whether it sits in Rob's core patch. Nothing you type leaves this page.</p>
+      <form class="flex flex-col sm:flex-row gap-3" data-pc-form novalidate>
+        <label for="pc-input" class="sr-only">Your postcode</label>
+        <input
+          id="pc-input"
+          type="text"
+          inputmode="text"
+          autocomplete="postal-code"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="WF8 1AA"
+          class="flex-1 h-12 px-4 rounded-md border border-ink/30 bg-paper text-ink text-lg uppercase placeholder:normal-case placeholder:text-ink/50 focus:outline-2 focus:outline-oak focus:border-oak"
         />
+        <button type="submit" class="h-12 px-6 py-0 rounded-md bg-oak text-bone font-display normal-case tracking-normal text-base hover:bg-ink transition-colors">Check</button>
+      </form>
+      <div class="mt-5 min-h-[3rem]" aria-live="polite" data-pc-result></div>
+    </div>
+  </section>
+
+  <!-- Recent heritage work -->
+  <section class="bg-paper py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="/case-studies/counting-house" class="group grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-xl overflow-hidden border border-ink/10 bg-white hover:border-oak transition-colors">
+        <div class="lg:col-span-7">
+          <img
+            src="/images/case-studies/counting-house/heritage-joiners-the-counting-house-pontefract.webp"
+            alt="The timber-framed exterior of The Counting House in Pontefract — weathered oak framing, lime plaster and old brickwork"
+            width="1400"
+            height="630"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="lg:col-span-5 p-8 lg:p-10 flex flex-col justify-center">
+          <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">Local heritage work</p>
+          <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">The Counting House, Pontefract</h2>
+          <p class="text-ink/70 mb-6">Oak staircases, doors and beam repairs on one of Pontefract's oldest buildings. The project won the Heritage Award at Pontefract Civic Society's 2025 Design Awards.</p>
+          <span class="font-display text-oak group-hover:underline underline-offset-4">See the case study →</span>
+        </div>
       </a>
     </div>
   </section>
+
+  <!-- CTA -->
+  <section class="bg-ink text-bone py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display text-3xl mb-4">Not sure if you're in the patch?</h2>
+      <p class="text-bone/80 mb-8">Send a few photos and your postcode for an honest first view.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <WhatsAppCTA />
+        <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .area-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center;
+  }
+  .area-pin-dot {
+    width: 0.9rem; height: 0.9rem; border-radius: 9999px; background: var(--color-brass);
+    border: 2px solid var(--color-paper); box-shadow: 0 0 0 4px rgb(176 138 62 / 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .area-pin-label {
+    position: absolute; bottom: calc(100% - 0.4rem); left: 50%; transform: translate(-50%, 4px);
+    white-space: nowrap; background: var(--color-ink); color: var(--color-bone);
+    font-family: var(--font-display); font-size: 0.85rem; padding: 0.3rem 0.65rem; border-radius: 0.375rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .area-pin.is-hot .area-pin-dot, .area-pin:hover .area-pin-dot {
+    transform: scale(1.35); box-shadow: 0 0 0 7px rgb(176 138 62 / 0.35);
+  }
+  .area-pin.is-hot .area-pin-label, .area-pin:hover .area-pin-label { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .area-pin-dot { animation: area-pulse 2.6s ease-out infinite; }
+    .area-pin:nth-of-type(2n) .area-pin-dot { animation-delay: 1.3s; }
+    @keyframes area-pulse {
+      0% { box-shadow: 0 0 0 0 rgb(176 138 62 / 0.55); }
+      70%, 100% { box-shadow: 0 0 0 10px rgb(176 138 62 / 0); }
+    }
+    .area-pin.is-hot .area-pin-dot, .area-pin:hover .area-pin-dot { animation: none; }
+  }
+
+  .area-list-h {
+    font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--color-oak); margin-bottom: 0.5rem;
+  }
+  .area-list-h.mt-8 { margin-top: 2rem; }
+  .area-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1rem 0.75rem; margin: 0 -0.75rem; border-bottom: 1px solid rgb(28 26 23 / 0.1);
+    border-radius: 0.375rem; transition: background-color 0.2s ease;
+  }
+  .area-row:hover, .area-row.is-hot { background: var(--color-paper); }
+  .area-row:focus-visible { outline: 2px solid var(--color-oak); outline-offset: 2px; }
+  .area-tag {
+    font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--color-oak);
+    border: 1px solid rgb(126 97 64 / 0.4); border-radius: 9999px; padding: 0.1rem 0.55rem; white-space: nowrap;
+  }
+  .area-arrow { color: var(--color-oak); transition: transform 0.2s ease; }
+  .area-row:hover .area-arrow, .area-row.is-hot .area-arrow { transform: translateX(4px); }
+</style>
+
+<script define:vars={{ districts, waLink }}>
+  // Hovering or focusing a town in the list lights its pin, and the reverse.
+  var root = document.querySelector('[data-areas]');
+  if (root) {
+    var setHot = function (key, on) {
+      root.querySelectorAll('[data-area="' + key + '"]').forEach(function (el) { el.classList.toggle('is-hot', on); });
+    };
+    root.querySelectorAll('[data-area]').forEach(function (el) {
+      var key = el.getAttribute('data-area');
+      ['mouseenter', 'focus'].forEach(function (ev) { el.addEventListener(ev, function () { setHot(key, true); }); });
+      ['mouseleave', 'blur'].forEach(function (ev) { el.addEventListener(ev, function () { setHot(key, false); }); });
+    });
+  }
+
+  // Postcode checker. Runs entirely in the browser; nothing is sent anywhere.
+  var box = document.getElementById('postcode-check');
+  if (box) {
+    box.hidden = false;
+    var form = box.querySelector('[data-pc-form]');
+    var input = box.querySelector('#pc-input');
+    var out = box.querySelector('[data-pc-result]');
+    var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var wa = '<a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 px-5 py-2.5 rounded-md bg-oak text-bone font-display hover:bg-ink transition-colors">WhatsApp your photos</a>';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = input.value.toUpperCase().replace(/\s+/g, '');
+      var m = raw.match(/^([A-Z]{1,2})(\d{1,2})[A-Z]?(\d[A-Z]{2})?$/);
+      if (!raw) { out.innerHTML = '<p class="text-rust">Enter a postcode first, for example WF8 1AA.</p>'; input.focus(); return; }
+      if (!m) { out.innerHTML = '<p class="text-rust">That doesn\'t look like a UK postcode. Try the first part, for example WF8.</p>'; input.focus(); return; }
+      var district = m[1] + m[2];
+      var hit = districts[district];
+      if (hit) {
+        out.innerHTML = '<p class="text-ink text-lg"><strong class="font-display">' + esc(district) + '</strong> is in Rob\'s core patch, around <a class="text-oak underline underline-offset-4" href="' + hit.href + '">' + esc(hit.town) + '</a>.</p>' + wa;
+      } else if (m[1] === 'LS') {
+        out.innerHTML = '<p class="text-ink text-lg"><strong class="font-display">' + esc(district) + '</strong> is Leeds. Rob takes <a class="text-oak underline underline-offset-4" href="/areas/leeds">selected timber-led work in Leeds</a>.</p>' + wa;
+      } else if (m[1] === 'WF') {
+        out.innerHTML = '<p class="text-ink text-lg"><strong class="font-display">' + esc(district) + '</strong> isn\'t one of the districts listed here, but it may still be covered. Send a few photos and Rob will tell you straight.</p>' + wa;
+      } else {
+        out.innerHTML = '<p class="text-ink text-lg"><strong class="font-display">' + esc(district) + '</strong> is outside the usual patch, but Rob does travel for the right job. Send a few photos and he\'ll tell you straight.</p>' + wa;
+      }
+    });
+  }
+</script>

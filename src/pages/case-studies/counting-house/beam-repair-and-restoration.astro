@@ -1,10 +1,12 @@
 ---
 import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
-import PhoneLink from '../../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../../components/ui/WhatsAppCTA.astro';
+import CaseStudyHero from '../../../components/case-study/CaseStudyHero.astro';
+import FeatureRows from '../../../components/case-study/FeatureRows.astro';
+import CountingHouseParts from '../../../components/case-study/CountingHouseParts.astro';
+import CaseStudyCTA from '../../../components/case-study/CaseStudyCTA.astro';
 import { siteConfig } from '../../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 
 const breadcrumbs = [
   { name: 'The Counting House', url: `${url}/case-studies/counting-house` },
@@ -74,80 +76,28 @@ const features = [
   articleProps={articleProps}
   ogImage="/images/case-studies/counting-house/the-counting-house-oak-roof-structure.webp"
 >
-  <!-- Hero -->
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-        <div>
-          <p class="text-oak uppercase tracking-wide mb-4">The Counting House — Pontefract</p>
-          <h1 class="font-display text-4xl lg:text-5xl text-ink mb-6">Beam Repair &amp; Restoration Carpentry</h1>
-          <p class="text-xl text-ink/70">
-            Practical restoration carpentry inside centuries-old oak structure: split beams made sound, kitchen studwork formed, and original timber repaired rather than discarded.
-          </p>
-        </div>
-        <img
-          src={`${base}/the-counting-house-oak-roof-structure.webp`}
-          alt="Old oak roof structure with trusses and rafters at The Counting House, Pontefract"
-          width="800"
-          height="1067"
-          fetchpriority="high"
-          class="w-full h-auto rounded-2xl shadow-lg"
-        />
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="The Counting House — Pontefract"
+    title="Beam Repair & Restoration Carpentry"
+    image={{ src: `${base}/the-counting-house-oak-roof-structure.webp`, alt: "Old oak roof structure with trusses and rafters at The Counting House, Pontefract", width: 800, height: 1067 }}
+    layout="split"
+    trail={[{ name: 'Case studies', href: '/case-studies' }, { name: 'The Counting House', href: '/case-studies/counting-house' }]}
+    award
+  >
+    <p>Practical restoration carpentry inside centuries-old oak structure: split beams made sound, kitchen studwork formed, and original timber repaired rather than discarded.</p>
+  </CaseStudyHero>
 
-  <!-- Alternating rows -->
-  <section class="py-16 lg:py-24 bg-bone">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="space-y-16 lg:space-y-24">
-        {features.map((f, i) => (
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-            <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
-              <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">{f.title}</h2>
-              {f.body.map((p) => <p class="text-ink/70 mb-3 leading-relaxed">{p}</p>)}
-            </div>
-            <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-              {f.images.length === 1 ? (
-                f.images[0].portrait ? (
-                  <div class="w-full aspect-[4/5] overflow-hidden rounded-xl shadow-lg">
-                    <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-full object-cover" />
-                  </div>
-                ) : (
-                  <img src={f.images[0].src} alt={f.images[0].alt} width={f.images[0].width} height={f.images[0].height} loading="lazy" class="w-full h-auto rounded-xl shadow-lg" />
-                )
-              ) : (
-                <div class="grid grid-cols-2 gap-4">
-                  {f.images.map((img) => (
-                    <div class="aspect-square overflow-hidden rounded-lg shadow-md">
-                      <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" class="w-full h-full object-cover" />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+  <FeatureRows features={features} background="bg-bone" />
 
-      <div class="flex flex-wrap gap-6 pt-16 mt-16 border-t border-ink/10">
-        <a href="/case-studies/counting-house" class="text-oak font-display">← Back to Counting House</a>
-        <a href="/services/timber-repair" class="text-oak font-display">Timber Repair &amp; Restoration →</a>
-        <a href="/services/first-fix-carpentry" class="text-oak font-display">First Fix Carpentry →</a>
-        <a href="/services/kitchens" class="text-oak font-display">Kitchens →</a>
-      </div>
-    </div>
-  </section>
+  <CountingHouseParts current="/case-studies/counting-house/beam-repair-and-restoration" title="More from this project" />
 
-  <!-- CTA -->
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Need restoration carpentry?</h2>
-      <p class="text-ink/70 mb-8 max-w-2xl mx-auto">For beam repairs, old frames, original doors or first-fix work inside a heritage property, send photos and a short outline of the problem.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Need restoration carpentry?"
+    text="For beam repairs, old frames, original doors or first-fix work inside a heritage property, send photos and a short outline of the problem."
+    related={[
+    { name: 'Timber Repair & Restoration', href: '/services/timber-repair' },
+    { name: 'First Fix Carpentry', href: '/services/first-fix-carpentry' },
+    { name: 'Kitchens', href: '/services/kitchens' },
+    ]}
+  />
 </CaseStudyLayout>

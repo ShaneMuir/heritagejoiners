@@ -1,0 +1,47 @@
+---
+/**
+ * Heritage Award band for The Counting House. Award wording is fixed — the PROJECT
+ * won it, not Rob. Do not change the sentence.
+ */
+interface Props {
+  id?: string;
+  headingLevel?: 'h2' | 'h3';
+  showLink?: boolean;
+}
+const { id, headingLevel = 'h2', showLink = false } = Astro.props;
+const H = headingLevel;
+---
+
+<section id={id} class="py-16 lg:py-24 bg-ink text-bone scroll-mt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <div class="lg:col-span-5">
+      <p class="text-brass uppercase tracking-[0.2em] text-xs mb-4">Recognition</p>
+      <H class="aw-h font-display text-bone mb-4">Heritage Award – The Counting House</H>
+      <p class="text-bone/80 leading-relaxed mb-4">
+        The restoration of The Counting House received the Heritage Award at Pontefract Civic Society's 2025 Design Awards. Heritage Joiners contributed the oak joinery and restoration carpentry to the scheme.
+      </p>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {showLink && <a href="/case-studies/counting-house" class="text-brass hover:text-bone transition-colors font-display">See the project &rarr;</a>}
+        <a href="https://www.pontefractcivicsociety.org.uk/design-awards-2026/" target="_blank" rel="noopener" class="text-bone/80 underline underline-offset-4 hover:text-brass">
+          Pontefract Civic Society Design Awards 2025 &rarr;
+        </a>
+      </div>
+    </div>
+    <figure class="lg:col-span-7">
+      <img
+        src="/images/case-studies/counting-house/heritage-award-counting-house.webp"
+        alt="Heritage Joiners receiving the Heritage Award for The Counting House at the Pontefract Civic Society 2025 Design Awards"
+        width="1479"
+        height="602"
+        loading="lazy"
+        class="w-full h-auto rounded-xl shadow-2xl"
+      />
+      <figcaption class="text-bone/60 text-sm mt-3">The Counting House and the Pontefract Civic Society 2025 Design Awards presentation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .aw-h { font-size: 1.5rem; line-height: 2rem; }
+  @media (min-width: 1024px) { .aw-h { font-size: 1.875rem; line-height: 2.25rem; } }
+</style>

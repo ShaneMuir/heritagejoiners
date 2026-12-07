@@ -15,7 +15,7 @@ faqs:
 ---
 
 <figure>
-  <img src="/images/blog/commercial-door-closers/new-commercial-door-closer-fitted-wakefield.webp" alt="New overhead door closer fitted to an office door and set up to latch properly" width="1920" height="1080" />
+  <img src="/images/blog/commercial-door-closers/new-commercial-door-closer-fitted-wakefield.webp" alt="New overhead door closer fitted to an office door and set up to latch properly" width="1920" height="1080" fetchpriority="high" />
   <figcaption>One of the three replacement closers, fitted and set up.</figcaption>
 </figure>
 

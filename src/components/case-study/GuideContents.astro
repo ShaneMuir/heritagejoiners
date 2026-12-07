@@ -1,0 +1,38 @@
+---
+/**
+ * "On this page" jump list for long guides. Plain anchor links to the
+ * section h2 ids — works without JS.
+ */
+interface Props {
+  items: Array<{ id: string; text: string }>;
+  background?: string;
+}
+const { items, background = 'bg-paper' } = Astro.props;
+---
+
+<nav aria-labelledby="guide-contents-h" class:list={['py-10 lg:py-12 border-b border-ink/10', background]}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+      <div class="lg:col-span-3">
+        <p id="guide-contents-h" class="text-oak uppercase tracking-[0.2em] text-xs mb-2">On this page</p>
+        <p class="text-sm text-ink/70">{items.length} sections. Jump to the one you need.</p>
+      </div>
+      <ol class="lg:col-span-9 gc-list">
+        {items.map((it, i) => (
+          <li>
+            <a href={`#${it.id}`} class="group flex items-baseline gap-3 py-2 border-b border-ink/10 text-ink/80 hover:text-oak transition-colors">
+              <span class="font-display text-oak text-sm w-6 shrink-0" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="group-hover:underline underline-offset-4">{it.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .gc-list { columns: 1; column-gap: 2.5rem; }
+  @media (min-width: 768px) { .gc-list { columns: 2; } }
+  .gc-list li { break-inside: avoid; }
+</style>

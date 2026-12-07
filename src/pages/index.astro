@@ -7,16 +7,62 @@ import PhoneLink from '../components/ui/PhoneLink.astro';
 import EmailLink from '../components/ui/EmailLink.astro';
 import WhatsAppCTA from '../components/ui/WhatsAppCTA.astro';
 import RepairVsReplacement from '../components/sections/RepairVsReplacement.astro';
+import ReviewsStrip from '../components/sections/ReviewsStrip.astro';
 import FAQPageSchema from '../components/schema/FAQPage.astro';
 import { siteConfig } from '../config/site';
+import { reviewCount, averageRating } from '../data/reviews';
 
-const { phone } = siteConfig;
+const { phone, whatsapp } = siteConfig;
+const waLink = `${whatsapp.link}?text=${encodeURIComponent("Hi Heritage Joiners, I'd like to discuss a joinery job")}`;
 
 const icons = {
   craftsmanship: '35-years-hands-on-woodgrain-icon.png',
   repair: 'repair-first-period-building-icon.png',
   location: 'pontefract-based-yorkshire-icon.png',
 };
+
+// Hero slideshow. The dot buttons take their accessible names from these
+// same alt texts, so a label can never describe a different photo.
+const heroSlides = [
+  {
+    src: '/images/homepage/the-counting-house-oak-staircase-landing.webp',
+    srcset: '/images/homepage/the-counting-house-oak-staircase-landing-800.webp 800w, /images/homepage/the-counting-house-oak-staircase-landing-1200.webp 1200w, /images/homepage/the-counting-house-oak-staircase-landing.webp 1920w',
+    alt: 'Solid oak staircase landing and framing at The Counting House, Pontefract',
+    caption: 'Oak staircase',
+    place: 'The Counting House, Pontefract',
+    href: '/case-studies/counting-house/oak-staircases',
+  },
+  {
+    src: '/images/blog/kitchen-fitting-wakefield/light-grey-fitted-kitchen-wakefield.webp',
+    alt: 'Light grey fitted kitchen with white marble effect worktops, fitted in a Wakefield rental property',
+    caption: 'Fitted kitchen',
+    place: 'Wakefield',
+    href: '/blog/kitchen-fitting-wakefield-rental-property',
+  },
+  {
+    src: '/images/homepage/the-counting-house-solid-oak-door-being-made.webp',
+    srcset: '/images/homepage/the-counting-house-solid-oak-door-being-made-800.webp 800w, /images/homepage/the-counting-house-solid-oak-door-being-made-1200.webp 1200w, /images/homepage/the-counting-house-solid-oak-door-being-made.webp 1920w',
+    alt: 'Solid oak ledged and braced door being made on the bench at The Counting House, Pontefract',
+    caption: 'Solid oak door, made on the bench',
+    place: 'The Counting House, Pontefract',
+    href: '/case-studies/counting-house/oak-front-door',
+  },
+  {
+    src: '/images/case-studies/dunster-windows/refurbished-timber-sash-windows-micklegate-pontefract.webp',
+    alt: 'Refurbished timber sash windows and entrance door on a historic building on Micklegate, Pontefract',
+    caption: 'Sash window refurbishment',
+    place: 'Micklegate, Pontefract',
+    href: '/case-studies/dunster-windows',
+  },
+  {
+    src: '/images/homepage/heritage-joiners-bespoke-craftsmanship.webp',
+    srcset: '/images/homepage/heritage-joiners-bespoke-craftsmanship-800.webp 800w, /images/homepage/heritage-joiners-bespoke-craftsmanship-1200.webp 1200w, /images/homepage/heritage-joiners-bespoke-craftsmanship.webp 1920w',
+    alt: 'Rob finishing the solid oak door by hand at The Counting House, Pontefract',
+    caption: 'Finishing by hand',
+    place: 'The Counting House, Pontefract',
+    href: '/case-studies/counting-house',
+  },
+];
 
 const homepageFaqItems = [
   {
@@ -54,385 +100,291 @@ const homepageFaqItems = [
 >
   <FAQPageSchema faqs={homepageFaqItems} />
 
-  <!-- Hero Carousel -->
-  <section class="hero-carousel relative overflow-hidden bg-bone min-h-[560px] lg:min-h-[720px]" aria-label="Heritage Joiners showcase">
+  <!-- Hero slider -->
+  <section class="hero-carousel relative isolate overflow-hidden bg-ink text-bone" aria-roledescription="carousel" aria-label="Recent work by Heritage Joiners">
     <!-- Slides -->
-    <div class="absolute inset-0">
-      <div class="hero-slide is-active" data-slide="0">
-        <img
-          src="/images/homepage/the-counting-house-oak-staircase-landing.webp"
-          srcset="/images/homepage/the-counting-house-oak-staircase-landing-800.webp 800w, /images/homepage/the-counting-house-oak-staircase-landing-1200.webp 1200w, /images/homepage/the-counting-house-oak-staircase-landing.webp 1920w"
-          sizes="100vw"
-          alt="Solid oak staircase landing and framing at The Counting House, Pontefract"
-          fetchpriority="high"
-          loading="eager"
-          width="1920"
-          height="1080"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="hero-slide" data-slide="1">
-        <img
-          data-src="/images/blog/kitchen-fitting-wakefield/light-grey-fitted-kitchen-wakefield.webp"
-          alt="Light grey fitted kitchen with white marble effect worktops, fitted in a Wakefield rental property"
-          width="1920"
-          height="1080"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="hero-slide" data-slide="2">
-        <img
-          data-src="/images/homepage/the-counting-house-solid-oak-door-being-made.webp"
-          data-srcset="/images/homepage/the-counting-house-solid-oak-door-being-made-800.webp 800w, /images/homepage/the-counting-house-solid-oak-door-being-made-1200.webp 1200w, /images/homepage/the-counting-house-solid-oak-door-being-made.webp 1920w"
-          sizes="100vw"
-          alt="Solid oak ledged and braced door being made on the bench at The Counting House, Pontefract"
-          width="1920"
-          height="1080"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="hero-slide" data-slide="3">
-        <img
-          data-src="/images/case-studies/dunster-windows/refurbished-timber-sash-windows-micklegate-pontefract.webp"
-          alt="Refurbished timber sash windows and entrance door on a historic building on Micklegate, Pontefract"
-          width="1920"
-          height="1080"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="hero-slide" data-slide="4">
-        <img
-          data-src="/images/homepage/heritage-joiners-bespoke-craftsmanship.webp"
-          data-srcset="/images/homepage/heritage-joiners-bespoke-craftsmanship-800.webp 800w, /images/homepage/heritage-joiners-bespoke-craftsmanship-1200.webp 1200w, /images/homepage/heritage-joiners-bespoke-craftsmanship.webp 1920w"
-          sizes="100vw"
-          alt="Rob finishing the solid oak door by hand at The Counting House, Pontefract"
-          width="1920"
-          height="1080"
-          class="w-full h-full object-cover"
-        />
-      </div>
+    <div class="absolute inset-0 -z-10" data-track>
+      {heroSlides.map((slide, i) => (
+        <div class={i === 0 ? 'hero-slide is-active' : 'hero-slide'} data-slide={i} aria-roledescription="slide" aria-label={`${i + 1} of ${heroSlides.length}`}>
+          {i === 0 ? (
+            <img src={slide.src} srcset={slide.srcset} sizes={slide.srcset ? '100vw' : undefined} alt={slide.alt} fetchpriority="high" loading="eager" width="1920" height="1080" class="w-full h-full object-cover" />
+          ) : (
+            <img data-src={slide.src} data-srcset={slide.srcset} sizes={slide.srcset ? '100vw' : undefined} alt={slide.alt} width="1920" height="1080" class="w-full h-full object-cover" />
+          )}
+        </div>
+      ))}
     </div>
 
-    <!-- Gradient overlay for text legibility -->
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/90 via-bone/70 to-transparent pointer-events-none"></div>
+    <!-- Legibility: dark wash from the left and up from the bottom, photo stays visible on the right -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/5 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-2/5 -z-10 bg-gradient-to-t from-ink/80 to-transparent pointer-events-none"></div>
 
-    <!-- Persistent content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-      <div class="max-w-3xl">
-        <h1 class="font-display text-4xl lg:text-6xl text-ink mb-6">
-          Joiner Near Me in Pontefract, Wakefield &amp; Across West Yorkshire
-        </h1>
-        <p class="text-lg lg:text-xl text-ink mb-6 max-w-2xl">
-          If you are searching for a joiner or carpenter in West Yorkshire, Heritage Joiners provides proper joinery services and carpentry services by Rob, a fully qualified apprentice trained bench hand joiner, time served. Doors, kitchens, stairs, roofs, floors, fitted work and repairs all sit here, with heritage timber work kept as a specialist strength.
-        </p>
-        <p class="text-sm lg:text-base text-oak mb-8 font-display uppercase tracking-wide">
-          <span class="whitespace-nowrap">Over 35 years' experience</span> <span class="text-oak/50">|</span>
-          <span class="whitespace-nowrap">Workshop-trained and site-proven</span> <span class="text-oak/50">|</span>
-          <span class="whitespace-nowrap">No shortcut workmanship</span>
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <WhatsAppCTA size="lg" />
-          <PhoneLink
-            phone={phone.tel}
-            display={phone.display}
-            variant="secondary"
-            size="lg"
-          />
+    <!-- Content -->
+    <div class="hero-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center pt-16 pb-40 lg:pt-24 lg:pb-44">
+      <p class="hero-rise text-brass uppercase tracking-[0.2em] text-xs sm:text-sm mb-5">Joiner and carpenter · Pontefract</p>
+      <h1 class="hero-rise font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] max-w-3xl mb-6" style="--d: 80ms">
+        Joiner Near Me in Pontefract, Wakefield &amp; Across West Yorkshire
+      </h1>
+      <p class="hero-rise text-lg lg:text-xl text-bone/85 max-w-xl mb-8" style="--d: 160ms">
+        Joinery and carpentry from Rob, a time-served bench hand joiner with over 35 years at the trade. Doors, stairs, kitchens, roofs, floors and fitted work, with old timber a specialist strength.
+      </p>
+      <div class="hero-rise grid sm:flex sm:flex-wrap gap-3 mb-10" style="--d: 240ms">
+        <a href={waLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 h-13 px-7 py-3.5 rounded-md bg-oak text-bone font-display text-base hover:bg-brass hover:text-ink transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></svg>
+          WhatsApp your photos
+        </a>
+        <a href={`tel:${phone.tel}`} class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-bone/40 text-bone font-display text-base hover:bg-bone hover:text-ink transition-colors">
+          Call {phone.display}
+        </a>
+      </div>
+      <ul class="hero-rise flex flex-wrap gap-x-8 gap-y-3 text-sm text-bone/80" style="--d: 320ms">
+        <li>
+          <a href="/reviews" class="inline-flex items-center gap-2 hover:text-bone">
+            <span class="text-brass tracking-[0.15em]" aria-hidden="true">★★★★★</span>
+            {averageRating} from {reviewCount} Google reviews
+          </a>
+        </li>
+        <li>
+          <a href="/case-studies/counting-house" class="hover:text-bone">Heritage Award at Pontefract Civic Society's 2025 Design Awards</a>
+        </li>
+        <li>35+ years at the trade</li>
+      </ul>
+    </div>
+
+    <!-- Slider controls -->
+    <div class="absolute inset-x-0 bottom-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6 lg:pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <a href={heroSlides[0].href} class="hero-caption group inline-flex flex-col max-w-sm" data-caption>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-brass mb-1">Recent work</span>
+          <span class="font-display text-lg leading-tight group-hover:underline underline-offset-4" data-caption-title>{heroSlides[0].caption} →</span>
+          <span class="text-sm text-bone/70" data-caption-place>{heroSlides[0].place}</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-1.5" role="group" aria-label="Choose slide">
+            {heroSlides.map((slide, i) => (
+              <button type="button" class={i === 0 ? 'hero-seg is-active' : 'hero-seg'} data-target={i} aria-label={`Slide ${i + 1}: ${slide.alt}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="hero-seg-fill"></span>
+              </button>
+            ))}
+          </div>
+          <button type="button" class="hero-btn" data-prev aria-label="Previous slide">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M12.8 15.2a.75.75 0 0 1-1.06 0l-4.67-4.67a.75.75 0 0 1 0-1.06l4.67-4.67a.75.75 0 1 1 1.06 1.06L8.66 10l4.14 4.14a.75.75 0 0 1 0 1.06Z"/></svg>
+          </button>
+          <button type="button" class="hero-btn" data-next aria-label="Next slide">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.2 4.8a.75.75 0 0 1 1.06 0l4.67 4.67a.75.75 0 0 1 0 1.06L8.26 15.2a.75.75 0 1 1-1.06-1.06L11.34 10 7.2 5.86a.75.75 0 0 1 0-1.06Z"/></svg>
+          </button>
+          <button type="button" class="hero-btn" data-carousel-toggle aria-label="Pause slideshow">
+            <svg data-pause-icon aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5"><path d="M7 5h3v14H7zm7 0h3v14h-3z" fill="currentColor"></path></svg>
+            <svg data-play-icon aria-hidden="true" viewBox="0 0 24 24" class="hidden w-3.5 h-3.5"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+          </button>
         </div>
       </div>
-    </div>
-
-    <!-- Pagination dots -->
-    <div class="absolute bottom-6 right-6 lg:bottom-10 lg:right-12 z-20 flex gap-3">
-      <button type="button" class="hero-dot is-active" data-target="0" aria-label="Slide 1: Oak staircase landing" aria-pressed="true"></button>
-      <button type="button" class="hero-dot" data-target="1" aria-label="Slide 2: Bespoke oak kitchen" aria-pressed="false"></button>
-      <button type="button" class="hero-dot" data-target="2" aria-label="Slide 3: Oak door being made" aria-pressed="false"></button>
-      <button type="button" class="hero-dot" data-target="3" aria-label="Slide 4: Heritage oak door" aria-pressed="false"></button>
-      <button type="button" class="hero-dot" data-target="4" aria-label="Slide 5: Rob finishing the oak door" aria-pressed="false"></button>
-      <button type="button" class="hero-toggle" data-carousel-toggle aria-label="Pause slideshow">
-        <svg data-pause-icon aria-hidden="true" viewBox="0 0 24 24" class="w-3 h-3">
-          <path d="M7 5h3v14H7zm7 0h3v14h-3z" fill="currentColor"></path>
-        </svg>
-        <svg data-play-icon aria-hidden="true" viewBox="0 0 24 24" class="hidden w-3 h-3">
-          <path d="M8 5v14l11-7z" fill="currentColor"></path>
-        </svg>
-      </button>
     </div>
   </section>
 
   <style>
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 1.2s ease-in-out;
-    }
-    .hero-slide.is-active {
-      opacity: 1;
-    }
-    .hero-dot,
-    .hero-toggle {
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: rgba(28, 25, 23, 0.3);
-      border: 1px solid rgba(28, 25, 23, 0.5);
-      cursor: pointer;
-      transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
-      padding: 0;
-    }
-    .hero-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #1c1917;
-    }
-    .hero-dot:hover,
-    .hero-toggle:hover {
-      background: rgba(28, 25, 23, 0.6);
-    }
-    .hero-dot.is-active {
-      background: #b46e38;
-      border-color: #b46e38;
-      transform: scale(1.25);
-    }
-    .hero-dot:focus-visible,
-    .hero-toggle:focus-visible {
-      outline: 2px solid #b46e38;
-      outline-offset: 3px;
-    }
-    /* Ken Burns: a slow zoom on whichever slide is showing. Homepage only.
-       Scale is kept small (6%) because the images are already object-cover
-       cropped, and on some of them the subject sits off-centre. The transform
-       transition lets an outgoing slide ease back to 1.0 across the same 1.2s
-       as its fade, instead of snapping as the animation is removed. */
-    /* Ken Burns: six variants — zoom in or out, drifting left, right or not
-       at all, over 5s to 10s. The carousel script picks one at random each
-       time a slide becomes active, so the loop never repeats itself exactly.
-       Scale never drops below 1.04 and drift never exceeds 0.8%, which keeps
-       the panned image covering the frame — the slides are already
-       object-cover cropped and some subjects sit off-centre. */
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-slide img {
-        transition: transform 1.2s ease-in-out;
-        will-change: transform;
-      }
-      .hero-slide.is-active img { animation-fill-mode: forwards; animation-timing-function: linear; }
+    .hero-inner { min-height: clamp(620px, calc(100svh - 120px), 860px); }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; }
+    .hero-slide.is-active { opacity: 1; }
 
-      .hero-slide.is-active img.kb-1 { animation-name: kb-in-left;   animation-duration: 7s;  }
+    /* Segmented progress: the active segment fills over the slide's duration. */
+    .hero-seg {
+      position: relative; width: 2.25rem; height: 24px; padding: 0; background: none; border: 0; cursor: pointer;
+    }
+    .hero-seg::before, .hero-seg-fill {
+      content: ''; position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px;
+    }
+    .hero-seg::before { right: 0; background: rgb(244 239 230 / 0.3); }
+    .hero-seg-fill { width: 0; background: var(--color-brass); }
+    .hero-seg.is-done .hero-seg-fill { width: 100%; }
+    .hero-seg.is-active .hero-seg-fill { animation: hero-fill var(--hero-interval, 6s) linear forwards; }
+    .hero-carousel[data-paused='true'] .hero-seg.is-active .hero-seg-fill { animation: none; width: 100%; }
+    .hero-carousel[data-hold] .hero-seg.is-active .hero-seg-fill { animation-play-state: paused; }
+    @keyframes hero-fill { from { width: 0; } to { width: 100%; } }
+    .hero-seg:focus-visible, .hero-btn:focus-visible, .hero-caption:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+
+    .hero-btn {
+      width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgb(244 239 230 / 0.35); color: var(--color-bone); background: rgb(28 26 23 / 0.25);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .hero-btn:hover { background: var(--color-bone); color: var(--color-ink); }
+    .hero-caption { transition: opacity 0.4s ease; }
+    .hero-caption.is-swapping { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Content rises in once on load. */
+      .hero-rise { animation: hero-rise 0.8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+      @keyframes hero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+      /* Ken Burns: slow zoom/drift on the active slide, a different variant each time. */
+      .hero-slide img { transition: transform 1.2s ease-in-out; will-change: transform; }
+      .hero-slide.is-active img { animation-fill-mode: forwards; animation-timing-function: linear; }
+      .hero-slide.is-active img.kb-1 { animation-name: kb-in-left;   animation-duration: 7s; }
       .hero-slide.is-active img.kb-2 { animation-name: kb-in-right;  animation-duration: 9s; }
       .hero-slide.is-active img.kb-3 { animation-name: kb-out-left;  animation-duration: 8s; }
       .hero-slide.is-active img.kb-4 { animation-name: kb-out-right; animation-duration: 10s; }
-      .hero-slide.is-active img.kb-5 { animation-name: kb-in-still;  animation-duration: 5s;  }
-      .hero-slide.is-active img.kb-6 { animation-name: kb-out-still; animation-duration: 6s; }
-
-      @keyframes kb-in-left {
-        from { transform: scale(1.04) translateX(0.8%); }
-        to   { transform: scale(1.10) translateX(-0.8%); }
-      }
-      @keyframes kb-in-right {
-        from { transform: scale(1.04) translateX(-0.8%); }
-        to   { transform: scale(1.10) translateX(0.8%); }
-      }
-      @keyframes kb-out-left {
-        from { transform: scale(1.10) translateX(0.8%); }
-        to   { transform: scale(1.04) translateX(-0.8%); }
-      }
-      @keyframes kb-out-right {
-        from { transform: scale(1.10) translateX(-0.8%); }
-        to   { transform: scale(1.04) translateX(0.8%); }
-      }
-      @keyframes kb-in-still {
-        from { transform: scale(1.04); }
-        to   { transform: scale(1.10); }
-      }
-      @keyframes kb-out-still {
-        from { transform: scale(1.10); }
-        to   { transform: scale(1.04); }
-      }
+      @keyframes kb-in-left   { from { transform: scale(1.04) translateX(0.8%); }  to { transform: scale(1.10) translateX(-0.8%); } }
+      @keyframes kb-in-right  { from { transform: scale(1.04) translateX(-0.8%); } to { transform: scale(1.10) translateX(0.8%); } }
+      @keyframes kb-out-left  { from { transform: scale(1.10) translateX(0.8%); }  to { transform: scale(1.04) translateX(-0.8%); } }
+      @keyframes kb-out-right { from { transform: scale(1.10) translateX(-0.8%); } to { transform: scale(1.04) translateX(0.8%); } }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-slide {
-        transition: none;
-      }
+      .hero-slide, .hero-caption { transition: none; }
+      .hero-seg.is-active .hero-seg-fill { animation: none; width: 100%; }
     }
   </style>
 
-  <script>
-    function initHeroCarousel() {
-      const section = document.querySelector('.hero-carousel');
+  <script define:vars={{ slideMeta: heroSlides.map((s) => ({ caption: s.caption, place: s.place, href: s.href })) }}>
+    (function () {
+      var section = document.querySelector('.hero-carousel');
       if (!section) return;
+      var slides = section.querySelectorAll('.hero-slide');
+      var segs = section.querySelectorAll('.hero-seg');
+      var toggle = section.querySelector('[data-carousel-toggle]');
+      var caption = section.querySelector('[data-caption]');
+      var capTitle = section.querySelector('[data-caption-title]');
+      var capPlace = section.querySelector('[data-caption-place]');
+      var INTERVAL = 6500;
+      section.style.setProperty('--hero-interval', INTERVAL + 'ms');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var current = 0, timer = null, userPaused = reduced, lastKb = 0;
 
-      const slides = section.querySelectorAll('.hero-slide');
-      // Deferred slide images: fetch after first paint so they don't block LCP
-      window.addEventListener('load', () => {
-        section.querySelectorAll('img[data-src]').forEach((img) => {
-          if (img.dataset.srcset) {
-            img.srcset = img.dataset.srcset;
-            img.removeAttribute('data-srcset');
-          }
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
+      // Load the other slides after first paint so they never compete with the LCP image.
+      window.addEventListener('load', function () {
+        section.querySelectorAll('img[data-src]').forEach(function (img) {
+          if (img.dataset.srcset) { img.srcset = img.dataset.srcset; img.removeAttribute('data-srcset'); }
+          img.src = img.dataset.src; img.removeAttribute('data-src');
         });
       });
-      const dots = section.querySelectorAll('.hero-dot');
-      const toggle = section.querySelector('[data-carousel-toggle]');
-      const pauseIcon = section.querySelector('[data-pause-icon]');
-      const playIcon = section.querySelector('[data-play-icon]');
-      if (slides.length === 0) return;
 
-      let current = 0;
-      let timer = null;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let userPaused = reducedMotion;
-      const INTERVAL_MS = 6000;
-
-      // Give the slide's image a random Ken Burns variant, never the same one
-      // twice running. Removing the class first restarts the animation.
-      const KB_COUNT = 6;
-      let lastKb = 0;
       function kenBurns(slide) {
-        if (reducedMotion) return;
-        const img = slide.querySelector('img');
-        if (!img) return;
-        let n = lastKb;
-        while (n === lastKb) n = 1 + Math.floor(Math.random() * KB_COUNT);
-        lastKb = n;
-        for (let i = 1; i <= KB_COUNT; i++) img.classList.remove('kb-' + i);
-        void img.offsetWidth;
-        img.classList.add('kb-' + n);
+        if (reduced) return;
+        var img = slide.querySelector('img'); if (!img) return;
+        var n = lastKb; while (n === lastKb) n = 1 + Math.floor(Math.random() * 4); lastKb = n;
+        for (var i = 1; i <= 4; i++) img.classList.remove('kb-' + i);
+        void img.offsetWidth; img.classList.add('kb-' + n);
       }
 
       function show(index) {
+        index = (index + slides.length) % slides.length;
         slides[current].classList.remove('is-active');
-        if (dots[current]) {
-          dots[current].classList.remove('is-active');
-          dots[current].setAttribute('aria-pressed', 'false');
-        }
-
         current = index;
-
         kenBurns(slides[current]);
         slides[current].classList.add('is-active');
-        if (dots[current]) {
-          dots[current].classList.add('is-active');
-          dots[current].setAttribute('aria-pressed', 'true');
-        }
-      }
-
-      function next() {
-        show((current + 1) % slides.length);
-      }
-
-      kenBurns(slides[current]);
-
-      function start() {
-        if (userPaused) return;
-        stop();
-        timer = window.setInterval(next, INTERVAL_MS);
-      }
-
-      function stop() {
-        if (timer !== null) {
-          window.clearInterval(timer);
-          timer = null;
-        }
-      }
-
-      function updateToggle() {
-        toggle?.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
-        pauseIcon?.classList.toggle('hidden', userPaused);
-        playIcon?.classList.toggle('hidden', !userPaused);
-      }
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-          if (i !== current) show(i);
-          start();
+        segs.forEach(function (seg, i) {
+          seg.classList.toggle('is-done', i < current);
+          seg.classList.remove('is-active');
+          seg.setAttribute('aria-pressed', i === current ? 'true' : 'false');
         });
+        void segs[current].offsetWidth; // restart the fill animation
+        segs[current].classList.add('is-active');
+        var m = slideMeta[current];
+        caption.classList.add('is-swapping');
+        window.setTimeout(function () {
+          caption.href = m.href; capTitle.textContent = m.caption + ' →'; capPlace.textContent = m.place;
+          caption.classList.remove('is-swapping');
+        }, reduced ? 0 : 250);
+      }
+
+      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+      function restartFill() { var seg = segs[current]; seg.classList.remove('is-active'); void seg.offsetWidth; seg.classList.add('is-active'); }
+      function start() { stop(); section.removeAttribute('data-hold'); if (!userPaused) { restartFill(); timer = window.setInterval(function () { show(current + 1); }, INTERVAL); } }
+      function hold() { stop(); section.setAttribute('data-hold', ''); }
+      function setPaused(p) {
+        userPaused = p;
+        section.setAttribute('data-paused', p ? 'true' : 'false');
+        toggle.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+        toggle.querySelector('[data-pause-icon]').classList.toggle('hidden', p);
+        toggle.querySelector('[data-play-icon]').classList.toggle('hidden', !p);
+        p ? stop() : start();
+      }
+
+      segs.forEach(function (seg, i) { seg.addEventListener('click', function () { show(i); start(); }); });
+      section.querySelector('[data-prev]').addEventListener('click', function () { show(current - 1); start(); });
+      section.querySelector('[data-next]').addEventListener('click', function () { show(current + 1); start(); });
+      toggle.addEventListener('click', function () { setPaused(!userPaused); });
+
+      // Swipe on touch screens.
+      var x0 = null;
+      section.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; }, { passive: true });
+      section.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); start(); }
+      }, { passive: true });
+
+      // Arrow keys while focus is inside the slider controls.
+      section.addEventListener('keydown', function (e) {
+        if (!(e.target instanceof Element) || !e.target.closest('.hero-seg, .hero-btn')) return;
+        if (e.key === 'ArrowRight') { show(current + 1); start(); }
+        if (e.key === 'ArrowLeft') { show(current - 1); start(); }
       });
 
-      toggle?.addEventListener('click', () => {
-        userPaused = !userPaused;
-        updateToggle();
-        if (userPaused) stop();
-        else start();
-      });
-
-      section.addEventListener('mouseenter', stop);
+      // Pause while the pointer or keyboard focus is on the slider; never fight the visitor.
+      section.addEventListener('mouseenter', hold);
       section.addEventListener('mouseleave', start);
-      section.addEventListener('focusin', stop);
-      section.addEventListener('focusout', (event) => {
-        if (!(event.relatedTarget instanceof Node) || !section.contains(event.relatedTarget)) {
-          start();
-        }
-      });
+      section.addEventListener('focusin', hold);
+      section.addEventListener('focusout', function (e) { if (!section.contains(e.relatedTarget)) start(); });
+      document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
 
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stop();
-        else start();
-      });
-
-      updateToggle();
-      start();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHeroCarousel);
-    } else {
-      initHeroCarousel();
-    }
+      kenBurns(slides[0]);
+      setPaused(userPaused);
+    })();
   </script>
 
   <!-- Trust strip -->
-  <section class="py-14 lg:py-20 bg-ink">
+  <section class="py-10 lg:py-12 bg-bone border-b border-ink/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-        <div class="text-bone flex flex-col items-center md:items-start gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-ink/10">
+        <div class="text-ink flex items-center gap-4 md:px-8 first:md:pl-0">
           <img
             src={`/images/icons/${icons.craftsmanship}`}
             alt=""
             width="56"
             height="56"
-            class="w-14 h-14"
+            class="w-12 h-12 shrink-0"
             loading="lazy"
           />
           <div>
-            <p class="font-display text-2xl lg:text-3xl mb-2">35+ years hands-on</p>
-            <p class="text-bone/60 text-sm">joinery & site carpentry</p>
+            <p class="font-display text-xl lg:text-2xl mb-0.5">35+ years hands-on</p>
+            <p class="text-ink/70 text-sm">joinery & site carpentry</p>
           </div>
         </div>
-        <div class="text-bone flex flex-col items-center md:items-start gap-4">
+        <div class="text-ink flex items-center gap-4 md:px-8 first:md:pl-0">
           <img
             src={`/images/icons/${icons.repair}`}
             alt=""
             width="56"
             height="56"
-            class="w-14 h-14"
+            class="w-12 h-12 shrink-0"
             loading="lazy"
           />
           <div>
-            <p class="font-display text-2xl lg:text-3xl mb-2">General joinery</p>
-            <p class="text-bone/60 text-sm">with heritage repair as a specialist strength</p>
+            <p class="font-display text-xl lg:text-2xl mb-0.5">General joinery</p>
+            <p class="text-ink/70 text-sm">with heritage repair as a specialist strength</p>
           </div>
         </div>
-        <div class="text-bone flex flex-col items-center md:items-start gap-4">
+        <div class="text-ink flex items-center gap-4 md:px-8 first:md:pl-0">
           <img
             src={`/images/icons/${icons.location}`}
             alt=""
             width="56"
             height="56"
-            class="w-14 h-14"
+            class="w-12 h-12 shrink-0"
             loading="lazy"
           />
           <div>
-            <p class="font-display text-2xl lg:text-3xl mb-2">Pontefract-based</p>
-            <p class="text-bone/60 text-sm">serving Yorkshire</p>
+            <p class="font-display text-xl lg:text-2xl mb-0.5">Pontefract-based</p>
+            <p class="text-ink/70 text-sm">serving Yorkshire</p>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Reviews -->
+  <ReviewsStrip background="bg-paper" />
 
   <!-- Services snapshot -->
   <section class="py-14 lg:py-28 bg-white">
@@ -551,7 +503,7 @@ const homepageFaqItems = [
     aria-labelledby="parallax-original-timber"
   >
     <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed lazy-bg"
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat md:motion-safe:bg-fixed lazy-bg"
       data-bg="/images/parallax/weathered-oak-beam-grain-texture.webp"
       role="presentation"
     ></div>
@@ -603,7 +555,7 @@ const homepageFaqItems = [
       </div>
 
       <div class="text-center">
-        <a href="/case-studies/counting-house" class="inline-block px-8 py-3 bg-patina text-ink font-display rounded-md hover:bg-patina/90 transition-colors">
+        <a href="/case-studies/counting-house" class="inline-block px-8 py-3 bg-patina text-bone font-display rounded-md hover:bg-patina/90 transition-colors">
           View Full Case Study
         </a>
         <p class="text-bone/70 mt-6">
@@ -668,7 +620,7 @@ const homepageFaqItems = [
     aria-labelledby="parallax-yorkshire-coverage"
   >
     <div
-      class="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed lazy-bg"
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat md:motion-safe:bg-fixed lazy-bg"
       data-bg="/images/services/windows/yorkshire-stone-building-timber-sash-windows.webp"
       role="presentation"
     ></div>

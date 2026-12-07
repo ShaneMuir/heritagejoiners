@@ -3,23 +3,65 @@
  * 404 page
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
+import PhoneLink from '../components/ui/PhoneLink.astro';
+import { siteConfig } from '../config/site';
 
 const { pathname } = Astro.url;
+const { phone } = siteConfig;
+
+const popular = [
+  { name: 'All services', href: '/services' },
+  { name: 'Case studies', href: '/case-studies' },
+  { name: 'Gallery', href: '/gallery' },
+  { name: 'Guides', href: '/guides' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Areas we cover', href: '/areas' },
+  { name: 'Contact', href: '/contact' },
+  { name: 'Site map', href: '/sitemap' },
+];
 ---
 
 <BaseLayout title="Page Not Found" noindex>
-  <section class="py-20 lg:py-32 bg-paper">
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="font-display text-6xl lg:text-8xl text-ink mb-4 mx-auto" aria-hidden="true">404</p>
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Page not found</h1>
-      <p class="text-xl text-ink/70 mb-8 mx-auto">
-        The page "{pathname}" wasn't found.
+  <section class="relative overflow-hidden bg-ink text-bone py-20 lg:py-32">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full border border-brass/15 pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -right-8 -top-8 w-64 h-64 rounded-full border border-brass/10 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="nf-num font-display text-brass leading-none mb-6" aria-hidden="true">404</div>
+      <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Page not found</h1>
+      <p class="nf-lead text-bone/85 mb-4 mx-auto">
+        The page "<span id="missing-path" class="break-all">{pathname}</span>" wasn't found.
       </p>
-      <p class="text-ink/60 mb-12 mx-auto">
+      <script is:inline>
+        (function () {
+          var el = document.getElementById('missing-path');
+          if (el && location.pathname) el.textContent = location.pathname;
+        })();
+      </script>
+      <p class="text-bone/70 mb-10 mx-auto">
         It may have moved while the site was being reorganised around Rob's wider joinery and carpentry services.
       </p>
-      <Button href="/" variant="primary">Return home</Button>
+      <div class="grid sm:flex sm:flex-wrap sm:justify-center gap-4 max-w-sm sm:max-w-none mx-auto mb-14">
+        <a href="/" class="inline-flex items-center justify-center px-7 py-3 bg-oak text-bone font-display rounded-md hover:bg-oak/90 transition-colors">Return home</a>
+        <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
+      </div>
+      <nav aria-labelledby="nf-popular" class="pt-10 border-t border-bone/15">
+        <p id="nf-popular" class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Or try one of these</p>
+        <ul class="flex flex-wrap justify-center gap-2.5">
+          {popular.map((l) => (
+            <li>
+              <a href={l.href} class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-bone/20 text-sm text-bone/85 hover:border-brass hover:text-brass transition-colors">
+                {l.name} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .nf-num { font-size: 6rem; }
+  @media (min-width: 1024px) { .nf-num { font-size: 9rem; } }
+  .nf-lead { font-size: 1.25rem; max-width: none; }
+</style>

@@ -18,7 +18,11 @@ interface Props {
 }
 
 const props = Astro.props;
-const { url, name: siteName } = siteConfig;
+const { url } = siteConfig;
+
+// Reference the site-wide #localbusiness entity (emitted by BaseLayout on every
+// page) rather than minting a second, anonymous Organization node.
+const business = { '@id': `${url}/#localbusiness` };
 
 const schema = {
   '@context': 'https://schema.org',
@@ -26,19 +30,11 @@ const schema = {
   headline: props.headline,
   description: props.description,
   url: props.url,
-  image: props.image || `${url}/images/heritage-joiners-social-card-v2.jpg`,
+  image: props.image ? new URL(props.image, url).href : `${url}/images/heritage-joiners-social-card-v2.jpg`,
   datePublished: props.datePublished,
   dateModified: props.dateModified,
-  author: props.author || {
-    '@type': 'Organization',
-    name: siteName,
-    url: url,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: siteName,
-    url: url,
-  },
+  author: props.author || business,
+  publisher: business,
 };
 ---
 

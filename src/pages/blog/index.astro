@@ -1,8 +1,11 @@
 ---
 /**
- * Blog index
+ * Blog index — latest post featured, then real jobs (posts tagged with a
+ * town via `areas`) and general advice/explainers (untagged), newest first.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -10,64 +13,134 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const [latest, ...rest] = posts;
+const jobs = rest.filter((p) => p.data.areas?.length);
+const advice = rest.filter((p) => !p.data.areas?.length);
+const towns = [...new Set(posts.flatMap((p) => p.data.areas ?? []))];
+const jobCount = posts.filter((p) => p.data.areas?.length).length;
+
+const groups = [
+  { id: 'real-jobs', eyebrow: 'From the van', title: 'Real jobs, written up', intro: 'Jobs done across Yorkshire — what the problem was, what was done about it, and photos of the finished work.', items: jobs },
+  { id: 'advice', eyebrow: 'Explainers', title: 'Advice and explainers', intro: 'The general questions that come up again and again, answered properly.', items: advice },
+].filter((g) => g.items.length > 0);
 ---
 
 <BaseLayout
   title="Blog — Carpentry & Joinery Advice"
   description="Practical carpentry and joinery advice from Heritage Joiners — what good workmanship looks like, what jobs cost, and how things should be done properly."
 >
-  <!-- Hero: workshop bench with fade for text legibility -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src="/images/blog/heritage-joiners-pontefract-blog.webp"
-      alt="A traditional hand plane and fresh wood shavings on a bench in the Heritage Joiners workshop"
-      width="1200"
-      height="541"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Blog</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Carpentry &amp; joinery, explained</h1>
-        <p class="text-lg text-ink/80">
-          Plain, practical advice on joinery and carpentry — what jobs involve, what good workmanship
-          looks like, and how things should be done properly. Written from the bench and the site, not the brochure.
-        </p>
-        <p class="mt-4">
-          <a href="/rss.xml" class="text-oak font-display text-sm hover:underline">Follow by RSS &rarr;</a>
-        </p>
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="Blog"
+    title="Carpentry & joinery, explained"
+    image={{ src: '/images/blog/heritage-joiners-pontefract-blog.webp', alt: 'A traditional hand plane and fresh wood shavings on a bench in the Heritage Joiners workshop', width: 1200, height: 541 }}
+    facts={posts.length > 0 ? [
+      { label: 'Posts', value: `${posts.length} so far` },
+      { label: 'Real jobs', value: `${jobCount} written up with photos` },
+      { label: 'Towns', value: `${towns.length} across Yorkshire` },
+      { label: 'Latest', value: fmt(latest.data.pubDate) },
+    ] : []}
+  >
+    <p>
+      Plain, practical advice on joinery and carpentry — what jobs involve, what good workmanship
+      looks like, and how things should be done properly. Written from the bench and the site, not the brochure.
+    </p>
+    <p class="text-base"><a href="/rss.xml" class="text-brass font-display hover:underline underline-offset-4">Follow by RSS &rarr;</a></p>
+  </CaseStudyHero>
 
-  <section class="py-16 lg:py-24 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {posts.length === 0 ? (
-        <p class="text-ink/60">Posts are on the way — check back soon.</p>
-      ) : (
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posts.map((post) => (
-            <a href={`/blog/${post.id}`} class="service-card group relative">
-              {post.data.ogImage && (
-                /* alt="" is deliberate: the post title sits directly beneath and
-                   is the accessible name for this link, so describing the photo
-                   again would just repeat it for screen reader users. */
-                <img src={post.data.ogImage} alt="" loading="lazy" width="600" height="192" class="service-card-image w-full object-cover" />
-              )}
-              <div class="service-card-content">
-                <p class="text-xs text-ink/40 mb-3">{fmt(post.data.pubDate)}</p>
-                <h2 class="font-display text-xl text-ink mb-3 group-hover:text-oak transition-colors">
-                  {post.data.title}
-                </h2>
-                <p class="text-ink/70 text-sm mb-4 leading-relaxed">{post.data.description}</p>
-                <span class="mt-auto text-oak font-display text-xs">Read more &rarr;</span>
+  {posts.length === 0 ? (
+    <section class="py-16 bg-paper">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-ink/70">Posts are on the way — check back soon.</p>
+      </div>
+    </section>
+  ) : (
+    <>
+      <!-- Latest post -->
+      <section class="py-16 lg:py-24 bg-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-oak uppercase tracking-[0.2em] text-xs mb-6">Latest post</p>
+          <article class="group relative grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl border border-ink/10 overflow-hidden hover:shadow-xl transition-shadow">
+            {latest.data.ogImage && (
+              <div class="relative lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[440px] overflow-hidden bg-bone">
+                {/* alt="" is deliberate: the title is the link's accessible name */}
+                <img src={latest.data.ogImage} alt="" width="1200" height="750"
+                     class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
               </div>
-            </a>
-          ))}
+            )}
+            <div class:list={['p-6 sm:p-8 lg:p-12 flex flex-col justify-center', latest.data.ogImage ? 'lg:col-span-5' : 'lg:col-span-12']}>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 text-sm text-ink/70">
+                <time datetime={latest.data.pubDate.toISOString()}>{fmt(latest.data.pubDate)}</time>
+                {latest.data.areas?.map((a) => (
+                  <span class="px-2.5 py-0.5 rounded-full bg-bone text-oak text-xs">{a}</span>
+                ))}
+              </div>
+              <h2 class="bl-feat font-display text-ink mb-4 group-hover:text-oak transition-colors">
+                <a href={`/blog/${latest.id}`} class="after:absolute after:inset-0">{latest.data.title}</a>
+              </h2>
+              <p class="text-ink/70 leading-relaxed mb-6">{latest.data.description}</p>
+              <span class="text-oak font-display" aria-hidden="true">Read the post &rarr;</span>
+            </div>
+          </article>
         </div>
-      )}
-    </div>
-  </section>
+      </section>
+
+      {groups.map((g, gi) => (
+        <section id={g.id} class:list={['py-16 lg:py-24 scroll-mt-24', gi % 2 === 0 ? 'bg-white' : 'bg-bone']}>
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <div class="max-w-2xl">
+                <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">{g.eyebrow}</p>
+                <h2 class="font-display text-2xl lg:text-3xl text-ink mb-3">{g.title}</h2>
+                <p class="text-ink/70 leading-relaxed">{g.intro}</p>
+              </div>
+              <span class="text-sm text-ink/70">{g.items.length} {g.items.length === 1 ? 'post' : 'posts'}</span>
+            </div>
+            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {g.items.map((post) => (
+                <li class:list={['group relative rounded-2xl border border-ink/10 overflow-hidden flex flex-col hover:shadow-xl transition-shadow', gi % 2 === 0 ? 'bg-paper' : 'bg-white']}>
+                  {post.data.ogImage && (
+                    <div class="relative aspect-[16/10] overflow-hidden bg-bone">
+                      <img src={post.data.ogImage} alt="" loading="lazy" width="800" height="500"
+                           class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                      {post.data.areas?.length ? (
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ink/80 text-bone text-xs">{post.data.areas.join(' · ')}</span>
+                      ) : null}
+                    </div>
+                  )}
+                  <div class="p-6 flex flex-col flex-1">
+                    <time datetime={post.data.pubDate.toISOString()} class="text-sm text-ink/70 mb-3">{fmt(post.data.pubDate)}</time>
+                    <h3 class="bl-card font-display text-ink mb-3 group-hover:text-oak transition-colors">
+                      <a href={`/blog/${post.id}`} class="after:absolute after:inset-0">{post.data.title}</a>
+                    </h3>
+                    <p class="text-ink/70 text-sm leading-relaxed mb-5">{post.data.description}</p>
+                    <span class="mt-auto text-oak font-display text-sm" aria-hidden="true">Read more &rarr;</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </>
+  )}
+
+  <CaseStudyCTA
+    title="Got a job like these?"
+    text="Send a few photos of the job and Rob will give you an honest first view."
+    relatedLabel="Also worth reading"
+    related={[
+      { name: 'Guides', href: '/guides' },
+      { name: 'Case studies', href: '/case-studies' },
+      { name: 'Gallery', href: '/gallery' },
+      { name: 'All services', href: '/services' },
+    ]}
+  />
 </BaseLayout>
+
+<style>
+  /* typography.css sizes h2/h3 globally; keep these on the site scale */
+  .bl-feat { font-size: 1.75rem; line-height: 1.2; }
+  @media (min-width: 1024px) { .bl-feat { font-size: 2.25rem; } }
+  .bl-card { font-size: 1.25rem; line-height: 1.3; }
+</style>

@@ -1,0 +1,92 @@
+---
+/**
+ * ReviewsStrip — the real Google reviews as a horizontally scrolling,
+ * snap-aligned row. Pure CSS scrolling; the arrow buttons are a small
+ * progressive enhancement and are hidden until the script runs.
+ */
+import { reviews, reviewCount, averageRating } from '../../data/reviews';
+
+interface Props {
+  background?: string;
+}
+const { background = 'bg-paper' } = Astro.props;
+
+const clip = (text: string, max = 240) => {
+  const flat = text.replace(/\s+/g, ' ').trim();
+  if (flat.length <= max) return flat;
+  return flat.slice(0, flat.lastIndexOf(' ', max)).replace(/[,.;:!-]+$/, '') + '…';
+};
+---
+
+<section class:list={['py-16 lg:py-24 overflow-hidden', background]} aria-labelledby="reviews-strip-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">What customers say</p>
+        <h2 id="reviews-strip-heading" class="font-display text-2xl lg:text-3xl text-ink mb-2">
+          Rated {averageRating} from {reviewCount} Google reviews
+        </h2>
+        <p class="text-ink/70">Every review is reproduced word for word from Google.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden gap-2" data-reviews-arrows>
+          <button type="button" class="rv-btn" data-dir="-1" aria-label="Previous reviews">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M12.8 15.2a.75.75 0 0 1-1.06 0l-4.67-4.67a.75.75 0 0 1 0-1.06l4.67-4.67a.75.75 0 1 1 1.06 1.06L8.66 10l4.14 4.14a.75.75 0 0 1 0 1.06Z"/></svg>
+          </button>
+          <button type="button" class="rv-btn" data-dir="1" aria-label="Next reviews">
+            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.2 4.8a.75.75 0 0 1 1.06 0l4.67 4.67a.75.75 0 0 1 0 1.06L8.26 15.2a.75.75 0 1 1-1.06-1.06L11.34 10 7.2 5.86a.75.75 0 0 1 0-1.06Z"/></svg>
+          </button>
+        </div>
+        <a href="/reviews" class="font-display text-oak hover:underline underline-offset-4">Read all reviews →</a>
+      </div>
+    </div>
+  </div>
+
+  <ul class="rv-track flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4" tabindex="0" aria-label="Customer reviews" data-reviews-track>
+    {reviews.map((r) => (
+      <li class="rv-card snap-start shrink-0 flex flex-col bg-white rounded-xl border border-ink/10 p-6 lg:p-7">
+        <p class="text-brass tracking-[0.15em] mb-4" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</p>
+        <blockquote class="text-ink/80 leading-relaxed mb-6 flex-1">“{clip(r.text)}”</blockquote>
+        <footer class="border-t border-ink/10 pt-4">
+          <p class="font-display text-ink">{r.name}</p>
+          <p class="text-sm text-ink/70">{r.job} · {r.source}</p>
+        </footer>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .rv-track {
+    /* Align the first card with the page container, let the row bleed off the right edge. */
+    padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    scroll-padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
+    scrollbar-width: thin;
+    scrollbar-color: rgb(126 97 64 / 0.4) transparent;
+  }
+  .rv-track:focus-visible { outline: 2px solid var(--color-oak); outline-offset: 4px; }
+  .rv-card { width: min(85vw, 380px); }
+  .rv-btn {
+    width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid rgb(28 26 23 / 0.2); color: var(--color-ink); transition: background-color 0.2s, color 0.2s;
+  }
+  .rv-btn:hover { background: var(--color-ink); color: var(--color-bone); }
+  .rv-btn:focus-visible { outline: 2px solid var(--color-oak); outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) { .rv-track { scroll-behavior: smooth; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews-track]').forEach((track) => {
+    const arrows = track.parentElement?.querySelector<HTMLElement>('[data-reviews-arrows]');
+    if (!arrows) return;
+    arrows.classList.remove('hidden');
+    arrows.classList.add('flex');
+    arrows.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = track.querySelector<HTMLElement>('.rv-card');
+        const step = card ? card.offsetWidth + 20 : 400;
+        track.scrollBy({ left: step * Number(btn.dataset.dir) });
+      });
+    });
+  });
+</script>

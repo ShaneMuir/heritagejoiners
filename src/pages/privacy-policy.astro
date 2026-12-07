@@ -13,6 +13,7 @@
  * described. Fonts are self-hosted, so there are no third-party font requests.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
 import { siteConfig } from '../config/site';
 
 const { url, name } = siteConfig;
@@ -27,16 +28,9 @@ const updated = '25 September 2026';
   robots="noindex, follow"
   schema="none"
 >
-  <section class="py-16 lg:py-24 bg-paper">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-oak uppercase tracking-wide mb-4">Legal</p>
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Privacy Policy</h1>
-      <p class="text-lg text-ink/70">
-        How {name} handles personal information collected through this website and through our Facebook Page integration.
-      </p>
-      <p class="text-sm text-ink/60 mt-4">Last updated: {updated}</p>
-    </div>
-  </section>
+  <PageHeader eyebrow="Legal" title="Privacy Policy" meta={`Last updated: ${updated}`}>
+    <p>How {name} handles personal information collected through this website and through our Facebook Page integration.</p>
+  </PageHeader>
 
   <section class="py-16 bg-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">

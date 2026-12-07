@@ -8,6 +8,7 @@ import '../styles/components.css';
 import { siteConfig } from '../config/site';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import MobileActionBar from '../components/layout/MobileActionBar.astro';
 import WhatsAppCTA from '../components/ui/WhatsAppCTA.astro';
 import OrganizationSchema from '../components/schema/Organization.astro';
 import LocalBusinessSchema from '../components/schema/LocalBusiness.astro';
@@ -54,12 +55,15 @@ canonicalUrl.hash = '';
 const fullCanonical = canonicalUrl.toString().replace(/\/$/, canonicalUrl.pathname === '/' ? '/' : '');
 
 // OG image
-const ogImage = pageOgImage ? new URL(pageOgImage, url).toString() : `${url}/images/heritage-joiners-social-card-v2.jpg`;
+const defaultOgImage = `${url}/images/heritage-joiners-social-card-v2.jpg`;
+const ogImage = pageOgImage ? new URL(pageOgImage, url).toString() : defaultOgImage;
+// Only the default social card is known to be 1200x630; page photos vary, so let platforms read their real size.
+const ogImageIsDefault = ogImage === defaultOgImage;
 const twitterCard = 'summary_large_image';
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" class="scroll-pt-32">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -107,8 +111,8 @@ const twitterCard = 'summary_large_image';
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    {ogImageIsDefault && <meta property="og:image:width" content="1200" />}
+    {ogImageIsDefault && <meta property="og:image:height" content="630" />}
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter -->
@@ -130,8 +134,15 @@ const twitterCard = 'summary_large_image';
     <WebSiteSchema />
     {schema === 'organization' && <OrganizationSchema />}
     {schema === 'localbusiness' && <LocalBusinessSchema />}
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+        #site-header { view-transition-name: site-header; }
+      }
+    </style>
   </head>
-  <body class="min-h-screen flex flex-col bg-bone text-ink">
+  <body class="min-h-screen flex flex-col bg-bone text-ink pb-[calc(60px+env(safe-area-inset-bottom))] md:pb-0">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:px-4 focus:py-3 focus:bg-ink focus:text-bone focus:rounded focus:outline-2 focus:outline-offset-2 focus:outline-oak"
@@ -145,7 +156,8 @@ const twitterCard = 'summary_large_image';
     <Footer />
 
     <!-- Floating WhatsApp button, every page. Deliberately WhatsApp green — see WhatsAppCTA.astro -->
-    <WhatsAppCTA variant="floating" />
+    <aside aria-label="Message Heritage Joiners on WhatsApp"><WhatsAppCTA variant="floating" /></aside>
+    <MobileActionBar />
 
     <script>
       // Scroll-reveal (site-wide): fade section content in as it enters the

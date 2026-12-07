@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PhoneLink from '../../components/ui/PhoneLink.astro';
-import WhatsAppCTA from '../../components/ui/WhatsAppCTA.astro';
 import ArticleSchema from '../../components/schema/Article.astro';
 import BreadcrumbSchema from '../../components/schema/Breadcrumb.astro';
 import FAQPageSchema from '../../components/schema/FAQPage.astro';
+import CaseStudyHero from '../../components/case-study/CaseStudyHero.astro';
+import CaseStudyCTA from '../../components/case-study/CaseStudyCTA.astro';
+import GuideContents from '../../components/case-study/GuideContents.astro';
 import { siteConfig } from '../../config/site';
 
-const { phone, url } = siteConfig;
+const { url } = siteConfig;
 const title = 'Loft Conversion Building Regulations';
 const description = 'Which Building Regulations apply to a loft conversion — structure, fire escape, stairs, insulation, ventilation and electrics — and how approval works.';
 const canonicalUrl = `${url}/guides/loft-conversion-building-regulations`;
@@ -51,6 +52,19 @@ const faqItems = [
       'It can usually be put right. A regularisation application asks Building Control to inspect and certify work carried out without approval, which may mean opening up parts of the construction so it can be seen. It is more disruptive and less certain than doing it properly first time, and some things are hard to prove retrospectively. If you have bought a house with an unsigned-off conversion, speak to Building Control early rather than at the point of sale.',
   },
 ];
+
+const contents = [
+    { id: 'building-regulations-and-planning-permission-are-not-the-same-thing', text: 'Building Regulations and planning permission are not the same thing' },
+    { id: 'which-parts-apply-to-a-loft-conversion', text: 'Which parts apply to a loft conversion' },
+    { id: 'structure-the-floor-is-the-first-problem', text: 'Structure: the floor is the first problem' },
+    { id: 'fire-safety-the-part-that-reaches-into-the-rest-of-the-house', text: 'Fire safety: the part that reaches into the rest of the house' },
+    { id: 'stairs-and-headroom', text: 'Stairs and headroom' },
+    { id: 'insulation-ventilation-and-electrics', text: 'Insulation, ventilation and electrics' },
+    { id: 'how-the-approval-process-runs', text: 'How the approval process runs' },
+    { id: 'common-questions', text: 'Common questions' },
+    { id: 'check-before-you-build', text: 'Check before you build' },
+    { id: 'we-handle-the-approvals-as-part-of-the-job', text: 'We handle the approvals as part of the job' },
+];
 ---
 
 <BaseLayout
@@ -69,34 +83,21 @@ const faqItems = [
     datePublished="2026-11-01"
   />
 
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
-    <img
-      src={heroImage}
-      alt="Shaped doorway and landing at the head of the staircase in a finished loft conversion"
-      width="1672"
-      height="941"
-      fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-      <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Carpentry Explained guide</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Loft Conversion Building Regulations</h1>
-        <p class="text-lg text-ink/80 mb-8">
-          Every loft conversion needs Building Regulations approval, with no exceptions, and it is a separate thing from planning permission. This is a plain guide to which parts apply, what each one is actually trying to achieve, and how the approval process runs.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a loft conversion" />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-        </div>
-      </div>
-    </div>
-  </section>
+  <CaseStudyHero
+    eyebrow="Carpentry Explained guide"
+    title="Loft Conversion Building Regulations"
+    image={{ src: heroImage, alt: 'Shaped doorway and landing at the head of the staircase in a finished loft conversion', width: 1672, height: 941 }}
+    trail={[{ name: 'Guides', href: '/guides' }]}
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a loft conversion"
+  >
+    <p>Every loft conversion needs Building Regulations approval, with no exceptions, and it is a separate thing from planning permission. This is a plain guide to which parts apply, what each one is actually trying to achieve, and how the approval process runs.</p>
+  </CaseStudyHero>
+
+  <GuideContents background="bg-paper" items={contents} />
 
   <section class="py-16 bg-bone">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Building Regulations and planning permission are not the same thing</h2>
+      <h2 id="building-regulations-and-planning-permission-are-not-the-same-thing" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Building Regulations and planning permission are not the same thing</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           This is the single most common confusion, so it is worth settling first.
@@ -116,9 +117,9 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Which parts apply to a loft conversion</h2>
+      <h2 id="which-parts-apply-to-a-loft-conversion" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Which parts apply to a loft conversion</h2>
       <p class="text-ink/70 mb-6 max-w-4xl">The Building Regulations are divided into parts, each covered by an Approved Document. These are the ones that bear on a typical conversion.</p>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Which parts apply to a loft conversion">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="border-b border-ink/20">
@@ -138,13 +139,13 @@ const faqItems = [
           </tbody>
         </table>
       </div>
-      <p class="text-ink/60 text-sm mt-4">Approved Documents are revised from time to time and the version that applies is the one current when the work is done. Treat this table as an orientation, not a specification.</p>
+      <p class="text-ink/70 text-sm mt-4">Approved Documents are revised from time to time and the version that applies is the one current when the work is done. Treat this table as an orientation, not a specification.</p>
     </div>
   </section>
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Structure: the floor is the first problem</h2>
+      <h2 id="structure-the-floor-is-the-first-problem" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Structure: the floor is the first problem</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           The timbers you can see in an ordinary loft are ceiling joists. They were sized to hold a plasterboard ceiling and some insulation, and nothing else. They are not a floor.
@@ -164,7 +165,7 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Fire safety: the part that reaches into the rest of the house</h2>
+      <h2 id="fire-safety-the-part-that-reaches-into-the-rest-of-the-house" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Fire safety: the part that reaches into the rest of the house</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           This is the one that surprises people, because it affects rooms you were not planning to touch.
@@ -187,7 +188,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Stairs and headroom</h2>
+      <h2 id="stairs-and-headroom" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Stairs and headroom</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           A habitable loft room needs a fixed staircase. A loft ladder or a pull-down stair will not do, however tight the space is. A spiral or helical stair can be used &mdash; Approved Document K provides for them, designed in accordance with BS 5395-2 &mdash; and where there is genuinely not room for a conforming stair, an alternating tread stair is permitted, but only in a loft conversion and only where it serves a single habitable room. Both are options of last resort rather than first choice, and a government evidence review published in 2025 rated them poorly for safety against the alternatives, so a conventional stair is worth exhausting first.
@@ -208,7 +209,7 @@ const faqItems = [
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
       <div>
-        <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Insulation, ventilation and electrics</h2>
+        <h2 id="insulation-ventilation-and-electrics" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Insulation, ventilation and electrics</h2>
         <p class="text-ink/70 mb-3">
           <strong class="text-ink">Insulation.</strong> Part L sets the thermal performance required of the new roof, any dormer cheeks and new walls. The required figures are revised periodically and differ depending on where the insulation sits in the construction, so the number that applies is the one current when the work is carried out — confirm it with Building Control rather than relying on a figure from an article. What matters practically is that the insulated build-up takes real thickness out of your head height, which is why it has to be settled before anyone promises you a ceiling height.
         </p>
@@ -234,7 +235,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">How the approval process runs</h2>
+      <h2 id="how-the-approval-process-runs" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How the approval process runs</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           There are two routes. A <strong class="text-ink">full plans application</strong> submits drawings and structural calculations for checking before work starts, and you get a decision on the design. A <strong class="text-ink">building notice</strong> is a shorter route with no plan check, where everything is judged on site as it goes up.
@@ -254,7 +255,7 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
+      <h2 id="common-questions" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Common questions</h2>
       {faqItems.map((faq) => (
         <div class="mb-6 last:mb-0">
           <h3 class="font-display text-xl lg:text-2xl text-ink mb-2">{faq.question}</h3>
@@ -266,7 +267,7 @@ const faqItems = [
 
   <section class="py-16 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Check before you build</h2>
+      <h2 id="check-before-you-build" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">Check before you build</h2>
       <div class="max-w-4xl">
         <p class="text-ink/70 mb-3">
           This guide describes how the requirements are generally applied. It is not a specification for your house. Approved Documents are revised, local Building Control teams interpret some points differently, and what your conversion needs depends on its structure, its layout and where the stair lands. Confirm the specification for your own job with Building Control or your designer before anything is ordered or built.
@@ -280,21 +281,24 @@ const faqItems = [
 
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">We handle the approvals as part of the job</h2>
+      <h2 id="we-handle-the-approvals-as-part-of-the-job" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">We handle the approvals as part of the job</h2>
       <p class="text-ink/70 max-w-4xl">
         On a Heritage Joiners <a href="/services/extensions-conversions" class="text-oak underline">loft conversion</a> the structural engineer, the Building Regulations application and the Building Control inspections are all arranged as part of the project &mdash; you are not left to organise them. See <a href="/guides/loft-conversion-planning-permission" class="text-oak underline">loft conversion planning permission</a> for the other half of the approvals picture, and <a href="/services/loft-conversion-costs" class="text-oak underline">loft conversion costs</a> for how the structural requirements feed into the price.
       </p>
     </div>
   </section>
 
-  <section class="py-16 bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display text-3xl text-ink mb-4">Planning a loft conversion?</h2>
-      <p class="text-ink/70 mb-8 mx-auto">Send photos of the loft and the landing below it and Rob will give you an honest first view on what it converts to and what the regulations will ask of it.</p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss a loft conversion" />
-        <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
-      </div>
-    </div>
-  </section>
+  <CaseStudyCTA
+    title="Planning a loft conversion?"
+    text="Send photos of the loft and the landing below it and Rob will give you an honest first view on what it converts to and what the regulations will ask of it."
+    relatedLabel="Related reading"
+    whatsappMessage="Hi Heritage Joiners, I'd like to discuss a loft conversion"
+    related={[
+      { name: 'Loft conversions', href: '/services/extensions-conversions' },
+      { name: 'Loft conversion costs', href: '/services/loft-conversion-costs' },
+      { name: 'Planning permission guide', href: '/guides/loft-conversion-planning-permission' },
+      { name: 'Staircases', href: '/services/staircases' },
+      { name: 'All guides', href: '/guides' },
+    ]}
+  />
 </BaseLayout>

@@ -71,7 +71,7 @@ const internalDoorWork = [
   <FAQPageSchema slot="schema" faqs={faqItems} />
 
   <!-- Hero: same pattern as the doors page, no variation. -->
-  <section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
+  <section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
     <img
       src="/images/blog/stud-partition/finished-internal-door-in-stud-partition-wall-doncaster.webp"
       alt="Finished internal door hung in a new timber lining with architrave, in a freshly plasterboarded partition wall"
@@ -80,17 +80,18 @@ const internalDoorWork = [
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
       <div class="max-w-2xl">
-        <p class="text-oak uppercase tracking-wide mb-4">Door hanging and internal doors</p>
-        <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">Internal Door Fitting in Pontefract, Wakefield &amp; West Yorkshire</h1>
-        <p class="text-lg text-ink/80 mb-8">
+        <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Door hanging and internal doors</p>
+        <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">Internal Door Fitting in Pontefract, Wakefield &amp; West Yorkshire</h1>
+        <p class="text-lg text-bone/85 leading-relaxed mb-8">
           Internal door fitting by a fully qualified apprentice trained bench hand joiner, time served &mdash; one sticking door or a full set through the house. Openings in a lived-in house are rarely square, so a door gets fitted to the opening it is actually going into rather than to a tape measure.
         </p>
         <div class="flex flex-wrap gap-4">
           <WhatsAppCTA message="Hi Heritage Joiners, I'd like to discuss internal door fitting" />
-          <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
+          <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
         </div>
       </div>
     </div>
@@ -218,7 +219,7 @@ const internalDoorWork = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="font-display text-2xl lg:text-3xl text-ink mb-4">Internal door fitters across West Yorkshire</h2>
       <p class="text-ink/70 mb-3">
-        Based in Ackworth, covering <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
+        Based in {siteConfig.address.locality}, covering <a href="/areas/pontefract" class="text-oak underline">Pontefract</a>, <a href="/areas/wakefield" class="text-oak underline">Wakefield</a>, <a href="/areas/castleford" class="text-oak underline">Castleford</a>, <a href="/areas/featherstone" class="text-oak underline">Featherstone</a>, <a href="/areas/knottingley" class="text-oak underline">Knottingley</a>, <a href="/areas/normanton" class="text-oak underline">Normanton</a> and <a href="/areas/leeds" class="text-oak underline">Leeds</a>.
       </p>
       <p class="text-ink/70">
         Also see <a href="/services/external-door-fitting" class="text-oak underline">external door fitting</a> for front and back doors, <a href="/services/door-fitting-costs" class="text-oak underline">door fitting costs</a> for what moves the price, and <a href="/services/doors" class="text-oak underline">doors</a> for everything together.

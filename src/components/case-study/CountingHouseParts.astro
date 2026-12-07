@@ -1,0 +1,50 @@
+---
+/**
+ * "This project in detail" — photo cards for the four Counting House sub-pages.
+ * Used on the parent page (all four) and on each sub-page (the other three, plus
+ * a link back to the overview). Card text matches the parent page's original cards.
+ */
+interface Props {
+  current?: string;
+  background?: string;
+  title?: string;
+}
+const { current, background = 'bg-paper', title = 'This project in detail' } = Astro.props;
+const base = '/images/case-studies/counting-house';
+
+const parts = [
+  { href: '/case-studies/counting-house/oak-staircases', title: 'Oak Staircases & Landings', text: 'Two rear solid-oak staircases and landings, with non-slip metal treads and the right weight for a historic interior.', img: `${base}/the-counting-house-rear-oak-staircase-finished.webp`, alt: 'Finished solid oak rear staircase and landing at The Counting House', w: 1500, h: 844 },
+  { href: '/case-studies/counting-house/oak-front-door', title: 'Solid Oak Front Door & Frame', text: 'A full oak entrance replacement, ledged and braced, over 60mm thick and made to look as though it always belonged.', img: `${base}/the-counting-house-oak-front-door-in-situ.webp`, alt: 'Finished solid oak front door at The Counting House', w: 1500, h: 844 },
+  { href: '/case-studies/counting-house/oak-frames-and-joinery', title: 'Oak Frames, Boxing-ins & Interior Details', text: 'Oak frames, toilet-area details, boxing-ins, a rustic window feature and shaped decorative oak around the bar stair.', img: `${base}/the-counting-house-oak-interior-boxing-in-window.webp`, alt: 'Oak boxing-in around a window at The Counting House', w: 1080, h: 1619 },
+  { href: '/case-studies/counting-house/beam-repair-and-restoration', title: 'Beam Repair & Restoration Carpentry', text: 'Split beams pulled back together, kitchen studwork, and original timber pieces repaired and refitted.', img: `${base}/the-counting-house-oak-roof-structure.webp`, alt: 'Old oak roof structure at The Counting House', w: 800, h: 1067 },
+];
+const shown = parts.filter((p) => p.href !== current);
+---
+
+<section class:list={['py-16 lg:py-24', background]} aria-labelledby="ch-parts-h">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-oak uppercase tracking-[0.2em] text-xs mb-3">The Counting House</p>
+        <h2 id="ch-parts-h" class="font-display text-2xl lg:text-3xl text-ink">{title}</h2>
+      </div>
+      {current && <a href="/case-studies/counting-house" class="font-display text-oak hover:underline underline-offset-4">&larr; Project overview</a>}
+    </div>
+    <ul class:list={['grid grid-cols-1 sm:grid-cols-2 gap-6', shown.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+      {shown.map((p) => (
+        <li>
+          <a href={p.href} class="group flex flex-col h-full bg-white rounded-xl overflow-hidden border border-ink/10 hover:border-oak hover:shadow-lg transition">
+            <div class="aspect-[4/3] overflow-hidden bg-ink/10">
+              <img src={p.img} alt={p.alt} width={p.w} height={p.h} loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="font-display text-lg text-ink mb-2 group-hover:text-oak transition-colors">{p.title}</h3>
+              <p class="text-ink/70 text-sm flex-1">{p.text}</p>
+              <span class="mt-4 text-oak font-display text-sm">Read more &rarr;</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
