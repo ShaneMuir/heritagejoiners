@@ -10,6 +10,8 @@ The whole site is one theme. Same layouts, same heading scale, same fonts, same 
 
 **Never edit these:** `src/styles/tokens.css`, `src/styles/typography.css`, `src/styles/components.css`, or the structure of `src/layouts/BaseLayout.astro`. Never add a new colour, font, heading size or spacing value — use the tokens and the scale below.
 
+**The site was redesigned in December 2026** (Shane's revamp, merged 07/12/2026): a dark photo hero on every page, a two-tier sticky header with a services mega menu, a mobile call/WhatsApp bar, and shared components for case studies and guides. Everything in this file describes that design. `components.css` and `BaseLayout.astro` as merged are the baseline — still never edit them without asking. Shane's full audit of the site is kept privately in `PRIVATE/shane-site-audit-2026-12.md` (reference only, like everything in `PRIVATE/`).
+
 ## Hard rules
 
 - **Git:** never run git commands (no add/commit/push/status). When asked for a commit message, output message text only.
@@ -17,7 +19,7 @@ The whole site is one theme. Same layouts, same heading scale, same fonts, same 
 - **Contact details:** always read from `src/config/site.ts` (phone, address, WhatsApp, socials). Never hardcode.
 - **A published URL must never break.** Once a page is live, Google knows its URL, and a 404 shows up as an error in Search Console. Never rename, move or delete a live page, or change a blog post's filename. If Rob asks for a change anyway, add a permanent 301 from the old URL to the new page in `public/_redirects` in the same change, update every internal link and `llms.txt`, then confirm after the build that the old URL redirects and nothing on the site links to a missing page.
   **This is enforced automatically:** `npm run build` ends with `scripts/check-urls.mjs` (the `postbuild` hook). Every URL ever published is listed in `src/data/lastmod.json` — new pages are added on build and entries are never removed — and the check fails the build, naming the URL, if any of them has no page and no redirect, if a redirect points at a missing page, or if any internal link is broken. On Cloudflare a failed build is never deployed, so the live site stays as it was. Never delete an entry from `lastmod.json` to make the check pass — fix the cause. A warning that an internal link "goes through a redirect" means update that link to the new URL. Run it on its own with `npm run check-urls`.
-- **robots/noindex:** the site is fully indexable. `noindex` exists only on the 404 page (via the `noindex` prop). Never add site-wide noindex or edit `public/robots.txt` without being asked.
+- **robots/noindex:** the site is fully indexable. `noindex` exists on exactly three pages, deliberately: the 404 page, `/privacy-policy` and `/facebook-data-deletion` (via the `noindex` prop). Never add noindex anywhere else, never add site-wide noindex, and never edit `public/robots.txt` without being asked.
 - **PRIVATE/ folder:** gitignored, owner's private notes. Never copy anything from it into `src/` or `public/`, never reference it in site code.
 - **Fonts:** self-hosted via @fontsource (Fraunces, Source Serif 4, Inter, Libre Baskerville). Never add Google Fonts CDN links or any third-party CDN.
 - **No new JS libraries.** The site ships zero JS bundles apart from small inline scripts.
@@ -27,7 +29,7 @@ The whole site is one theme. Same layouts, same heading scale, same fonts, same 
 - **Before writing or editing ANY copy on the site, read `PRIVATE/content-guide.md` in full and follow it.** It is the voice guide — tone, canonical phrases to use, clichés to avoid, per-page notes. It beats `PRIVATE/about.md` where they disagree. This applies to every wording change, however small: page copy, headings, card descriptions, alt text, meta titles and descriptions. Read the file, don't work from memory of it.
 - **"Pine" is a keyword-only word.** In ordinary prose never write it — say "original timber", "original exterior frame", "original Victorian door", "softwood" or "redwood". The single exception is where it is genuinely the search term people use for a product (e.g. "pine skirting" on the mouldings guide). Even then, use it sparingly and in a materials context, never as general description. If in doubt, write softwood.
 - Award wording, exactly: **"Heritage Award at Pontefract Civic Society's 2025 Design Awards"** — never "restoration award". The **project** won the award, not Rob — never "award-winning joiner".
-- **No testimonials, reviews, star ratings or review schema** until real ones exist and are approved. Never invent quotes, prices, or claims.
+- **Reviews: real Google reviews only, word for word.** They all live in `src/data/reviews.ts`, which feeds `/reviews`, the homepage reviews strip, and the star rating and review count in the header and footer — so adding one there updates the whole site. Add a review only when Rob supplies it; never edit, shorten or tidy its wording (spelling and line breaks are the reviewer's own). A review quoted on a case study goes in `ReviewBand`, also word for word. **Never add review schema** (`Review`/`AggregateRating`) — self-serving review markup breaks Google's rules. Never invent quotes, prices or claims.
 - **No prices anywhere on the site**, with two exceptions. No £ figures, price bands or
   estimates on any page — steer to "send photos for an honest first view" instead.
   **The only two exceptions are `/services/loft-conversion-costs` and
@@ -51,18 +53,33 @@ The whole site is one theme. Same layouts, same heading scale, same fonts, same 
 
 ## Design system
 
-- **Backgrounds:** sections alternate `bg-paper` / `bg-bone` / `bg-white`. Dark CTA bands use `bg-ink text-bone`.
-- **Text:** body `text-ink/70`; headings `text-ink`; accent links `text-oak`.
-- **Headings:** one `<h1>` per page, `font-display text-4xl lg:text-5xl`. Section `<h2>`: `font-display text-2xl lg:text-3xl text-ink mb-4`. CTA heading: `text-3xl`. Don't invent new sizes.
-- **Section rhythm:** `py-16` (hero section `py-16 lg:py-24`), container `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` (narrow text pages use `max-w-3xl`/`max-w-5xl`).
-- **CTA block** (ends nearly every page):
+- **Every page starts with a dark hero** (`bg-ink`, light `text-bone` text). Which hero to use depends on the page type:
+  - **Service, area, contact and similar pages:** the photo hero written into the page — copy it from `src/pages/services/doors.astro` (full snippet under "Service page" below).
+  - **Case studies and guides:** the `CaseStudyHero` component (`src/components/case-study/CaseStudyHero.astro`).
+  - **Text-only utility and legal pages** (site map, privacy, data deletion): the `PageHeader` component (`src/components/sections/PageHeader.astro`) — the same dark header without a photo.
+- **Backgrounds:** below the hero, sections alternate `bg-paper` / `bg-bone` / `bg-white`. Dark bands use `bg-ink text-bone`.
+- **Text:** body `text-ink/70`; headings `text-ink`; accent links `text-oak`. On dark backgrounds: headings `text-bone`, body `text-bone/85` (hero intro) or `text-bone/70`.
+- **Brass vs oak (contrast rule):** `text-brass` is for dark (`bg-ink`) backgrounds only. On light backgrounds use `text-oak` — brass on cream fails contrast and was fixed site-wide in the revamp.
+- **Eyebrow** (small label above a heading): `uppercase tracking-[0.2em] text-xs` — `text-brass mb-5` in a dark hero, `text-oak mb-3` on light sections.
+- **Headings:** one `<h1>` per page, `font-display text-4xl lg:text-5xl` (`text-bone mb-5` in the dark heroes). Section `<h2>`: `font-display text-2xl lg:text-3xl text-ink mb-4`. CTA heading: `text-3xl`. Don't invent new sizes. (The homepage hero is the one deliberate exception and is not to be copied.)
+- **Section rhythm:** `py-16` (heroes `py-16 lg:py-24`), container `max-w-7xl mx-auto px-4 sm:px-6 lg:px-8` (narrow text pages use `max-w-3xl`/`max-w-5xl`).
+- **Phone button variants:** `variant="outline-light"` on dark backgrounds (heroes, ink bands); `variant="secondary"` on light backgrounds.
+- **Closing CTA.** Service and area pages end with the light CTA section (copy the last section of `doors.astro`):
   ```astro
   <div class="flex flex-wrap justify-center gap-4">
     <WhatsAppCTA />
     <PhoneLink phone={phone.tel} display={phone.display} variant="secondary" />
   </div>
   ```
+  Case studies and guides end with the dark `CaseStudyCTA` component instead (`title`, `text`, `related` links shown as chips, optional `whatsappMessage`).
+- **Header, footer and mobile bar are automatic** via BaseLayout — the sticky header and mega menu, the footer, and the mobile call/WhatsApp bar. Never add per-page navigation or a second CTA bar.
 - **Scroll-reveal** is automatic site-wide via BaseLayout (first section of each page is skipped). Never add animation libraries or extra reveal code.
+
+## Navigation and registration
+
+- **Menus come from one file: `src/data/nav.ts`.** It feeds the desktop header, its dropdowns and the mobile menu, so they can never drift apart. A new **service** page goes into the right group of `serviceNavGroups` there (the Services mega menu) — that is what puts it in the header on every page.
+- **The footer** (`src/components/layout/Footer.astro`) deliberately lists only the main services plus "All services". Do not add every new service to it. Its `areaLinks` list does need every area page.
+- **No "Home" link** anywhere in the navigation — the logo links home.
 
 ## Images — mandatory pipeline
 
@@ -106,7 +123,7 @@ Body rules:
   </figure>
   ```
   Always include `alt`, `width` and `height`. Images live in `public/images/blog/<topic>/` and follow the image pipeline above.
-- Everything else is automatic (page, BlogPosting schema, sitemap, blog index, /sitemap page). No registration needed.
+- Everything else is automatic: the page, its dark header with byline and read time, the social image from `ogImage`, BlogPosting schema, "More from the blog", the sitemap, the blog index and the /sitemap page. No registration needed.
 
 **`areas` — tag every job post with its town. This is your job, never Rob's.**
 Any post about a job done in a real place gets an `areas` array in its frontmatter:
@@ -114,57 +131,69 @@ Any post about a job done in a real place gets an `areas` array in its frontmatt
 areas: ["Wakefield"]          # one town
 areas: ["Castleford", "Normanton"]   # or more than one
 ```
-That is what puts the job into the **"Recent work in <town>"** section on the matching area page,
-via `src/components/sections/RecentWorkInArea.astro`. Newest first, three max, cards built from the
-post's own `ogImage`, `title` and `description` — nothing is written twice.
+That does three things automatically:
+- puts the job into the **"Recent work in <town>"** section on the matching area page, via
+  `src/components/sections/RecentWorkInArea.astro` (newest first, three max, cards built from the
+  post's own `ogImage`, `title` and `description` — nothing is written twice);
+- shows the town as a tag on the post and labels it a "Real job";
+- links the post to that town's area page ("Joiner in <town>") when one exists.
 
 - Tag with the town the work was actually in, not the nearest big name. If the job was in East
   Ardsley and the post says Wakefield because that is the district, tag `["Wakefield"]` — but never
   tag a town the job was not in.
 - General explainers with no location (`what-is-second-fix-carpentry`, `can-timber-windows-be-repaired`)
   get **no** `areas` field. The field is optional and untagged posts simply never appear.
-- **Tag it even if that town's area page is not showing the section yet.** Tagging costs nothing and
-  the page picks it up the moment the component is added.
+- **Tag it even if the town has no area page yet** (e.g. Bradford, Doncaster, South Kirkby). Tagging
+  costs nothing, the post still shows the town tag, and an area page picks it up the moment it exists.
 
-**Area pages currently showing the section:** `wakefield` only. To switch another on, add the import
-and one line to that area page:
+**All eight area pages show the section** (`/areas/yorkshire` uses `matchAny`, so it shows the newest
+jobs from any town). A new area page gets it by copying the exemplar:
 ```astro
 import RecentWorkInArea from '../../components/sections/RecentWorkInArea.astro';
 ...
 <RecentWorkInArea area="Castleford" background="bg-bone" />
 ```
-Place it after the "Common work we take on in <town>" section and before the services list, and pick
-the `background` that keeps the page's band rhythm alternating. The component renders nothing when no
-posts match, so it is safe to add before any post is tagged.
+It sits after the "Common work we take on in <town>" section and before the services list, with the
+`background` that keeps the band rhythm alternating. It renders nothing when no posts match.
 
-Note: `bespoke-ledged-and-braced-garden-gate.md` and `can-timber-windows-be-repaired.md` still use bare `<img>` from before this rule. Don't copy them — follow the exemplar.
+### Case study — exemplars: standalone `src/pages/case-studies/dunster-windows.astro`, parent `src/pages/case-studies/counting-house/index.astro`, sub-page `src/pages/case-studies/counting-house/beam-repair-and-restoration.astro`
+Case studies are assembled from the shared components in `src/components/case-study/` — never hand-write the hero, the feature rows or the closing band.
 
-### Case study — exemplars: parent `src/pages/case-studies/counting-house/index.astro`, sub-page `src/pages/case-studies/counting-house/beam-repair-and-restoration.astro`
-Pattern: `CaseStudyLayout` + hero (big landscape image below the title, OR text-left/portrait-image-right grid) + **features array** rendered as alternating text/image rows (single image = `aspect-[4/5]` feature; multiple = `aspect-square` 2-col tile grid) + related-links row + CTA section.
-Register: add a card to `src/pages/case-studies/index.astro`, and images in `public/images/case-studies/<name>/`.
+Pattern: `CaseStudyLayout` (pass `title`, `description`, `ogImage` and `articleProps`; the Article schema then uses the page's own description and photo automatically) +
+1. `CaseStudyHero` — `eyebrow`, `title`, `image` (real width/height), `trail` (visible breadcrumbs), optional `facts` strip, optional `award` badge (Counting House only), intro paragraphs in the slot. `layout="cover"` (default) for a landscape photo behind the text; `layout="split"` for a portrait photo beside it.
+2. Optional `ReviewBand` — a real review, word for word, in the slot (see the reviews rule).
+3. `FeatureRows` — the **features array**: `{ title, body: [paragraphs], images: [{ src, alt, width, height, portrait? }] }`. It numbers the rows, alternates text and image, and picks the image layout itself (one portrait = 4/5 crop, landscapes shown whole, several = tiles). Mark portrait photos `portrait: true`.
+4. `CaseStudyCTA` — the closing dark band, with `related` links to the matching service pages (and the parent case study on a sub-page).
+
+`AwardBand` and `CountingHouseParts` belong to the Counting House pages only.
+Register: add a card to the `caseStudies` array in `src/pages/case-studies/index.astro`, and images in `public/images/case-studies/<name>/`.
 
 ### Service page — exemplar: `src/pages/services/doors.astro`
 **Doors is the template for all 18 service pages. Copy its structure exactly and swap the content.** The other 17 are being brought up to it as photos become available — until then some are still text-only, so copy doors, not whichever page you happen to open.
 
 Pattern: `ServiceLayout` (auto-provides breadcrumbs, Service schema, AreaLinks band) + `FAQPageSchema slot="schema"` + **hero section with a background image** + 2–3 content sections whose H2s carry secondary keywords + FAQ section + coverage + CTA.
 
-**Hero** — identical to the contact and areas pages, no variation:
+**Hero** — the dark photo hero, identical on service and area pages, no variation:
 ```astro
-<section class="relative overflow-hidden bg-bone min-h-[380px] lg:min-h-[480px] flex items-center">
+<section class="relative overflow-hidden bg-ink min-h-[420px] lg:min-h-[540px] flex items-center">
   <img src="/images/..." alt="..." width="1500" height="844" fetchpriority="high"
        class="absolute inset-0 w-full h-full object-cover" />
-  <div class="absolute inset-0 bg-gradient-to-r from-bone/95 via-bone/75 to-transparent pointer-events-none"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/65 to-ink/10 pointer-events-none"></div>
+  <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/60 to-transparent pointer-events-none"></div>
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
     <div class="max-w-2xl">
-      <p class="text-oak uppercase tracking-wide mb-4">Eyebrow</p>
-      <h1 class="font-display text-4xl lg:text-5xl text-ink mb-4">…</h1>
-      <p class="text-lg text-ink/80 mb-8">…</p>
-      <div class="flex flex-wrap gap-4"><WhatsAppCTA … /><PhoneLink … variant="secondary" /></div>
+      <p class="text-brass uppercase tracking-[0.2em] text-xs mb-5">Eyebrow</p>
+      <h1 class="font-display text-4xl lg:text-5xl text-bone mb-5">…</h1>
+      <p class="text-lg text-bone/85 leading-relaxed mb-8">…</p>
+      <div class="flex flex-wrap gap-4">
+        <WhatsAppCTA message="…" />
+        <PhoneLink phone={phone.tel} display={phone.display} variant="outline-light" />
+      </div>
     </div>
   </div>
 </section>
 ```
-Hero image: a landscape photo, at its real dimensions (Rob's are usually 1080px). `fetchpriority="high"`, never `loading="lazy"` — it is the LCP element. Intro text is `text-ink/80` (not `/70`) so it reads over the photo, and the text column is `max-w-2xl`. Set the page's `ogImage` to the same hero image.
+Hero image: a landscape photo, at its real dimensions (Rob's are usually 1080px). `fetchpriority="high"`, never `loading="lazy"` — it is the LCP element. The two ink gradients keep the white text readable over any photo — never remove or lighten them. The text column is `max-w-2xl`. Set the page's `ogImage` to the same hero image.
 
 **Body images** — one to five per page, placed beside the copy they illustrate, not dropped in at random. Put them in the right-hand column of an existing `lg:grid-cols-2` content section. Portrait images use the case-study container:
 ```astro
@@ -176,18 +205,26 @@ Landscape body images use `class="w-full h-auto rounded-xl shadow-lg"` instead. 
 
 Images live in `public/images/services/<service-slug>/`. Copy them across as-is — never resize or re-encode (see the image pipeline above). Put the file's real dimensions in `width`/`height`, and control how large it appears with the CSS classes, never by altering the file.
 Title/H1 lead with the page's primary keyword: `"<Primary Keyword> in Pontefract, Wakefield & West Yorkshire | Heritage Joiners"` (keyword data lives in the owner's local `PRIVATE/SEO/keyword-strategy.md` — ask Rob for targets if unavailable).
-Register: add entries to `src/pages/services/index.astro` and the footer `serviceLinks` in `src/components/layout/Footer.astro`.
+Register: add the page to the right group in `serviceNavGroups` in `src/data/nav.ts` (the header mega menu) and to the `serviceGroups` array in `src/pages/services/index.astro`. Do not add it to the footer — see "Navigation and registration".
 
 ### Guide page — exemplar: `src/pages/guides/standard-door-sizes.astro`
 **Every guide follows this file exactly — same format, same style. Copy it and swap the content.** Guides are `.astro` pages, not Markdown. They are reference material (sizes, profiles, timber types, finishes, timber problems), and they are laid out like a service page, not like a blog post.
 
-Pattern: `BaseLayout` + `ArticleSchema` + `BreadcrumbSchema` + `FAQPageSchema` + hero with background image + content sections in alternating `bg-bone` / `bg-white` / `bg-paper` bands, each with a real `<h2>` + FAQ section + CTA section.
+Pattern: `BaseLayout` + `ArticleSchema` + `BreadcrumbSchema` + `FAQPageSchema` + `CaseStudyHero` + `GuideContents` ("On this page") + content sections in alternating `bg-bone` / `bg-white` / `bg-paper` bands, each with a real `<h2>` + FAQ section + coverage section + `CaseStudyCTA`.
 
 **Do not use `ServiceLayout`** — it injects Service schema and the AreaLinks band, neither of which belongs on a guide. Build the breadcrumbs yourself: Home → Guides → guide title.
 
 Frontmatter-equivalent consts at the top of the file: `title`, `description` (130–165 chars), `canonicalUrl`, `heroImage`, `breadcrumbs`, `faqItems`.
 
-**Hero** — identical to the doors page, no variation. `min-h-[380px] lg:min-h-[480px]`, cream `from-bone/95 via-bone/75 to-transparent` fade, `fetchpriority="high"` and never `loading="lazy"` (it is the LCP element), text column `max-w-2xl`, intro at `text-ink/80`, WhatsApp + phone CTA buttons.
+**Hero** — the `CaseStudyHero` component, copied from the exemplar: `eyebrow` ("<category> guide"), `title`, `image` (`heroImage` at its real width/height — the component sets `fetchpriority="high"`), `trail={[{ name: 'Guides', href: '/guides' }]}`, a `whatsappMessage`, and the direct-answer intro paragraph in the slot.
+
+**"On this page"** — straight after the hero, `<GuideContents background="bg-paper" items={contents} />`. `contents` is a const array of `{ id, text }`, one per section `<h2>`, in page order. **Every section `<h2>` needs a matching `id` and the class `scroll-mt-28`** (so the heading isn't hidden under the sticky header when jumped to):
+```astro
+<h2 id="how-to-measure-a-door-opening" class="scroll-mt-28 font-display text-2xl lg:text-3xl text-ink mb-4">How to measure a door opening</h2>
+```
+Add a section, add its entry to `contents`; rename a heading, update both. A jump link with no matching id is a broken link.
+
+**Closing** — the guide ends with `CaseStudyCTA`, its `related` links pointing at the matching service pages.
 
 **Images** — portrait images go in the right-hand column of a `lg:grid-cols-2` section, in the case-study container:
 ```astro
@@ -211,14 +248,14 @@ Register: add an entry to the `guideCards` array in `src/pages/guides/index.astr
 Do not create two guides answering the same question — one definitive page per topic, or they cannibalise each other.
 
 ### Area page — exemplar: `src/pages/areas/pontefract.astro`
-Pattern: `BaseLayout`, H1 `"Carpenter & Joiner in <Town>"`, local intro, links to all service pages, CTA.
-Register: add to `src/pages/areas/index.astro`, footer `areaLinks`, and (if a main coverage town) `siteConfig.serviceArea` + the LocalBusiness `areaServed` follows from it.
+Pattern: `BaseLayout`, the dark photo hero (same snippet as the service page, eyebrow = the town's postcodes), H1 `"Carpenter & Joiner in <Town>"`, local intro, `RecentWorkInArea`, links to all service pages, light closing CTA.
+Register: add to `src/pages/areas/index.astro`, the footer `areaLinks`, and (if a main coverage town) `siteConfig.serviceArea` + the LocalBusiness `areaServed` follows from it.
 
 ### Gallery entry — file: `src/pages/gallery.astro`
 Append to the `galleryItems` array: `{ title, category, image: '/images/gallery/<seo-name>.webp', alt, width, height }`. Copy the image across as-is per the pipeline — never resize it. Nothing else to register.
 
 ### One-off pages
-Use `BaseLayout` with the standard hero section pattern. Check `/sitemap` page picks it up automatically (it does, from the pages folder).
+Use `BaseLayout` with the dark photo hero (service-page snippet), or `PageHeader` if the page is text-only. Check `/sitemap` page picks it up automatically (it does, from the pages folder).
 
 ## SEO conventions
 
@@ -298,4 +335,4 @@ grep -ri "pine" dist/<new-page>.html # 0 matches
 # every image path referenced by the new page resolves in dist/
 # the new URL appears in public/llms.txt (see AI search section above)
 ```
-Also confirm: no plaintext `rob@` email anywhere, exactly one `<h1>`, heading classes match the scale above.
+Also confirm: no plaintext `rob@` email anywhere, exactly one `<h1>`, heading classes match the scale above, no `text-brass` on a light background, and on a guide every "On this page" link has a matching `<h2 id>`.
