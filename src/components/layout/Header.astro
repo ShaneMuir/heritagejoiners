@@ -218,6 +218,15 @@ const waLink = `${whatsapp.link}?text=${encodeURIComponent("Hi Heritage Joiners,
 
   .logo-mark { height: 2.75rem; transition: height 0.3s ease; }
   .logo-word { font-size: 0.95rem; letter-spacing: 0.16em; transition: font-size 0.3s ease; }
+  /* Narrow phones (under 420px): the full-size wordmark pushed the menu button off-screen */
+  @media (max-width: 419px) {
+    .logo { gap: 0.5rem; }
+    .logo-word { font-size: 0.8rem; letter-spacing: 0.1em; }
+  }
+  /* Very small phones: the bottom action bar already has a call button */
+  @media (max-width: 359px) {
+    .call-btn { display: none; }
+  }
   @media (min-width: 640px) {
     .logo-mark { height: 3.5rem; }
     .logo-word { font-size: 1.2rem; letter-spacing: 0.2em; }
